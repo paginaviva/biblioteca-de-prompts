@@ -24,7 +24,8 @@
     "shared": "Shared",
     "taxonomy": "Taxonomy",
     "collapseSidebar": "Collapse sidebar",
-    "expandSidebar": "Expand sidebar"
+    "expandSidebar": "Expand sidebar",
+    "versionLabel": "Application version {version}"
   },
   "Taxonomy": {
     "categories": "Categories",

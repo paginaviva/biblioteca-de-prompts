@@ -31,7 +31,11 @@ import { useUIContext } from "@/contexts/UIContext"
 const TOOLTIP_CLASSES =
   "pointer-events-none absolute left-full ml-2 z-50 whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100"
 
-export function Sidebar() {
+interface SidebarProps {
+  appVersion: string
+}
+
+export function Sidebar({ appVersion }: SidebarProps) {
   const pathname = usePathname()
   const { data: session, status } = useSession()
   const t = useTranslations("Sidebar")
@@ -189,8 +193,8 @@ export function Sidebar() {
           </span>
         )}
       </nav>
-      {status === "authenticated" && session?.user && (
-        <div className="border-t border-white/20 p-4">
+      <div className="border-t border-white/20 p-4">
+        {status === "authenticated" && session?.user && (
           <span className={cn("group relative", sidebarCollapsed && "flex justify-center")}>
             <Link
               href="/auth/profile"
@@ -208,8 +212,16 @@ export function Sidebar() {
             </Link>
             {sidebarCollapsed && <span className={TOOLTIP_CLASSES}>{session.user.name}</span>}
           </span>
+        )}
+        <div className={cn("text-xs text-white/70", sidebarCollapsed ? "text-center" : "px-3")}>
+          <span
+            aria-label={t("versionLabel", { version: appVersion })}
+            title={t("versionLabel", { version: appVersion })}
+          >
+            v{appVersion}
+          </span>
         </div>
-      )}
+      </div>
     </div>
   )
 }

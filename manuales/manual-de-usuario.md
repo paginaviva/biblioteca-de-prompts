@@ -336,7 +336,7 @@ graph TD
 
 | Preferencia | Opciones |
 |---|---|
-| Idioma | «Automático (navegador)», Español, Inglés; la aplicación anuncia más idiomas próximamente |
+| Idioma | «Automático (navegador)», Español, Inglés (únicos idiomas disponibles) |
 | Tema | «Claro» u «Oscuro» |
 | Color de la interfaz | Selección de color, con opción de color personalizado en formato hexadecimal |
 | Orden de las cajas de filtros | Reordena las cajas de filtros de la página de Prompts |

@@ -24,7 +24,8 @@
     "shared": "Compartidos",
     "taxonomy": "Taxonomía",
     "collapseSidebar": "Contraer menú",
-    "expandSidebar": "Expandir menú"
+    "expandSidebar": "Expandir menú",
+    "versionLabel": "Versión de la aplicación {version}"
   },
   "Taxonomy": {
     "categories": "Categorías",

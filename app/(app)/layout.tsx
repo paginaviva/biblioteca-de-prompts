@@ -4,6 +4,7 @@ import { Topbar } from "@/components/layout/Topbar"
 import { Sidebar } from "@/components/layout/Sidebar"
 import { UIContextProvider } from "@/contexts/UIContext"
 import { parseUIPreferences, UI_PREFERENCES_DEFAULTS } from "@/lib/ui-preferences"
+import { APP_VERSION } from "@/lib/version"
 
 export default async function AppLayout({
   children,
@@ -33,7 +34,7 @@ export default async function AppLayout({
         initialFilterOrder={uiPreferences.filterOrder}
         initialColumns={uiPreferences.columns}
       >
-        <Sidebar />
+        <Sidebar appVersion={APP_VERSION} />
         <div className="flex flex-1 flex-col overflow-hidden">
           <Topbar />
           <main className="flex-1 overflow-y-auto p-6">{children}</main>

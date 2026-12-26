@@ -7,6 +7,7 @@ import { NextIntlClientProvider } from "next-intl"
 import { Sidebar } from "@/components/layout/Sidebar"
 import { UIContextProvider } from "@/contexts/UIContext"
 import messages from "../../messages/en-GB.json"
+import packageJson from "../../package.json"
 
 jest.mock("next-auth/react", () => ({
   useSession: jest.fn(),
@@ -25,11 +26,11 @@ function mockSession(role?: "admin" | "user") {
   })
 }
 
-function renderSidebar(initialSidebarCollapsed = false) {
+function renderSidebar(initialSidebarCollapsed = false, appVersion = packageJson.version) {
   return render(
     <NextIntlClientProvider locale="en-GB" messages={messages}>
       <UIContextProvider initialSidebarCollapsed={initialSidebarCollapsed}>
-        <Sidebar />
+        <Sidebar appVersion={appVersion} />
       </UIContextProvider>
     </NextIntlClientProvider>
   )
@@ -72,6 +73,27 @@ describe("Sidebar", () => {
     expect(screen.queryByText("Prompt DB")).not.toBeInTheDocument()
     // Nav names only exist as opacity-0 tooltips when collapsed
     expect(screen.queryByText("Prompts")).toHaveClass("opacity-0")
+  })
+
+  it("shows the application version with an accessible label", () => {
+    // Arrange & Act
+    renderSidebar()
+
+    // Assert
+    const version = screen.getByText(`v${packageJson.version}`)
+    expect(version).toBeInTheDocument()
+    expect(version).toHaveAttribute(
+      "aria-label",
+      `Application version ${packageJson.version}`
+    )
+  })
+
+  it("keeps the application version visible when the sidebar is collapsed", () => {
+    // Arrange & Act
+    renderSidebar(true)
+
+    // Assert
+    expect(screen.getByText(`v${packageJson.version}`)).toBeInTheDocument()
   })
 
   it("persists the new collapsed state via a PATCH request when the collapse button is clicked", () => {

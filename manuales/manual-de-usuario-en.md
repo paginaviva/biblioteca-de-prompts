@@ -336,7 +336,7 @@ graph TD
 
 | Preference | Options |
 |---|---|
-| Language | «Automatic (browser)», Spanish, English; the application announces more languages coming soon |
+| Language | «Automatic (browser)», Spanish, English (the only available languages) |
 | Theme | «Light» or «Dark» |
 | Interface colour | Colour selection, with a custom colour option in hexadecimal format |
 | Filter box order | Reorders the filter boxes on the Prompts page |

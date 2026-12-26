@@ -2,9 +2,9 @@
 
 > **Aplicación**: biblioteca-de-prompts (antes «Prompt Database»)
 > **Tenedor desarrollado por**: PáginaVIVA (repositorio original: `YellowBerry007/prompt-database`, autor Berry @ Yellowgrape)
-> **Repositorio actual**: <https://github.com/omagallanes/p-database>
+> **Repositorio actual**: <https://github.com/paginaviva/biblioteca-de-prompts>
 > **Despliegue**: producción en Vercel + Neon.tech PostgreSQL
-> **Versión del manual**: 1.0 — redactado y verificado contra el código del repositorio el 7 de agosto de 2026
+> **Versión del manual**: 1.2 — actualizado el 26 de diciembre de 2026 (versionado y publicación; repositorio público vigente y decisión de idiomas; base verificada contra el código el 7 de agosto de 2026)
 
 ---
 
@@ -35,7 +35,7 @@
 
 **biblioteca-de-prompts** es una aplicación web de pila completa (full-stack) para la gestión y la organización de mensajes dirigidos a inteligencias artificiales, conocidos como *prompts*. La aplicación permite crear, editar, eliminar, duplicar, marcar como favoritos, compartir, exportar e importar mensajes, así como organizarlos mediante categorías jerárquicas, etiquetas, plataformas, casos de uso, clientes o proyectos, modelos sugeridos y lenguajes. También registra el número de usos de cada mensaje y la fecha del último uso.
 
-La aplicación actual es un **tenedor (fork)** del repositorio `YellowBerry007/prompt-database`, cuyo autor original es Berry (@ Yellowgrape). El tenedor lo desarrolla **PáginaVIVA** y se aloja en el repositorio <https://github.com/omagallanes/p-database>. El proyecto en Vercel conserva el nombre histórico `prompt-database`.
+La aplicación actual es un **tenedor (fork)** del repositorio `YellowBerry007/prompt-database`, cuyo autor original es Berry (@ Yellowgrape). El tenedor lo desarrolla **PáginaVIVA** y se aloja en el repositorio público <https://github.com/paginaviva/biblioteca-de-prompts>. El proyecto en Vercel conserva el nombre histórico `prompt-database`.
 
 ### 1.2 Advertencia importante sobre el modelo de desarrollo
 
@@ -94,7 +94,7 @@ Notas verificadas:
 ### 1.5 Estructura de directorios (verificada en el repositorio)
 
 ```
-p-database/
+biblioteca-de-prompts/
 ├── app/                    # Rutas de la aplicación (App Router)
 │   ├── (app)/              #   Secciones protegidas: prompts, categories, tags,
 │   │                       #   taxonomy (siete páginas), shared, auth/profile
@@ -221,8 +221,8 @@ El repositorio incluye una configuración de contenedor de desarrollo (`.devcont
 Abra una terminal y ejecute:
 
 ```bash
-git clone https://github.com/omagallanes/p-database.git
-cd p-database
+git clone https://github.com/paginaviva/biblioteca-de-prompts.git
+cd biblioteca-de-prompts
 ```
 
 > **Advertencia**: no existe una ruta de instalación alternativa. El proyecto no se distribuye como paquete; la única forma de obtener el código es la clonación del repositorio de Git.
@@ -269,7 +269,7 @@ npm --version
 
 ### 4.1 Comando de instalación
 
-Desde la raíz del repositorio (`/workspaces/p-database` o el directorio en el que lo haya clonado), ejecute:
+Desde la raíz del repositorio (`biblioteca-de-prompts` o el directorio en el que lo haya clonado), ejecute:
 
 ```bash
 npm install
@@ -705,7 +705,7 @@ El archivo se **versiona** en Git (no está en `.gitignore`). No coloque secreto
 Si el proyecto se vincula por primera vez (o se recrea desde cero), los pasos son:
 
 1. Entrar en <https://vercel.com/new>.
-2. Importar el repositorio `omagallanes/p-database`.
+2. Importar el repositorio `paginaviva/biblioteca-de-prompts`.
 3. Configuración recomendada (verificada en la guía interna):
    - Framework: Next.js (se detecta automáticamente).
    - Directorio raíz: `./` (la raíz del proyecto).
@@ -877,6 +877,33 @@ VERCEL_TOKEN="vcp_tu_token" vercel deploy --prod
 3. La semilla en producción requiere definir `SEED_ADMIN_PASSWORD` y `SEED_USER_PASSWORD` en el entorno de ejecución y ejecutar `npm run db:seed`.
 
 Antes de tocar el esquema en producción: exporte los mensajes (la aplicación ofrece exportación JSON), realice una copia de seguridad en Neon y pruebe el flujo completo en una base de datos de ensayo.
+
+### 9.11 Versionado y publicación
+
+La versión de la aplicación se define en `package.json` (`version`) como fuente única. `lib/version.ts` lee ese valor sin duplicarlo; la interfaz lo muestra en el pie del menú lateral y la ruta técnica `GET /api/version` devuelve `{ "version": "X.Y.Z" }`.
+
+**Numeración `Major.Minor.Patch`**:
+
+- **Major**: cambios de suficiente importancia en arquitectura, modelo de datos, marca, interfaces públicas o compatibilidad. Los decide el líder.
+- **Minor**: cada push a la rama `main`.
+- **Patch**: cada commit que modifica la aplicación. Lo decide y registra el desarrollador en el propio commit y se valida con el sprint.
+- Al incrementar un componente, los componentes inferiores se reinician a `0`.
+- Las versiones preliminares con sufijo `-rc.N` solo se admiten como candidatas a publicación cuando el líder lo pida; las versiones publicadas usan tres componentes numéricos.
+
+**Etiquetas**: se crea una etiqueta anotada `vX.Y.Z` solo para versiones publicadas, es decir, validadas y desplegadas en producción; los commits intermedios de Patch no se etiquetan. La etiqueta se conserva en local y se publica en el remoto. `v2.0.0` etiqueta el estado actual tras validar los cambios de su sprint sobre el commit de referencia.
+
+**Procedimiento de publicación**:
+
+1. Determinar el incremento que corresponde y actualizar `package.json`, la versión coherente de `package-lock.json` y `CHANGELOG.md`.
+2. Verificar: `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build`.
+3. Con la autorización expresa del líder, confirmar el commit de referencia con la autoría del proyecto.
+4. Crear la etiqueta anotada sobre el commit validado: `git tag -a vX.Y.Z -m "Versión X.Y.Z"`.
+5. Con instrucción expresa del líder, publicar el commit y la etiqueta: `git push origin main` y `git push origin vX.Y.Z`.
+6. Desplegar manualmente en Vercel según el apartado 9.7.
+7. Verificar la versión visible y `GET /api/version`; deben coincidir con `package.json` y la etiqueta publicada.
+8. Publicar las notas de versión en GitHub a partir de `CHANGELOG.md` solo con autorización del líder.
+
+En el sitio web y en los README la versión se derivará de las etiquetas publicadas de GitHub mediante la insignia de versión, que se incorpora en el Sprint 02; no se duplica el número a mano en esos documentos.
 
 ---
 
@@ -1064,7 +1091,7 @@ git add "app/(app)/prompts/page.tsx"
 
 | Tarea | Comando |
 |---|---|
-| Clonar el repositorio | `git clone https://github.com/omagallanes/p-database.git` |
+| Clonar el repositorio | `git clone https://github.com/paginaviva/biblioteca-de-prompts.git` |
 | Instalar dependencias (con generación automática de Prisma) | `npm install` |
 | Instalación reproducible | `npm ci` |
 | Generar el cliente de Prisma | `npm run db:generate` |
@@ -1162,6 +1189,7 @@ VERCEL_TOKEN="vcp_tu_token" vercel deploy --prod
 | `/api/user/profile` | GET, PATCH | Perfil del usuario conectado |
 | `/api/user/password` | PATCH | Cambio de contraseña (incrementa `tokenVersion` y revoca las sesiones anteriores) |
 | `/api/user/preferences` | GET, PATCH | Preferencias de interfaz |
+| `/api/version` | GET | Versión de la aplicación (pública, solo lectura) |
 | `/api/export/prompts` | GET | Exportación de los mensajes propios en JSON |
 | `/api/import/prompts` | POST | Importación de mensajes desde JSON (versiones 2.0 y 1.0) |
 | `/api/shared/prompts` | GET | Mensajes compartidos por otros usuarios |

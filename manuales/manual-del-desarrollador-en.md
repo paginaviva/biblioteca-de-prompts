@@ -2,9 +2,9 @@
 
 > **Application**: biblioteca-de-prompts (formerly "Prompt Database")
 > **Fork developed by**: PáginaVIVA (original repository: `YellowBerry007/prompt-database`, author Berry @ Yellowgrape)
-> **Current repository**: <https://github.com/omagallanes/p-database>
+> **Current repository**: <https://github.com/paginaviva/biblioteca-de-prompts>
 > **Deployment**: production on Vercel + Neon.tech PostgreSQL
-> **Manual version**: 1.0 — written and verified against the repository code on 7 August 2026
+> **Manual version**: 1.2 — updated on 26 December 2026 (versioning and publishing; current public repository and language decision; baseline verified against the code on 7 August 2026)
 
 ---
 
@@ -35,7 +35,7 @@
 
 **biblioteca-de-prompts** is a full-stack web application for managing and organizing messages addressed to artificial intelligences, known as *prompts*. The application lets you create, edit, delete, duplicate, mark as favourite, share, export and import prompts, as well as organize them by hierarchical categories, tags, platforms, use cases, clients or projects, suggested models and languages. It also records the usage count of each prompt and the date it was last used.
 
-The current application is a **fork** of the repository `YellowBerry007/prompt-database`, whose original author is Berry (@ Yellowgrape). The fork is developed by **PáginaVIVA** and is hosted in the repository <https://github.com/omagallanes/p-database>. The Vercel project keeps the historical name `prompt-database`.
+The current application is a **fork** of the repository `YellowBerry007/prompt-database`, whose original author is Berry (@ Yellowgrape). The fork is developed by **PáginaVIVA** and is hosted in the public repository <https://github.com/paginaviva/biblioteca-de-prompts>. The Vercel project keeps the historical name `prompt-database`.
 
 ### 1.2 Important warning about the development model
 
@@ -94,7 +94,7 @@ Verified notes:
 ### 1.5 Directory structure (verified in the repository)
 
 ```
-p-database/
+biblioteca-de-prompts/
 ├── app/                    # Application routes (App Router)
 │   ├── (app)/              #   Protected sections: prompts, categories, tags,
 │   │                       #   taxonomy (seven pages), shared, auth/profile
@@ -221,8 +221,8 @@ The repository includes a development container configuration (`.devcontainer/de
 Open a terminal and run:
 
 ```bash
-git clone https://github.com/omagallanes/p-database.git
-cd p-database
+git clone https://github.com/paginaviva/biblioteca-de-prompts.git
+cd biblioteca-de-prompts
 ```
 
 > **Warning**: there is no alternative installation path. The project is not distributed as a package; the only way to obtain the code is by cloning the Git repository.
@@ -269,7 +269,7 @@ npm --version
 
 ### 4.1 Installation command
 
-From the root of the repository (`/workspaces/p-database` or the directory where you cloned it), run:
+From the root of the repository (`biblioteca-de-prompts` or the directory where you cloned it), run:
 
 ```bash
 npm install
@@ -707,7 +707,7 @@ The file is **versioned** in Git (it is not in `.gitignore`). Do not put secrets
 If the project is linked for the first time (or recreated from scratch), the steps are:
 
 1. Go to <https://vercel.com/new>.
-2. Import the repository `omagallanes/p-database`.
+2. Import the repository `paginaviva/biblioteca-de-prompts`.
 3. Recommended configuration (verified in the internal guide):
    - Framework: Next.js (auto-detected).
    - Root directory: `./` (the project root).
@@ -879,6 +879,33 @@ VERCEL_TOKEN="vcp_your_token" vercel deploy --prod
 3. The production seed requires defining `SEED_ADMIN_PASSWORD` and `SEED_USER_PASSWORD` in the execution environment and running `npm run db:seed`.
 
 Before touching the schema in production: export the prompts (the application offers JSON export), make a backup in Neon and test the whole flow in a staging database.
+
+### 9.11 Versioning and publishing
+
+The application version is defined in `package.json` (`version`) as the single source. `lib/version.ts` reads that value without duplicating it; the interface shows it at the bottom of the sidebar and the technical route `GET /api/version` returns `{ "version": "X.Y.Z" }`.
+
+**`Major.Minor.Patch` numbering**:
+
+- **Major**: changes of sufficient importance in architecture, data model, branding, public interfaces or compatibility. Decided by the leader.
+- **Minor**: every push to the `main` branch.
+- **Patch**: every commit that modifies the application. Decided and recorded by the developer in the commit itself and validated with the sprint.
+- When a component is incremented, the lower components reset to `0`.
+- Preliminary versions with the `-rc.N` suffix are only allowed as release candidates when the leader requests them; published versions use three numeric components.
+
+**Tags**: an annotated tag `vX.Y.Z` is created only for published versions, that is, versions validated and deployed to production; intermediate Patch commits are not tagged. The tag is kept locally and published to the remote. `v2.0.0` tags the current state after validating its sprint changes on the reference commit.
+
+**Publishing procedure**:
+
+1. Determine the applicable increment and update `package.json`, the matching version in `package-lock.json` and `CHANGELOG.md`.
+2. Verify: `npm run lint`, `npx tsc --noEmit`, `npm test` and `npm run build`.
+3. With the leader's express authorisation, commit the reference state with the project authorship.
+4. Create the annotated tag on the validated commit: `git tag -a vX.Y.Z -m "Version X.Y.Z"`.
+5. With the leader's express instruction, push the commit and tag: `git push origin main` and `git push origin vX.Y.Z`.
+6. Deploy manually to Vercel as described in section 9.7.
+7. Verify the visible version and `GET /api/version`; both must match `package.json` and the published tag.
+8. Publish the release notes on GitHub from `CHANGELOG.md` only with the leader's authorisation.
+
+On the website and in the README files the version will be derived from the published GitHub tags through the version badge, which is added in Sprint 02; the number is not duplicated by hand in those documents.
 
 ---
 
@@ -1066,7 +1093,7 @@ git add "app/(app)/prompts/page.tsx"
 
 | Task | Command |
 |---|---|
-| Clone the repository | `git clone https://github.com/omagallanes/p-database.git` |
+| Clone the repository | `git clone https://github.com/paginaviva/biblioteca-de-prompts.git` |
 | Install dependencies (with automatic Prisma generation) | `npm install` |
 | Reproducible installation | `npm ci` |
 | Generate the Prisma client | `npm run db:generate` |
@@ -1164,6 +1191,7 @@ VERCEL_TOKEN="vcp_your_token" vercel deploy --prod
 | `/api/user/profile` | GET, PATCH | Profile of the signed-in user |
 | `/api/user/password` | PATCH | Password change (increments `tokenVersion` and revokes previous sessions) |
 | `/api/user/preferences` | GET, PATCH | Interface preferences |
+| `/api/version` | GET | Application version (public, read-only) |
 | `/api/export/prompts` | GET | Export of your own prompts as JSON |
 | `/api/import/prompts` | POST | Import of prompts from JSON (versions 2.0 and 1.0) |
 | `/api/shared/prompts` | GET | Prompts shared by other users |
