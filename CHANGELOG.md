@@ -2,6 +2,39 @@
 
 Todas las versiones publicadas de la aplicación se registran en este archivo. La versión vigente se toma de `package.json` y de la etiqueta publicada en GitHub; este documento recoge las notas de cada versión.
 
+## [2.1.0] — 2026-12-27
+
+Versión con las mejoras de interfaz, capturas, integración MCP y permisos por usuario de los Sprints 02 a 05.
+
+### Añadido
+
+- Modo «Más usados» y paginación configurable (10, 20, 30, 40 y 50 elementos; valor predeterminado 20).
+- Estrella de favoritos al inicio del título en las vistas Lista y Más usados, y ruta `PATCH /api/prompts/[id]/favorite`.
+- Columna unificada «Edición»/«Edit» con acciones de copiar y editar.
+- Servidor MCP remoto en `/api/mcp` (Streamable HTTP) con las herramientas `create_prompt`, `search_prompts`, `get_prompt`, `update_prompt`, `delete_prompt` y `list_taxonomies`.
+- Token general de acceso MCP con hash SHA-256, correo administrador vinculado, gestión desde el perfil y valor mostrado una única vez.
+- Permisos por usuario `mcpAccess` y `restApiAccess` gestionados desde la pestaña Usuarios.
+- Limitación de peticiones MCP en PostgreSQL (80 por minuto y 300 por 5 minutos por token y dirección IP), auditoría y estadísticas de uso.
+- Sección `#capturas` en la web estática y ocho capturas WebP en la galería y los manuales de usuario.
+- Insignia de versión dinámica, selector de idioma con bandera y sección GitHub con atribución en la web estática.
+
+### Cambiado
+
+- Marca visible «Prompt Library» en inglés y «Biblioteca de Prompts» en español; repositorio renombrado a `paginaviva/prompt-library`.
+- Capa de dominio compartida en `lib/prompts/` con validación de catálogos, búsqueda, paginación y control de acceso; Zod actualizado a 4.
+- Títulos y denominaciones de modos y columnas localizados en inglés y español.
+- `GET /api/version` y pie del menú lateral toman la versión de `package.json` como fuente única.
+
+### Seguridad
+
+- Autenticación MCP mediante `Authorization: Bearer <token>` y cabecera `X-MCP-Email`, con comprobación de token habilitado, correo vinculado, usuario activo y permiso `mcpAccess`.
+- Las operaciones y errores MCP se auditan sin registrar valores de token ni contenido de prompts.
+- Protección del último administrador activo también frente a la desactivación de su acceso a la API REST.
+
+### Compatibilidad
+
+- Despliegue compatible con Vercel Hobby con Fluid Compute: hasta 300 segundos por función, 2 GB de memoria y 4,5 MB por petición y respuesta.
+
 ## [2.0.0] — 2026-12-26
 
 Primera versión numerada de la aplicación con el sistema `Major.Minor.Patch`.
