@@ -1,7 +1,7 @@
 # Manual de usuario — Biblioteca de Prompts
 
 > Aplicación web de gestión y organización de mensajes (prompts) para inteligencia artificial.
-> Nombre anterior: «Prompt Database».
+> Nombres anteriores: «Prompt DB» y «Prompt Database».
 > Fecha de creación: 7 de agosto de 2026.
 
 ---
@@ -17,7 +17,8 @@
 7. [Parte 7. Perfil y preferencias](#parte-7-perfil-y-preferencias)
 8. [Parte 8. Administración](#parte-8-administracion)
 9. [Parte 9. Preguntas frecuentes](#parte-9-preguntas-frecuentes)
-10. [Fecha de creación y nota de versión](#fecha-de-creacion-y-nota-de-version)
+10. [Parte 10. Capturas de pantalla](#parte-10-capturas-de-pantalla)
+11. [Fecha de creación y nota de versión](#fecha-de-creacion-y-nota-de-version)
 
 ---
 
@@ -25,7 +26,7 @@
 
 ### 1.1 Qué es la aplicación
 
-- La Biblioteca de Prompts (antes «Prompt Database») es una aplicación web de gestión y organización de mensajes (prompts) para inteligencia artificial.
+- La Biblioteca de Prompts (en inglés, «Prompt Library»; antes «Prompt DB» y «Prompt Database») es una aplicación web de gestión y organización de mensajes (prompts) para inteligencia artificial.
 - Permite crear, editar, eliminar, buscar y clasificar mensajes desde el navegador, sin instalación local.
 - Cada mensaje se guarda con título, descripción, contenido y metadatos de organización.
 - La aplicación registra el uso de cada mensaje: número de usos y fecha del último uso.
@@ -103,19 +104,19 @@ graph TD
     C --> C2[Nuevo prompt]
     C --> C3[Exportar]
     C --> C4[Importar]
-    C --> C5[Opciones de sesión e idioma]
-    D --> D1[Vista de tarjetas o de lista]
+    C --> C5[Opciones de sesión y perfil]
+    D --> D1[Vista de tarjetas, de lista o de Más usados]
 ```
 
 - Barra lateral: navegación entre Prompts, Categorías, Etiquetas, Compartidos y Taxonomía; se puede contraer y expandir.
-- Barra superior: buscador, botón «Nuevo prompt», «Exportar», «Importar» y opciones de sesión e idioma.
-- Zona de contenido: mensajes en vista de tarjetas o de lista, con los filtros aplicados.
-- Las columnas visibles de la lista y de las tarjetas se configuran en el perfil (véase la Parte 7).
+- Barra superior: buscador, botón «Nuevo prompt», «Exportar», «Importar» y opciones de sesión y acceso al perfil.
+- Zona de contenido: mensajes en vista de tarjetas, de lista o de Más usados, con los filtros aplicados.
+- Las columnas visibles de la lista, las tarjetas y el modo Más usados se configuran en el perfil (véase la Parte 7).
 
 ### 2.4 Idioma de la interfaz
 
 - La aplicación ofrece español e inglés.
-- La selección se realiza desde el perfil de usuario (véase la Parte 7).
+- La selección se realiza desde la pestaña «Cuenta» del perfil de usuario (véase la Parte 7).
 - Existe la opción «Automático (navegador)», que toma el idioma configurado en el navegador.
 
 ---
@@ -154,7 +155,7 @@ graph TD
 
 ### 3.3 Editar un mensaje
 
-- Localice el mensaje en la lista o en las tarjetas.
+- Localice el mensaje en la lista o en las tarjetas. En la lista, el icono de editar comparte la columna «Edición» con el de copiar.
 - Haga clic en «Editar».
 - Modifique los campos necesarios.
 - Haga clic en «Guardar».
@@ -182,6 +183,8 @@ graph TD
 ### 3.7 Favoritos
 
 - Seleccione la opción «Marcar como favorito» en el formulario del mensaje.
+- En los modos Lista y Más usados, pulse la estrella al inicio del título para marcar o desmarcar el favorito: la estrella rellena indica favorito y la de contorno indica que no lo es. El título almacenado y su copiado no cambian.
+- En el modo Tarjetas, la estrella junto al título indica el estado sin ser pulsable.
 - Para mostrar únicamente los favoritos, active «Mostrar solo favoritos» en la barra superior.
 
 ### 3.8 Seguimiento de uso
@@ -272,12 +275,17 @@ graph TD
 - Muestre u oculte el panel de filtros con «Mostrar filtros» u «Ocultar filtros».
 - El número de filtros activos aparece en la barra superior.
 - Use «Limpiar filtros» para retirar todos los filtros de una vez.
+- En el modo Más usados, el panel y el botón de filtros quedan deshabilitados y el interruptor de favoritos se oculta; la búsqueda de la barra superior sigue operativa y los filtros de la URL no se aplican.
 
 ### 5.3 Vista de resultados
 
-- Conmutador de vista: «Tarjetas» o «Lista».
+- Conmutador de vista: «Tarjetas», «Lista» y «Más usados».
+- El título de la página cambia según el modo activo: «Tarjetas de Prompts», «Lista de Prompts» o «Más usados».
+- El modo Más usados muestra únicamente mensajes con algún uso y excluye los borradores; ordena de mayor a menor uso y, en empates, por orden alfabético. Usa las columnas configuradas para la vista de lista.
 - Las columnas visibles y su orden se configuran en el perfil, pestaña «Escritorio».
 - La página indica el número de mensajes encontrados.
+- La paginación aparece en la parte inferior del listado con página actual, total, botones anterior y siguiente y números de página; se aplica a los tres modos.
+- La cantidad de mensajes por página (10, 20, 30, 40 o 50; 20 por defecto) se configura en la pestaña «Escritorio» del perfil y se comparte entre los tres modos. Al cambiar filtros, tamaño de página o modo se vuelve a la página 1; si la página actual queda vacía se corrige.
 
 ---
 
@@ -314,13 +322,14 @@ graph TD
 
 | Pestaña | Contenido |
 |---|---|
-| Cuenta | Datos personales, cambio de nombre y cambio de contraseña |
+| Cuenta | Datos personales, idioma, cambio de nombre y cambio de contraseña |
 | Escritorio | Preferencias de la interfaz |
 | Usuarios | Gestión de usuarios; visible únicamente para el rol administrador (véase la Parte 8) |
 
 ### 7.3 Pestaña «Cuenta»
 
 - Muestra el nombre, el correo electrónico y el rol.
+- Idioma: seleccione «Automático (navegador)», «Español» o «Inglés».
 - Cambiar nombre:
   - «Cambiar nombre».
   - Escriba el nuevo nombre.
@@ -336,11 +345,11 @@ graph TD
 
 | Preferencia | Opciones |
 |---|---|
-| Idioma | «Automático (navegador)», Español, Inglés (únicos idiomas disponibles) |
 | Tema | «Claro» u «Oscuro» |
 | Color de la interfaz | Selección de color, con opción de color personalizado en formato hexadecimal |
 | Orden de las cajas de filtros | Reordena las cajas de filtros de la página de Prompts |
-| Columnas de lista y tarjetas | Elige qué campos se muestran y su orden en las vistas de lista y de tarjetas |
+| Prompts por página | Elige 10, 20, 30, 40 o 50 mensajes por página (20 por defecto) |
+| Columnas de lista y tarjetas | Elige qué campos se muestran y su orden en las vistas de lista, tarjetas y Más usados |
 
 ---
 
@@ -381,18 +390,57 @@ graph TD
 | ¿Cuántos niveles de categorías puedo crear? | Máximo 2 niveles: categoría principal y subcategoría. La aplicación impide anidar a más de 2 niveles. |
 | ¿Qué ocurre con mis mensajes si elimino una categoría o una etiqueta? | Nada: los mensajes vinculados no se ven afectados. |
 | ¿Puedo recuperar un mensaje eliminado? | En la interfaz no figura ninguna opción de deshacer ni de papelera; no disponemos de información verificada sobre recuperación. |
-| ¿Para qué sirve el contador de usos? | Registra cuántas veces se ha copiado el mensaje y la fecha del último uso; se incrementa al copiar el mensaje al portapapeles. |
+| ¿Para qué sirve el contador de usos? | Registra cuántas veces se ha copiado el mensaje y la fecha del último uso; se incrementa al copiar el mensaje al portapapeles. El modo Más usados ordena por este contador. |
+| ¿Cómo marco un favorito desde el listado? | En los modos Lista y Más usados, pulse la estrella al inicio del título del mensaje. |
 | ¿Puedo editar los mensajes compartidos por otros usuarios? | No. La vista de mensajes compartidos es de solo lectura. |
 | ¿Puedo importar mensajes desde otras aplicaciones? | Solo se aceptan archivos JSON exportados desde esta aplicación. |
 | ¿Qué hago si olvido la contraseña? | No disponemos de información verificada sobre un flujo de recuperación de contraseña; contacte con el administrador de la aplicación. |
 | ¿Por qué veo el aviso «Demasiados intentos»? | La aplicación limita los intentos de acceso fallidos y bloquea temporalmente la cuenta; espere e intente de nuevo más tarde. |
-| ¿Cómo cambio el idioma de la interfaz? | Desde el perfil, pestaña «Escritorio», opción «Idioma»: automático (navegador), español o inglés. |
+| ¿Cómo cambio el idioma de la interfaz? | Desde el perfil, pestaña «Cuenta», opción «Idioma»: automático (navegador), español o inglés. |
 | ¿Puedo copiar un mensaje con un solo clic? | Sí: el botón «Copiar» copia el contenido al portapapeles con un clic y actualiza el seguimiento de uso. |
+
+---
+
+## Parte 10. Capturas de pantalla
+
+Las capturas muestran la interfaz de la aplicación en inglés y se reutilizan en las versiones española e inglesa.
+
+### 10.1 Pantalla principal
+
+![Listado de prompts con búsqueda y filtros](../screenshots/pantalla-principal.webp)
+
+### 10.2 Formulario de creación y edición
+
+![Formulario de creación y edición de un prompt](../screenshots/pantalla-formulario.webp)
+
+### 10.3 Detalle de un prompt
+
+![Detalle de un prompt con botón de copiar](../screenshots/pantalla-detalle.webp)
+
+### 10.4 Categorías
+
+![Gestión de categorías jerárquicas](../screenshots/pantalla-categorias.webp)
+
+### 10.5 Etiquetas
+
+![Gestión de etiquetas](../screenshots/pantalla-etiquetas.webp)
+
+### 10.6 Perfil de usuario
+
+![Perfil de usuario con pestañas](../screenshots/pantalla-perfil.webp)
+
+### 10.7 Administración de usuarios
+
+![Gestión de usuarios para administradores](../screenshots/pantalla-administracion.webp)
+
+### 10.8 Selector de idioma
+
+![Selector de idioma de la interfaz](../screenshots/pantalla-idiomas.webp)
 
 ---
 
 ## Fecha de creación y nota de versión
 
 - Fecha de creación: 7 de agosto de 2026.
-- Versión del manual: 1.0.
-- Nota de versión: manual inicial, redactado conforme al estado actual de la aplicación en producción (despliegue en Vercel con base de datos PostgreSQL en Neon). La aplicación se denominaba anteriormente «Prompt Database». Cualquier cambio futuro de la aplicación requerirá la actualización de este manual.
+- Versión del manual: 1.3.
+- Nota de versión: manual actualizado el 26 de diciembre de 2026 para reflejar la marca definitiva «Biblioteca de Prompts» en español y «Prompt Library» en inglés, el modo Más usados, la paginación configurable, la estrella de favoritos en el título, la columna unificada «Edición» e incorporar las capturas de pantalla con sus textos alternativos. La aplicación se denominaba anteriormente «Prompt DB» y «Prompt Database». Cualquier cambio futuro de la aplicación requerirá la actualización de este manual.

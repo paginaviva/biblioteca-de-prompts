@@ -9,15 +9,21 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { useUIContext } from "@/contexts/UIContext"
+import { useViewMode } from "@/contexts/ViewModeContext"
 import { Plus, Search, SlidersHorizontal } from "lucide-react"
 
 function FavoritesSwitch() {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const { viewMode } = useViewMode()
   const t = useTranslations("Topbar")
 
   const isFavorite = searchParams.get("isFavorite") === "true"
+
+  if (pathname === "/prompts" && viewMode === "most-used") {
+    return null
+  }
 
   const handleToggle = (checked: boolean) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -54,11 +60,13 @@ export function Topbar() {
   const router = useRouter()
   const pathname = usePathname()
   const { filtersVisible, setFiltersVisible, activeFilterCount } = useUIContext()
+  const { viewMode } = useViewMode()
   const t = useTranslations("Topbar")
   const tCommon = useTranslations("Common")
   const [searchQuery, setSearchQuery] = useState("")
 
-  const showFilterBadge = !filtersVisible && pathname === "/prompts" && activeFilterCount > 0
+  const filtersDisabled = pathname === "/prompts" && viewMode === "most-used"
+  const showFilterBadge = !filtersDisabled && !filtersVisible && pathname === "/prompts" && activeFilterCount > 0
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
@@ -113,6 +121,7 @@ export function Topbar() {
             <Button
               variant="outline"
               onClick={() => setFiltersVisible(!filtersVisible)}
+              disabled={filtersDisabled}
               aria-label={filtersVisible ? t("hideFilters") : t("showFilters")}
               className="border-accent hover:bg-accent-soft hover:border-accent"
             >

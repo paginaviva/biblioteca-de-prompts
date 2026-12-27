@@ -1,7 +1,7 @@
 # User Manual — Prompt Library
 
 > Web application for managing and organising prompts for artificial intelligence.
-> Former name: «Prompt Database».
+> Former names: "Prompt DB" and "Prompt Database".
 > Creation date: 7 August 2026.
 
 ---
@@ -17,7 +17,8 @@
 7. [Part 7. Profile and preferences](#part-7-profile-and-preferences)
 8. [Part 8. Administration](#part-8-administration)
 9. [Part 9. Frequently asked questions](#part-9-frequently-asked-questions)
-10. [Creation date and version note](#creation-date-and-version-note)
+10. [Part 10. Screenshots](#part-10-screenshots)
+11. [Creation date and version note](#creation-date-and-version-note)
 
 ---
 
@@ -25,7 +26,7 @@
 
 ### 1.1 What the application is
 
-- Prompt Library (formerly «Prompt Database») is a web application for managing and organising prompts for artificial intelligence.
+- Prompt Library (in Spanish, «Biblioteca de Prompts»; formerly «Prompt DB» and «Prompt Database») is a web application for managing and organising prompts for artificial intelligence.
 - It allows you to create, edit, delete, search and classify prompts from your browser, with no local installation.
 - Each prompt is stored with a title, a description, its content and organisational metadata.
 - The application tracks the usage of each prompt: usage count and last used date.
@@ -103,19 +104,19 @@ graph TD
     C --> C2[New Prompt]
     C --> C3[Export]
     C --> C4[Import]
-    C --> C5[Session and language options]
-    D --> D1[Card or list view]
+    C --> C5[Session and profile options]
+    D --> D1[Card, list or Most Used view]
 ```
 
 - Sidebar: navigation between Prompts, Categories, Tags, Shared and Taxonomy; it can be collapsed and expanded.
-- Top bar: search box, «New Prompt» button, «Export», «Import» and session and language options.
-- Content area: prompts in card or list view, with the active filters applied.
-- The visible columns of the list and the cards are configured in the profile (see Part 7).
+- Top bar: search box, «New Prompt» button, «Export», «Import» and session and profile access options.
+- Content area: prompts in card, list or Most Used view, with the active filters applied.
+- The visible columns of the list, the cards and the Most Used mode are configured in the profile (see Part 7).
 
 ### 2.4 Interface language
 
 - The application offers Spanish and English.
-- The selection is made from the user profile (see Part 7).
+- The selection is made from the «Account» tab of the user profile (see Part 7).
 - The «Automatic (browser)» option uses the language configured in the browser.
 
 ---
@@ -154,7 +155,7 @@ graph TD
 
 ### 3.3 Editing a prompt
 
-- Find the prompt in the list or in the cards.
+- Find the prompt in the list or in the cards. In the list, the edit icon shares the «Edit» column with the copy icon.
 - Click «Edit».
 - Change the required fields.
 - Click «Save».
@@ -182,6 +183,8 @@ graph TD
 ### 3.7 Favorites
 
 - Select the «Mark as favorite» option in the prompt form.
+- In List and Most Used modes, click the star at the start of the title to mark or unmark the favourite: a filled star means favourite and an outline star means it is not. The stored title and its copying do not change.
+- In Cards mode, the star next to the title shows the status without being clickable.
 - To show only favorites, enable «Show favorites only» in the top bar.
 
 ### 3.8 Usage tracking
@@ -272,12 +275,17 @@ graph TD
 - Show or hide the filter panel with «Show filters» or «Hide filters».
 - The number of active filters appears in the top bar.
 - Use «Clear filters» to remove all filters at once.
+- In Most Used mode, the filter panel and button are disabled and the favourites switch is hidden; the top bar search remains operational and URL filters are not applied.
 
 ### 5.3 Results view
 
-- View toggle: «Cards» or «List».
+- View toggle: «Cards», «List» and «Most Used».
+- The page title changes with the active mode: «Prompt Cards», «Prompt List» or «Most Used».
+- Most Used mode shows only prompts with at least one use and excludes drafts; it sorts by descending usage and, on ties, alphabetically. It uses the columns configured for List view.
 - The visible columns and their order are configured in the profile, «Dashboard» tab.
 - The page shows the number of prompts found.
+- Pagination appears at the bottom of the list with current page, total, previous and next buttons and page numbers; it applies to all three modes.
+- The number of prompts per page (10, 20, 30, 40 or 50; 20 by default) is configured in the «Dashboard» tab of the profile and shared by all three modes. Changing filters, page size or mode returns to page 1; if the current page becomes empty it is corrected.
 
 ---
 
@@ -314,13 +322,14 @@ graph TD
 
 | Tab | Content |
 |---|---|
-| Account | Personal data, change name and change password |
+| Account | Personal data, language, change name and change password |
 | Dashboard | Interface preferences |
 | Users | User management; visible only to the administrator role (see Part 8) |
 
 ### 7.3 «Account» tab
 
 - Shows the name, the email and the role.
+- Language: select «Automatic (browser)», «Spanish» or «English».
 - Changing the name:
   - «Change name».
   - Enter the new name.
@@ -336,11 +345,11 @@ graph TD
 
 | Preference | Options |
 |---|---|
-| Language | «Automatic (browser)», Spanish, English (the only available languages) |
 | Theme | «Light» or «Dark» |
 | Interface colour | Colour selection, with a custom colour option in hexadecimal format |
 | Filter box order | Reorders the filter boxes on the Prompts page |
-| List and card columns | Choose which fields are shown and their order in the list and card views |
+| Prompts per page | Choose 10, 20, 30, 40 or 50 prompts per page (20 by default) |
+| List and card columns | Choose which fields are shown and their order in the list, cards and Most Used views |
 
 ---
 
@@ -381,18 +390,57 @@ graph TD
 | How many category levels can I create? | Maximum 2 levels: main category and subcategory. The application prevents nesting beyond 2 levels. |
 | What happens to my prompts if I delete a category or a tag? | Nothing: the linked prompts are not affected. |
 | Can I recover a deleted prompt? | The interface offers no undo option and no recovery bin; we have no verified information about recovery. |
-| What is the usage counter for? | It records how many times the prompt has been copied and the last used date; it increases when you copy the prompt to the clipboard. |
+| What is the usage counter for? | It records how many times the prompt has been copied and the last used date; it increases when you copy the prompt to the clipboard. Most Used mode sorts by this counter. |
+| How do I mark a favourite from the list? | In List and Most Used modes, click the star at the start of the prompt title. |
 | Can I edit prompts shared by other users? | No. The shared prompts view is read-only. |
 | Can I import prompts from other applications? | Only JSON files exported from this application are accepted. |
 | What do I do if I forget my password? | We have no verified information about a password recovery flow; contact the application administrator. |
 | Why do I see the «Too many attempts» notice? | The application limits failed sign-in attempts and temporarily locks the account; wait and try again later. |
-| How do I change the interface language? | From the profile, «Dashboard» tab, «Language» option: automatic (browser), Spanish or English. |
+| How do I change the interface language? | From the profile, «Account» tab, «Language» option: automatic (browser), Spanish or English. |
 | Can I copy a prompt with one click? | Yes: the «Copy» button copies the content to the clipboard with one click and updates the usage tracking. |
+
+---
+
+## Part 10. Screenshots
+
+The screenshots show the application interface in English and are reused in the Spanish and English versions.
+
+### 10.1 Main screen
+
+![Prompt list with search and filters](../screenshots/pantalla-principal.webp)
+
+### 10.2 Prompt creation and editing form
+
+![Prompt creation and editing form](../screenshots/pantalla-formulario.webp)
+
+### 10.3 Prompt detail
+
+![Prompt detail with copy button](../screenshots/pantalla-detalle.webp)
+
+### 10.4 Categories
+
+![Hierarchical category management](../screenshots/pantalla-categorias.webp)
+
+### 10.5 Tags
+
+![Tag management](../screenshots/pantalla-etiquetas.webp)
+
+### 10.6 User profile
+
+![User profile with tabs](../screenshots/pantalla-perfil.webp)
+
+### 10.7 User administration
+
+![User management for administrators](../screenshots/pantalla-administracion.webp)
+
+### 10.8 Language selector
+
+![Interface language selector](../screenshots/pantalla-idiomas.webp)
 
 ---
 
 ## Creation date and version note
 
 - Creation date: 7 August 2026.
-- Manual version: 1.0.
-- Version note: initial manual, written according to the current state of the application in production (deployment on Vercel with a PostgreSQL database on Neon). The application was formerly called «Prompt Database». Any future change to the application will require updating this manual.
+- Manual version: 1.3.
+- Version note: manual updated on 26 December 2026 to reflect the definitive brand "Prompt Library" in English and "Biblioteca de Prompts" in Spanish, the Most Used mode, configurable pagination, the favourite star in the title, the unified «Edit» column and the screenshots with their alternative texts. The application was formerly called "Prompt DB" and "Prompt Database". Any future change to the application will require updating this manual.

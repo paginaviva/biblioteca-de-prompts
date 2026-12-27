@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Prompt Database",
+    "title": "Biblioteca de Prompts",
     "description": "Gestiona y organiza tus prompts de IA"
   },
   "Common": {
@@ -17,7 +17,7 @@
     "edit": "Editar"
   },
   "Sidebar": {
-    "appName": "Prompt DB",
+    "appName": "Biblioteca de Prompts",
     "prompts": "Prompts",
     "categories": "Categorías",
     "tags": "Etiquetas",
@@ -80,12 +80,15 @@
     "showFavoritesOnly": "Mostrar solo favoritos"
   },
   "PromptsPage": {
-    "title": "Prompts",
+    "titleCards": "Tarjetas de Prompts",
+    "titleList": "Lista de Prompts",
+    "titleMostUsed": "Más usados",
     "promptsFound": "{count, plural, =0 {Ningún prompt encontrado} one {# prompt encontrado} other {# prompts encontrados}}"
   },
   "ViewToggle": {
     "cards": "Tarjetas",
-    "list": "Lista"
+    "list": "Lista",
+    "mostUsed": "Más usados"
   },
   "PromptFilters": {
     "title": "Filtros",
@@ -116,14 +119,15 @@
   "PromptList": {
     "noPromptsFound": "No se encontraron prompts.",
     "createFirstPrompt": "Crea tu primer prompt",
-    "colCopy": "Copiar",
-    "colEdit": "Editar",
+    "colEdit": "Edición",
     "colTitle": "Título",
     "colStatus": "Estado",
     "colPlatforms": "Plataformas",
     "colCategories": "Categorías",
     "colTags": "Etiquetas",
     "colClientProject": "Cliente/Proyecto",
+    "addToFavorites": "Añadir a favoritos",
+    "removeFromFavorites": "Quitar de favoritos",
     "uses": "{count, plural, one {uso} other {usos}}",
     "byUser": "por {name}"
   },
@@ -302,12 +306,15 @@
     "accentHexLabel": "Color personalizado (HEX)",
     "filterOrderLabel": "Orden de las cajas de filtros",
     "filterOrderHint": "Reordena las cajas de filtros de la página de prompts",
+    "pageSizeLabel": "Prompts por página",
+    "pageSizeHint": "Elige cuántos prompts mostrar por página en los tres modos de visualización",
     "columnsLabel": "Columnas de lista y tarjetas",
-    "columnsHint": "Elige qué campos mostrar y su orden (aplica a lista y tarjetas)",
+    "columnsHint": "Elige qué campos mostrar y su orden (aplica a lista, tarjetas y Más usados)",
     "moveUp": "Subir",
     "moveDown": "Bajar",
     "confirmPassword": "Confirmar nueva contraseña",
-    "passwordMismatch": "Las contraseñas no coinciden"
+    "passwordMismatch": "Las contraseñas no coinciden",
+    "mcpTab": "MCP"
   },
   "Users": {
     "title": "Gestión de usuarios",
@@ -335,7 +342,12 @@
     "deactivateConfirm": "Se cerrarán todas las sesiones abiertas y el usuario no podrá iniciar sesión. ¿Continuar?",
     "createdAt": "Fecha de alta",
     "confirmPassword": "Confirmar nueva contraseña",
-    "passwordMismatch": "Las contraseñas no coinciden"
+    "passwordMismatch": "Las contraseñas no coinciden",
+    "access": "Acceso",
+    "accessMcp": "MCP",
+    "accessRestApi": "API REST",
+    "enabled": "Activado",
+    "disabled": "Desactivado"
   },
   "Columns": {
     "status": "Estado",
@@ -356,6 +368,12 @@
     "language": "Idioma",
     "clientProject": "Cliente / Proyecto",
     "useCase": "Caso de uso"
+  },
+  "Pagination": {
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "pageInfo": "Página {current} de {total}",
+    "pageNumber": "Página {page}"
   },
   "NotFound": {
     "code": "404",
@@ -457,6 +475,44 @@
     "userActivated": "Usuario activado correctamente",
     "userDeactivated": "Usuario desactivado correctamente",
     "userCreated": "Usuario creado correctamente",
-    "userUpdated": "Usuario actualizado correctamente"
+    "userUpdated": "Usuario actualizado correctamente",
+    "versionConflict": "El prompt ha cambiado desde la versión esperada",
+    "invalidTaxonomy": "Valor de taxonomía no válido",
+    "cannotDisableOwnRestApi": "No puede desactivar su propio acceso a la API REST",
+    "mcpInvalidOwner": "El correo indicado debe pertenecer a una cuenta administradora activa",
+    "mcpTokenNotFound": "No hay ningún token MCP activo"
+  },
+  "Mcp": {
+    "title": "Integración MCP",
+    "subtitle": "Gestiona el token de acceso y consulta las estadísticas de uso",
+    "loading": "Cargando integración MCP...",
+    "enabled": "Habilitado",
+    "disabled": "Deshabilitado",
+    "lastUsed": "Último uso",
+    "never": "Nunca",
+    "emailLabel": "Correo de la cuenta administradora",
+    "emailHint": "admin@ejemplo.com",
+    "emailHelp": "El token se vincula a este correo; las peticiones MCP deben enviarlo en la cabecera X-MCP-Email.",
+    "generate": "Generar token",
+    "rotate": "Cambiar token",
+    "rotateConfirm": "El token actual quedará revocado y dejará de funcionar. ¿Continuar?",
+    "revoke": "Revocar token",
+    "revokeConfirm": "El token quedará revocado y no se podrá recuperar. ¿Continuar?",
+    "enable": "Habilitar",
+    "disable": "Deshabilitar",
+    "tokenGenerated": "Token generado correctamente",
+    "tokenRevoked": "Token revocado correctamente",
+    "tokenOnceTitle": "Guarde este token ahora",
+    "tokenOnceWarning": "El valor completo se muestra una sola vez y no se puede recuperar después.",
+    "copyToken": "Copiar token",
+    "copied": "Token copiado",
+    "copyFailed": "No se pudo copiar el token",
+    "hideToken": "Ocultar token",
+    "statsTitle": "Estadísticas de uso por herramienta y usuario",
+    "statsEmpty": "Sin uso registrado",
+    "tool": "Herramienta",
+    "user": "Usuario",
+    "calls": "Llamadas",
+    "lastUsage": "Último uso"
   }
 }

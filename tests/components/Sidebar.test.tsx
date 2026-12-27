@@ -55,7 +55,7 @@ describe("Sidebar", () => {
     // Assert — the base links (Prompts, Shared) and the profile are
     // rendered; Categories/Tags moved under the admin-only Taxonomy
     // dropdown, so they are absent for a regular user.
-    expect(screen.getByText("Prompt DB")).toBeInTheDocument()
+    expect(screen.getByText("Prompt Library")).toBeInTheDocument()
     expect(screen.getByText("Prompts")).toBeInTheDocument()
     expect(screen.getByText("Shared")).toBeInTheDocument()
     expect(screen.queryByText("Categories")).not.toBeInTheDocument()
@@ -70,7 +70,7 @@ describe("Sidebar", () => {
 
     // Assert
     expect(container.firstChild).toHaveClass("w-16")
-    expect(screen.queryByText("Prompt DB")).not.toBeInTheDocument()
+    expect(screen.queryByText("Prompt Library")).not.toBeInTheDocument()
     // Nav names only exist as opacity-0 tooltips when collapsed
     expect(screen.queryByText("Prompts")).toHaveClass("opacity-0")
   })

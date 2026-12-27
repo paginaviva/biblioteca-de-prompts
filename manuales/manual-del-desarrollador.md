@@ -1,10 +1,10 @@
-# Manual del Desarrollador e Instalador — biblioteca-de-prompts
+# Manual del Desarrollador e Instalador — Biblioteca de Prompts
 
-> **Aplicación**: biblioteca-de-prompts (antes «Prompt Database»)
-> **Tenedor desarrollado por**: PáginaVIVA (repositorio original: `YellowBerry007/prompt-database`, autor Berry @ Yellowgrape)
-> **Repositorio actual**: <https://github.com/paginaviva/biblioteca-de-prompts>
+> **Aplicación**: Biblioteca de Prompts (en inglés, «Prompt Library»; antes «Prompt DB» y «Prompt Database»)
+> **Clon desarrollado por**: PáginaVIVA (repositorio original: `YellowBerry007/prompt-database`, autor Berry @ Yellowgrape)
+> **Repositorio actual**: <https://github.com/paginaviva/prompt-library>
 > **Despliegue**: producción en Vercel + Neon.tech PostgreSQL
-> **Versión del manual**: 1.2 — actualizado el 26 de diciembre de 2026 (versionado y publicación; repositorio público vigente y decisión de idiomas; base verificada contra el código el 7 de agosto de 2026)
+> **Versión del manual**: 1.5 — actualizado el 26 de diciembre de 2026 (marca, slug, insignias, selector de idioma y sección GitHub; favoritos en el título, columna unificada, modo Más usados y paginación; medición de pruebas actualizada; versionado y publicación; base verificada contra el código el 7 de agosto de 2026)
 
 ---
 
@@ -33,9 +33,9 @@
 
 ### 1.1 Qué es la aplicación
 
-**biblioteca-de-prompts** es una aplicación web de pila completa (full-stack) para la gestión y la organización de mensajes dirigidos a inteligencias artificiales, conocidos como *prompts*. La aplicación permite crear, editar, eliminar, duplicar, marcar como favoritos, compartir, exportar e importar mensajes, así como organizarlos mediante categorías jerárquicas, etiquetas, plataformas, casos de uso, clientes o proyectos, modelos sugeridos y lenguajes. También registra el número de usos de cada mensaje y la fecha del último uso.
+**Biblioteca de Prompts** es una aplicación web de pila completa (full-stack) para la gestión y la organización de mensajes dirigidos a inteligencias artificiales, conocidos como *prompts*. La aplicación permite crear, editar, eliminar, duplicar, marcar como favoritos, compartir, exportar e importar mensajes, así como organizarlos mediante categorías jerárquicas, etiquetas, plataformas, casos de uso, clientes o proyectos, modelos sugeridos y lenguajes. También registra el número de usos de cada mensaje y la fecha del último uso.
 
-La aplicación actual es un **tenedor (fork)** del repositorio `YellowBerry007/prompt-database`, cuyo autor original es Berry (@ Yellowgrape). El tenedor lo desarrolla **PáginaVIVA** y se aloja en el repositorio público <https://github.com/paginaviva/biblioteca-de-prompts>. El proyecto en Vercel conserva el nombre histórico `prompt-database`.
+La aplicación actual es un **clon** del repositorio `YellowBerry007/prompt-database`, cuyo autor original es Berry (@ Yellowgrape). El clon lo desarrolla **PáginaVIVA** y se aloja en el repositorio público <https://github.com/paginaviva/prompt-library>. El proyecto en Vercel conserva el nombre histórico `prompt-database`.
 
 ### 1.2 Advertencia importante sobre el modelo de desarrollo
 
@@ -94,7 +94,7 @@ Notas verificadas:
 ### 1.5 Estructura de directorios (verificada en el repositorio)
 
 ```
-biblioteca-de-prompts/
+prompt-library/
 ├── app/                    # Rutas de la aplicación (App Router)
 │   ├── (app)/              #   Secciones protegidas: prompts, categories, tags,
 │   │                       #   taxonomy (siete páginas), shared, auth/profile
@@ -104,13 +104,13 @@ biblioteca-de-prompts/
 │   ├── auth/               #   Sesión y formularios de autenticación
 │   ├── layout/             #   Barra superior y barra lateral
 │   ├── profile/            #   Perfil de usuario (pestañas)
-│   ├── prompt/             #   Formulario, listado y filtros de mensajes
+│   ├── prompt/             #   Formulario, listado, filtros, paginación, título y favoritos
 │   ├── shared/             #   Mensajes compartidos
 │   ├── taxonomy/           #   Gestión de catálogos (taxonomía)
 │   └── ui/                 #   Componentes shadcn/ui
-├── contexts/               # Contextos de React (UIContext: tema, columnas, preferencias)
+├── contexts/               # Contextos de React (UIContext y ViewModeContext)
 ├── i18n/                   # Configuración de idiomas (locales.ts, request.ts)
-├── lib/                    # Prisma, autenticación, utilidades
+├── lib/                    # Prisma, autenticación, preferencias y utilidades
 ├── messages/               # Catálogos de traducción (es-ES.json, en-GB.json)
 ├── prisma/                 # Esquema, semilla y script de migración de datos
 ├── tests/                  # Pruebas Jest (api, components, i18n, unit)
@@ -128,17 +128,20 @@ biblioteca-de-prompts/
 - Organización mediante categorías jerárquicas (relación de árbol con padre e hijos) y etiquetas.
 - Filtrado por categoría, etiquetas, plataforma, estado, lenguaje, casos de uso, clientes o proyectos y modelos, además de la vista de favoritos.
 - Búsqueda de texto completo sobre el título, la descripción y el cuerpo del mensaje.
+- Tres modos de visualización: Tarjetas, Lista y Más usados; este último muestra solo mensajes con uso y sin estado borrador, ordenados por uso descendente y título en empates, con los filtros laterales deshabilitados.
+- Estrella de favoritos interactiva al inicio del título en Lista y Más usados; columna unificada «Edición»/«Edit» con copiar y editar.
+- Paginación en los tres modos con cantidad por página configurable en la cuenta (10, 20, 30, 40 o 50; 20 por defecto).
 - Registro de uso (contador de usos y fecha del último uso) al copiar un mensaje.
 - Exportación e importación en formato JSON (la exportación produce formato versión 2.0 con relaciones N:M como matrices; la importación acepta tanto la versión 2.0 como la versión 1.0 heredada).
 - Aislamiento por usuario: cada usuario ve exclusivamente sus propios mensajes (la lista, la búsqueda, los filtros, el detalle, el uso, la exportación y la importación filtran por propietario). Los mensajes ajenos devuelven un error 404 para no revelar su existencia.
 - Compartir mensajes: la página `/shared` muestra los mensajes compartidos por **otros** usuarios; el detalle es de solo lectura y permite copiar (lo que incrementa el contador de uso).
 - Gestión de usuarios por parte del administrador: alta, edición, desactivación y eliminación. No se puede desactivar ni eliminar al último administrador activo.
-- Personalización de la cuenta: idioma, tema claro u oscuro, color de acento, orden de los filtros y columnas del listado.
+- Personalización de la cuenta: idioma, tema claro u oscuro, color de acento, orden de los filtros, columnas del listado, modo de visualización y cantidad de mensajes por página.
 - Internacionalización con dos idiomas activos: inglés británico y español de España.
 
 ### 1.7 Sobre el archivo README.md del repositorio
 
-El archivo `README.md` conserva contenido del tenedor original y **no debe tomarse como referencia fiable** para este proyecto. Entre los desajustes verificados se encuentran:
+El archivo `README.md` conserva contenido del proyecto original y **no debe tomarse como referencia fiable** para este proyecto. Entre los desajustes verificados se encuentran:
 
 - Menciona un archivo `docs/index.md` que no existe en el repositorio (existe `docs/README.md` en su lugar).
 - Menciona `DOCKER.md` y `DEPLOYMENT.md`, archivos que no existen.
@@ -221,8 +224,8 @@ El repositorio incluye una configuración de contenedor de desarrollo (`.devcont
 Abra una terminal y ejecute:
 
 ```bash
-git clone https://github.com/paginaviva/biblioteca-de-prompts.git
-cd biblioteca-de-prompts
+git clone https://github.com/paginaviva/prompt-library.git
+cd prompt-library
 ```
 
 > **Advertencia**: no existe una ruta de instalación alternativa. El proyecto no se distribuye como paquete; la única forma de obtener el código es la clonación del repositorio de Git.
@@ -269,7 +272,7 @@ npm --version
 
 ### 4.1 Comando de instalación
 
-Desde la raíz del repositorio (`biblioteca-de-prompts` o el directorio en el que lo haya clonado), ejecute:
+Desde la raíz del repositorio (`prompt-library` o el directorio en el que lo haya clonado), ejecute:
 
 ```bash
 npm install
@@ -332,7 +335,7 @@ A continuación se explica cada variable que aparece en `.env.example`, más las
 | `DATABASE_URL` | Cadena de conexión de PostgreSQL con *pooling* (agrupación de conexiones). La usa Prisma en tiempo de ejecución. Formato: `postgresql://usuario:contrasena@host-pooler.región.neon.tech/nombre_bd?sslmode=require` | Panel de Neon.tech → Connection Details → pooled connection |
 | `DATABASE_URL_UNPOOLED` | Cadena de conexión de PostgreSQL **sin** *pooling*. Se recomienda para ejecutar migraciones de Prisma. Formato: `postgresql://usuario:contrasena@host.región.neon.tech/nombre_bd?sslmode=require` | Panel de Neon.tech → Connection Details → direct connection |
 
-> **Advertencia verificada**: la base de datos del esquema Prisma es `postgresql` (datasource `db` en `prisma/schema.prisma`, con `provider = "postgresql"` y `url = env("DATABASE_URL")`). El proyecto **no** usa SQLite en producción; las menciones a `file:./dev.db` pertenecen al `README.md` heredado del tenedor original y no son aplicables.
+> **Advertencia verificada**: la base de datos del esquema Prisma es `postgresql` (datasource `db` en `prisma/schema.prisma`, con `provider = "postgresql"` y `url = env("DATABASE_URL")`). El proyecto **no** usa SQLite en producción; las menciones a `file:./dev.db` pertenecen al `README.md` heredado del proyecto original y no son aplicables.
 
 #### 5.2.2 Variables de autenticación
 
@@ -412,7 +415,7 @@ Estos objetivos garantizan que el cliente de Prisma generado funcione en el ento
 
 ### 6.2 El esquema Prisma
 
-El archivo `prisma/schema.prisma` define **21 modelos**. Se agrupan así:
+El archivo `prisma/schema.prisma` define **25 modelos**. Se agrupan así:
 
 | Grupo | Modelos | Propósito |
 |---|---|---|
@@ -421,14 +424,16 @@ El archivo `prisma/schema.prisma` define **21 modelos**. Se agrupan así:
 | Taxonomía de mensajes | `Category`, `Tag`, `Platform`, `ClientProject`, `UseCase`, `ModelHint` | Entidades de clasificación con nombre, identificador (`slug`) y orden |
 | Tablas puente N:M | `PromptCategory`, `PromptTag`, `PromptPlatform`, `PromptClientProject`, `PromptUseCase`, `PromptModelHint` | Relaciones muchos a muchos entre `Prompt` y la taxonomía. **Todas usan `onDelete: Cascade` en ambas claves externas** |
 | Catálogos de administración | `Type`, `Status`, `Language` | Valores permitidos de tipo, estado y lenguaje que gestiona el administrador en las páginas de taxonomía. Se siembran con la semilla (Parte 6.6). Los mensajes conservan su tipo, estado y lenguaje como cadenas de texto; los catálogos definen los valores que ofrecen el formulario y los filtros. Eliminar un valor de catálogo **no** toca los mensajes existentes (simple desvinculación) |
+| Integración MCP | `McpToken`, `McpAuditLog`, `McpUsageStat`, `McpRateLimit` | Token general (solo hash y correo propietario), auditoría, estadísticas por herramienta y usuario y limitación de peticiones en PostgreSQL |
 
 Puntos destacados del modelo `User` (relacionados con la seguridad, todos verificados en el esquema):
 
 - `role` con valor por defecto `"user"` (el administrador se asigna mediante la semilla o la gestión de usuarios).
 - `isActive` con valor por defecto `true`; los usuarios inactivos no pueden iniciar sesión.
+- `mcpAccess` y `restApiAccess` con valor por defecto `true`; el administrador puede desactivarlos por usuario en la gestión de usuarios.
 - `failedLoginAttempts` y `lockoutUntil`: cinco intentos fallidos producen un bloqueo de quince minutos.
 - `tokenVersion`: al cambiar la contraseña o desactivar un usuario, este número aumenta y **todos los JWT emitidos con anterioridad quedan revocados**.
-- `promptListViewPreference` (vista de tarjetas o de tabla) y `uiPreferences` (preferencias de interfaz en JSON).
+- `promptListViewPreference` (vista de tarjetas, lista o Más usados) y `uiPreferences` (preferencias de interfaz en JSON, incluida `pageSize`).
 
 El modelo `IpAttempt` registra los intentos fallidos por dirección IP, deliberadamente desacoplado de cualquier cuenta para que una IP bloqueada no pueda usarse para bloquear cuentas ajenas.
 
@@ -619,11 +624,11 @@ npm run test:watch
 
 ### 8.2 Estado verificado del conjunto de pruebas
 
-Según el informe de cobertura interno (`docs/informe-cobertura.md`, actualizado el 6 de agosto de 2026):
+Última medición verificada el 26 de diciembre de 2026:
 
-- **388 pruebas en 40 suites** en la segunda medición (314 pruebas en 33 suites en la primera).
-- Cobertura de líneas: **79,61 %** (objetivo cumplido: al menos el 70 %).
-- El umbral de cobertura está fijado en `jest.config.js`: líneas 75, funciones 60, sentencias 72 y ramas 60. **Si una medición queda por debajo de estos umbrales, el conjunto de pruebas falla**, de modo que la cobertura no puede degradarse sin que se note.
+- **441 pruebas en 49 suites**, todas superadas; incluye las pruebas de versión (`tests/unit/version.test.ts` y `tests/api/version.test.ts`), de favoritos (`tests/api/prompts-[id]-favorite.test.ts`) y de modos, orden y paginación (`tests/unit/view-mode.test.ts`, `tests/unit/prompt-pagination.test.ts`).
+- Cobertura: líneas **80,45 %**, funciones **67,65 %**, sentencias **78,82 %** y ramas **68,86 %**.
+- El umbral de cobertura está fijado en `jest.config.js`: líneas 75, funciones 60, sentencias 72 y ramas 60. **Si una medición queda por debajo de estos umbrales, el conjunto de pruebas falla**, de modo que la cobertura no puede degradarse sin que se note. La medición del 26 de diciembre de 2026 supera todos los umbrales.
 
 ### 8.3 Medición de la cobertura
 
@@ -637,10 +642,10 @@ El informe detallado se genera en el directorio `coverage/`, que está excluido 
 
 | Directorio | Contenido |
 |---|---|
-| `tests/api/` | Pruebas de los puntos de conexión de la API (autenticación, mensajes, catálogos, exportación, importación, usuarios, preferencias, compartidos) |
-| `tests/components/` | Pruebas de componentes de interfaz con Testing Library (formulario de mensajes, filtros, listados, perfil, taxonomía, conmutadores, pestañas) |
+| `tests/api/` | Pruebas de los puntos de conexión de la API (autenticación, mensajes, favoritos, catálogos, exportación, importación, usuarios, preferencias, compartidos, versión) |
+| `tests/components/` | Pruebas de componentes de interfaz con Testing Library (formulario de mensajes, filtros, listados, paginación, títulos, barra superior, perfil, taxonomía, conmutadores, pestañas) |
 | `tests/i18n/` | Pruebas de internacionalización (mensajes, locales, errores de la API, renderizado) |
-| `tests/unit/` | Pruebas unitarias de utilidades (seguridad de autenticación, colores, preferencias de interfaz) |
+| `tests/unit/` | Pruebas unitarias de utilidades (seguridad de autenticación, colores, preferencias de interfaz, modos de vista, orden y paginación) |
 
 ### 8.5 Particularidades técnicas de las pruebas (verificadas)
 
@@ -705,7 +710,7 @@ El archivo se **versiona** en Git (no está en `.gitignore`). No coloque secreto
 Si el proyecto se vincula por primera vez (o se recrea desde cero), los pasos son:
 
 1. Entrar en <https://vercel.com/new>.
-2. Importar el repositorio `paginaviva/biblioteca-de-prompts`.
+2. Importar el repositorio `paginaviva/prompt-library`.
 3. Configuración recomendada (verificada en la guía interna):
    - Framework: Next.js (se detecta automáticamente).
    - Directorio raíz: `./` (la raíz del proyecto).
@@ -903,7 +908,16 @@ La versión de la aplicación se define en `package.json` (`version`) como fuent
 7. Verificar la versión visible y `GET /api/version`; deben coincidir con `package.json` y la etiqueta publicada.
 8. Publicar las notas de versión en GitHub a partir de `CHANGELOG.md` solo con autorización del líder.
 
-En el sitio web y en los README la versión se derivará de las etiquetas publicadas de GitHub mediante la insignia de versión, que se incorpora en el Sprint 02; no se duplica el número a mano en esos documentos.
+En el sitio web la versión se deriva de las etiquetas publicadas de GitHub mediante la insignia de versión; en los README se incorpora al actualizar los archivos al cierre del último sprint. No se duplica el número a mano en esos documentos.
+
+### 9.12 Integración MCP, permisos por usuario y compatibilidad con Vercel Hobby
+
+- **Ruta MCP**: `/api/mcp` con Streamable HTTP, `mcp-handler` 2.6.0, runtime Node.js y estado stateless (sin Redis ni HTTP+SSE antiguo). Herramientas: `create_prompt`, `search_prompts`, `get_prompt`, `update_prompt`, `delete_prompt` y `list_taxonomies`. El detalle de la API está en `docs/reference/api-endpoints.md` y la guía de despliegue en `docs/guide/deployment.md` (sección 12).
+- **Autenticación**: `Authorization: Bearer <token>` y cabecera `X-MCP-Email` con el correo de la cuenta administradora. Sin sesión ni cookies. El token se genera, cambia, habilita, deshabilita y revoca en la pestaña MCP del perfil del administrador; se guarda como hash SHA-256 y su valor se muestra una sola vez. No tiene caducidad automática. El correo queda vinculado al token y debe pertenecer a una cuenta administradora activa.
+- **Permisos por usuario**: en la pestaña Usuarios el administrador activa o desactiva el uso de MCP y de API REST para cada cuenta. La interfaz web consume rutas REST, por lo que desactivar el API REST a un usuario limita las operaciones de la interfaz que dependen de ellas hasta volver a activarlo. Un administrador no puede quitarse a sí mismo el permiso de API REST.
+- **Limitación de peticiones**: en PostgreSQL, por token y por dirección IP, con dos ventanas simultáneas: 80 peticiones por minuto y 300 por 5 minutos. Valores configurables en `MCP_RATE_LIMIT_WINDOW_1_SECONDS`, `MCP_RATE_LIMIT_MAX_1`, `MCP_RATE_LIMIT_WINDOW_2_SECONDS` y `MCP_RATE_LIMIT_MAX_2`.
+- **Vercel Hobby**: con Fluid Compute, hasta 300 segundos de duración máxima, 2 GB de memoria y 4,5 MB por petición y respuesta. La referencia interna anterior de 10 segundos queda corregida a 300 segundos. Hay que considerar el consumo de invocaciones, CPU activa y memoria, los arranques en frío y las condiciones de uso personal o no comercial del plan.
+- **Esquema**: los modelos `McpToken`, `McpAuditLog`, `McpUsageStat` y `McpRateLimit` se crearon con `prisma db push` previa copia de seguridad; `User` incorpora `mcpAccess` y `restApiAccess`. Antes de cualquier cambio de esquema en producción, crear la copia de seguridad de la base de datos y conservar la referencia del despliegue de Vercel para poder revertir.
 
 ---
 
@@ -1063,7 +1077,7 @@ git add "app/(app)/prompts/page.tsx"
 
 **Síntoma**: los enlaces del `README.md` a `docs/index.md`, `DOCKER.md` y `DEPLOYMENT.md` no llevan a ninguna parte.
 
-**Causa (verificada)**: el `README.md` conserva contenido del tenedor original y no se ha actualizado por completo.
+**Causa (verificada)**: el `README.md` conserva contenido del proyecto original y no se ha actualizado por completo.
 
 **Solución**: tratar el `README.md` como documentación heredada. Este manual y `docs/reference/` son las fuentes fiables. La actualización del `README.md` queda pendiente.
 
@@ -1091,7 +1105,7 @@ git add "app/(app)/prompts/page.tsx"
 
 | Tarea | Comando |
 |---|---|
-| Clonar el repositorio | `git clone https://github.com/paginaviva/biblioteca-de-prompts.git` |
+| Clonar el repositorio | `git clone https://github.com/paginaviva/prompt-library.git` |
 | Instalar dependencias (con generación automática de Prisma) | `npm install` |
 | Instalación reproducible | `npm ci` |
 | Generar el cliente de Prisma | `npm run db:generate` |
@@ -1160,7 +1174,7 @@ VERCEL_TOKEN="vcp_tu_token" vercel deploy --prod
 | Ruta | Propósito |
 |---|---|
 | `/` | Página principal (redirige a los mensajes) |
-| `/prompts` | Listado de mensajes propios con búsqueda y filtros |
+| `/prompts` | Listado de mensajes propios con búsqueda, filtros, tres modos de visualización y paginación |
 | `/prompts/new` | Creación de un mensaje |
 | `/prompts/[id]` | Detalle y edición de un mensaje |
 | `/categories` y `/tags` | Páginas de categorías y etiquetas |
@@ -1178,6 +1192,7 @@ VERCEL_TOKEN="vcp_tu_token" vercel deploy --prod
 | `/api/prompts` | GET, POST | Listado (con filtros) y creación (requiere sesión) |
 | `/api/prompts/[id]` | GET, PUT, DELETE | Detalle, actualización y borrado. El detalle permite al propietario o al autor de un mensaje compartido; la edición y el borrado exigen la propiedad |
 | `/api/prompts/[id]/usage` | PATCH | Registro de uso (contador y fecha) |
+| `/api/prompts/[id]/favorite` | PATCH | Actualiza `isFavorite` del prompt propio; devuelve 404 si no pertenece al usuario |
 | `/api/categories` y `/api/categories/[id]` | GET, POST / PUT, DELETE | Categorías |
 | `/api/tags` y `/api/tags/[id]` | GET, POST / PUT, DELETE | Etiquetas |
 | `/api/platforms` y `/api/platforms/[id]` | GET, POST / PUT, DELETE | Plataformas |
@@ -1188,8 +1203,11 @@ VERCEL_TOKEN="vcp_tu_token" vercel deploy --prod
 | `/api/users` y `/api/users/[id]` | GET, PUT / DELETE | Gestión de usuarios (solo administradores) |
 | `/api/user/profile` | GET, PATCH | Perfil del usuario conectado |
 | `/api/user/password` | PATCH | Cambio de contraseña (incrementa `tokenVersion` y revoca las sesiones anteriores) |
-| `/api/user/preferences` | GET, PATCH | Preferencias de interfaz |
+| `/api/user/preferences` | GET, PATCH | Preferencias de interfaz (modo `cards`, `list` o `most-used` y `pageSize`) |
 | `/api/version` | GET | Versión de la aplicación (pública, solo lectura) |
+| `/api/mcp` | GET, POST, DELETE | Servidor MCP remoto (Streamable HTTP) con autenticación Bearer propia y cabecera `X-MCP-Email` |
+| `/api/mcp/admin/token` | GET, POST, PATCH, DELETE | Gestión del token MCP (solo administrador): estado, generar o cambiar, habilitar o deshabilitar y revocar |
+| `/api/mcp/admin/stats` | GET | Estadísticas de uso del MCP por herramienta y usuario (solo administrador) |
 | `/api/export/prompts` | GET | Exportación de los mensajes propios en JSON |
 | `/api/import/prompts` | POST | Importación de mensajes desde JSON (versiones 2.0 y 1.0) |
 | `/api/shared/prompts` | GET | Mensajes compartidos por otros usuarios |
@@ -1198,11 +1216,11 @@ VERCEL_TOKEN="vcp_tu_token" vercel deploy --prod
 
 ## Apéndice B. Modelos de datos de Prisma
 
-Resumen de los 21 modelos de `prisma/schema.prisma` con sus campos principales:
+Resumen de los 25 modelos de `prisma/schema.prisma` con sus campos principales:
 
 | Modelo | Campos principales |
 |---|---|
-| `User` | `id` (cuid), `name`, `email` (único), `emailVerified`, `image`, `password`, `role` (por defecto «user»), `isActive` (por defecto verdadero), `language`, `promptListViewPreference` (por defecto «cards»), `uiPreferences` (JSON), `failedLoginAttempts`, `lockoutUntil`, `tokenVersion`, fechas de creación y actualización |
+| `User` | `id` (cuid), `name`, `email` (único), `emailVerified`, `image`, `password`, `role` (por defecto «user»), `isActive` (por defecto verdadero), `language`, `promptListViewPreference` (por defecto «cards»; admite `cards`, `list` y `most-used`), `uiPreferences` (JSON, incluye `pageSize`), `failedLoginAttempts`, `lockoutUntil`, `tokenVersion`, fechas de creación y actualización |
 | `IpAttempt` | `ip` (único), `failedAttempts`, `lockoutUntil`, fechas. Índice por `lockoutUntil` |
 | `Account` | `userId`, `type`, `provider`, `providerAccountId`, tokens de OAuth. Único por `provider` y `providerAccountId`; borrado en cascada con el usuario |
 | `Session` | `sessionToken` (único), `userId`, `expires`. Borrado en cascada con el usuario |
@@ -1216,6 +1234,10 @@ Resumen de los 21 modelos de `prisma/schema.prisma` con sus campos principales:
 | `ModelHint` | `name` (único), `slug` (único), `sortOrder`. Índice por `slug` |
 | `PromptCategory`, `PromptTag`, `PromptPlatform`, `PromptClientProject`, `PromptUseCase`, `PromptModelHint` | Claves compuestas (`promptId` + identificador de la entidad), borrado en cascada en ambas claves |
 | `Type`, `Status`, `Language` | Catálogos: `name` (único), `slug` (único), `sortOrder`. Índice por `slug` |
+| `McpToken` | Token MCP general: `tokenHash` (único), `ownerEmail`, `isEnabled`, `revokedAt`, `lastUsedAt`, `createdByUserId`, fechas |
+| `McpAuditLog` | Auditoría MCP: `tool`, `action`, `userId`, `tokenId`, `promptId`, `success`, `errorCode`, `createdAt`; sin valores de token ni contenido de prompts |
+| `McpUsageStat` | Estadísticas agregadas por usuario y herramienta: `count`, `lastUsedAt`; único por `userId` y `tool` |
+| `McpRateLimit` | Limitación de peticiones en PostgreSQL: `key`, `windowSeconds`, `windowStart`, `count`; único por clave, ventana e inicio |
 
 ---
 

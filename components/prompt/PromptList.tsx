@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { useTranslations } from "next-intl"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -9,6 +10,9 @@ import { Star, Copy, Edit } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useViewMode } from "@/contexts/ViewModeContext"
 import { ALL_COLUMN_KEYS, DEFAULT_COLUMN_KEYS } from "@/lib/ui-preferences"
+import { DEFAULT_PAGE_SIZE, paginateItems } from "@/lib/prompt-pagination"
+import { FavoriteStarButton } from "@/components/prompt/FavoriteStarButton"
+import { PromptPagination } from "@/components/prompt/PromptPagination"
 
 interface Prompt {
   id: string
@@ -64,6 +68,8 @@ interface Prompt {
 interface PromptListProps {
   prompts: Prompt[]
   columns?: { visible: string[]; order: string[] }
+  pageSize?: number
+  resetKey?: string
 }
 
 // All configurable column keys, as a set for O(1) validation of the
@@ -101,12 +107,32 @@ function hasColumnContent(key: string, prompt: Prompt): boolean {
   }
 }
 
-export function PromptList({ prompts, columns = { visible: [], order: [] } }: PromptListProps) {
+export function PromptList({
+  prompts,
+  columns = { visible: [], order: [] },
+  pageSize = DEFAULT_PAGE_SIZE,
+  resetKey = "",
+}: PromptListProps) {
   const { viewMode } = useViewMode()
   const t = useTranslations("PromptList")
   const tCommon = useTranslations("Common")
   const tColumns = useTranslations("Columns")
   const tMetadata = useTranslations("MetadataSegment")
+
+  const [page, setPage] = useState(1)
+  const [favoriteOverrides, setFavoriteOverrides] = useState<Record<string, boolean>>({})
+
+  useEffect(() => {
+    setPage(1)
+  }, [resetKey, pageSize, viewMode])
+
+  const paginated = useMemo(
+    () => paginateItems(prompts, page, pageSize),
+    [prompts, page, pageSize],
+  )
+  const visiblePrompts = paginated.items
+  const currentPage = paginated.page
+  const totalPages = paginated.totalPages
 
   // Configurable columns to render: `order` filtered to the `visible`
   // subset. Missing/invalid preferences (legacy data, provider-less
@@ -118,6 +144,29 @@ export function PromptList({ prompts, columns = { visible: [], order: [] } }: Pr
   )
   const renderedColumns = baseOrder.filter((key) => visibleSet.has(key))
   const configurableColumns = renderedColumns.length > 0 ? renderedColumns : [...DEFAULT_COLUMN_KEYS]
+
+  const isFavorite = (prompt: Prompt) => favoriteOverrides[prompt.id] ?? prompt.isFavorite
+
+  const handleToggleFavorite = async (prompt: Prompt) => {
+    const current = isFavorite(prompt)
+    const next = !current
+    setFavoriteOverrides((prev) => ({ ...prev, [prompt.id]: next }))
+
+    try {
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
+      const response = await fetch(`${basePath}/api/prompts/${prompt.id}/favorite`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isFavorite: next }),
+      })
+      if (!response.ok) {
+        throw new Error("Failed to update favorite")
+      }
+    } catch (error) {
+      console.error("Failed to update favorite:", error)
+      setFavoriteOverrides((prev) => ({ ...prev, [prompt.id]: current }))
+    }
+  }
 
   const handleCopy = async (body: string, id: string) => {
     try {
@@ -279,65 +328,75 @@ export function PromptList({ prompts, columns = { visible: [], order: [] } }: Pr
     },
   }
 
-  // List view - table format
-  if (viewMode === "list") {
+  const isListLayout = viewMode === "list" || viewMode === "most-used"
+
+  // List view - table format (shared by List and Most Used modes)
+  if (isListLayout) {
     return (
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr className="border-b-2 border-border">
-              <th className="text-center py-3 px-4 font-semibold text-foreground">★</th>
-              <th className="text-left py-3 px-4 font-semibold text-foreground">{t("colCopy")}</th>
-              <th className="text-left py-3 px-4 font-semibold text-foreground">{t("colEdit")}</th>
-              <th className="text-left py-3 px-4 font-semibold text-foreground">{t("colTitle")}</th>
-              {configurableColumns.map((key) => (
-                <th key={key} className="text-left py-3 px-4 font-semibold text-foreground">
-                  {COLUMN_HEADERS[key] ?? key}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {prompts.map((prompt) => (
-              <tr key={prompt.id} className="border-b border-border hover:bg-muted transition-colors">
-                <td className="py-3 px-4 text-center">
-                  {prompt.isFavorite && (
-                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400 inline" />
-                  )}
-                </td>
-                <td className="py-3 px-4">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => handleCopy(prompt.body, prompt.id)}
-                    className="border-accent hover:bg-accent-soft hover:border-accent hover:text-accent-strong"
-                  >
-                    <Copy className="h-4 w-4" />
-                  </Button>
-                </td>
-                <td className="py-3 px-4">
-                  <Link href={`/prompts/${prompt.id}`}>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="border-accent hover:bg-accent-soft hover:border-accent hover:text-accent-strong"
-                    >
-                      <Edit className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                </td>
-                <td className="py-3 px-4">
-                  <span className="font-medium text-foreground">{prompt.title}</span>
-                </td>
+      <div>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="border-b-2 border-border">
+                <th className="text-left py-3 px-4 font-semibold text-foreground">{t("colEdit")}</th>
+                <th className="text-left py-3 px-4 font-semibold text-foreground">{t("colTitle")}</th>
                 {configurableColumns.map((key) => (
-                  <td key={key} className="py-3 px-4">
-                    <div className="flex flex-wrap gap-1">{COLUMN_CONTENT[key]?.(prompt) ?? null}</div>
-                  </td>
+                  <th key={key} className="text-left py-3 px-4 font-semibold text-foreground">
+                    {COLUMN_HEADERS[key] ?? key}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {visiblePrompts.map((prompt) => (
+                <tr key={prompt.id} className="border-b border-border hover:bg-muted transition-colors">
+                  <td className="py-3 px-4">
+                    <div className="flex items-center gap-1">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleCopy(prompt.body, prompt.id)}
+                        aria-label={tCommon("copy")}
+                        className="h-8 w-8 p-0 border-accent hover:bg-accent-soft hover:border-accent hover:text-accent-strong"
+                      >
+                        <Copy className="h-4 w-4" />
+                      </Button>
+                      <Link href={`/prompts/${prompt.id}`}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          aria-label={tCommon("edit")}
+                          className="h-8 w-8 p-0 border-accent hover:bg-accent-soft hover:border-accent hover:text-accent-strong"
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                      </Link>
+                    </div>
+                  </td>
+                  <td className="py-3 px-4">
+                    <div className="flex items-center gap-1">
+                      <FavoriteStarButton
+                        isFavorite={isFavorite(prompt)}
+                        onToggle={() => handleToggleFavorite(prompt)}
+                      />
+                      <span className="font-medium text-foreground">{prompt.title}</span>
+                    </div>
+                  </td>
+                  {configurableColumns.map((key) => (
+                    <td key={key} className="py-3 px-4">
+                      <div className="flex flex-wrap gap-1">{COLUMN_CONTENT[key]?.(prompt) ?? null}</div>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <PromptPagination
+          page={currentPage}
+          totalPages={totalPages}
+          onPageChange={setPage}
+        />
       </div>
     )
   }
@@ -346,77 +405,84 @@ export function PromptList({ prompts, columns = { visible: [], order: [] } }: Pr
   // copy/edit buttons) with the configurable fields inserted in the chosen
   // order, skipping blocks the prompt has no content for.
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {prompts.map((prompt) => (
-        <Card 
-          key={prompt.id} 
-          className="flex flex-col gradient-card shadow-glow hover:shadow-glow-hover transition-all duration-300 border-accent overflow-hidden group"
-        >
-          <div className="h-1 bg-gradient-to-r from-[var(--accent-color)] via-pink-500 to-blue-500"></div>
-          <CardHeader className="pb-3">
-            <div className="flex items-start justify-between">
-              <CardTitle className="flex-1 text-lg font-bold text-foreground group-hover:text-accent transition-colors">
-                {prompt.title}
-              </CardTitle>
-              {prompt.isFavorite && (
-                <Star className="h-5 w-5 fill-yellow-400 text-yellow-400 drop-shadow-sm" />
-              )}
-            </div>
-            {prompt.description && (
-              <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
-                {prompt.description}
-              </p>
-            )}
-          </CardHeader>
-          <CardContent className="flex-1 space-y-3">
-            {configurableColumns.map((key) =>
-              hasColumnContent(key, prompt) ? (
-                <div key={key} className="flex flex-wrap gap-2">
-                  {COLUMN_CONTENT[key]?.(prompt)}
-                </div>
-              ) : null,
-            )}
-
-            <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border">
-              <span className="flex items-center gap-1">
-                <span className="font-medium text-foreground">{prompt.usageCount}</span>
-                <span>{t("uses", { count: prompt.usageCount })}</span>
-                {prompt.lastUsedAt && (
-                  <>
-                    <span>•</span>
-                    <span>{new Date(prompt.lastUsedAt).toLocaleDateString()}</span>
-                  </>
+    <div>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {visiblePrompts.map((prompt) => (
+          <Card 
+            key={prompt.id} 
+            className="flex flex-col gradient-card shadow-glow hover:shadow-glow-hover transition-all duration-300 border-accent overflow-hidden group"
+          >
+            <div className="h-1 bg-gradient-to-r from-[var(--accent-color)] via-pink-500 to-blue-500"></div>
+            <CardHeader className="pb-3">
+              <div className="flex items-start justify-between">
+                <CardTitle className="flex-1 text-lg font-bold text-foreground group-hover:text-accent transition-colors">
+                  {prompt.title}
+                </CardTitle>
+                {isFavorite(prompt) && (
+                  <Star className="h-5 w-5 fill-yellow-400 text-yellow-400 drop-shadow-sm" />
                 )}
-              </span>
-              {prompt.user && (
-                <span className="text-xs text-muted-foreground">
-                  {t("byUser", { name: prompt.user.name })}
-                </span>
+              </div>
+              {prompt.description && (
+                <p className="text-sm text-muted-foreground line-clamp-2 mt-2">
+                  {prompt.description}
+                </p>
               )}
-            </div>
+            </CardHeader>
+            <CardContent className="flex-1 space-y-3">
+              {configurableColumns.map((key) =>
+                hasColumnContent(key, prompt) ? (
+                  <div key={key} className="flex flex-wrap gap-2">
+                    {COLUMN_CONTENT[key]?.(prompt)}
+                  </div>
+                ) : null,
+              )}
 
-            <div className="flex gap-2 pt-2">
-              <Button
-                variant="outline"
-                onClick={() => handleCopy(prompt.body, prompt.id)}
-                className="flex-1 border-accent hover:bg-accent-soft hover:border-accent hover:text-accent-strong transition-all"
-              >
-                <Copy className="mr-2 h-4 w-4" />
-                {tCommon("copy")}
-              </Button>
-              <Link href={`/prompts/${prompt.id}`} className="flex-1">
-                <Button 
-                  variant="outline" 
-                  className="w-full border-accent hover:bg-accent-soft hover:border-accent hover:text-accent-strong transition-all"
+              <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border">
+                <span className="flex items-center gap-1">
+                  <span className="font-medium text-foreground">{prompt.usageCount}</span>
+                  <span>{t("uses", { count: prompt.usageCount })}</span>
+                  {prompt.lastUsedAt && (
+                    <>
+                      <span>•</span>
+                      <span>{new Date(prompt.lastUsedAt).toLocaleDateString()}</span>
+                    </>
+                  )}
+                </span>
+                {prompt.user && (
+                  <span className="text-xs text-muted-foreground">
+                    {t("byUser", { name: prompt.user.name })}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex gap-2 pt-2">
+                <Button
+                  variant="outline"
+                  onClick={() => handleCopy(prompt.body, prompt.id)}
+                  className="flex-1 border-accent hover:bg-accent-soft hover:border-accent hover:text-accent-strong transition-all"
                 >
-                  <Edit className="mr-2 h-4 w-4" />
-                  {tCommon("edit")}
+                  <Copy className="mr-2 h-4 w-4" />
+                  {tCommon("copy")}
                 </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
+                <Link href={`/prompts/${prompt.id}`} className="flex-1">
+                  <Button 
+                    variant="outline" 
+                    className="w-full border-accent hover:bg-accent-soft hover:border-accent hover:text-accent-strong transition-all"
+                  >
+                    <Edit className="mr-2 h-4 w-4" />
+                    {tCommon("edit")}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <PromptPagination
+        page={currentPage}
+        totalPages={totalPages}
+        onPageChange={setPage}
+      />
     </div>
   )
 }

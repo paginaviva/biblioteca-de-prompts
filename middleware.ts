@@ -1,11 +1,31 @@
 import { auth } from "@/lib/auth"
 import { NextResponse } from "next/server"
+import {
+  isAuthenticatedApiPath,
+  isRestApiAllowed,
+} from "@/lib/api-access"
 
 export default auth((req) => {
   // A revoked session (password rotated) has no user id — treat it as
   // logged-out so the user can reach /auth/signin and re-login.
   const isLoggedIn = !!req.auth?.user?.id
   const { pathname } = req.nextUrl
+
+  if (isAuthenticatedApiPath(pathname)) {
+    if (!isLoggedIn) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    }
+    if (!isRestApiAllowed(req.auth?.user?.restApiAccess)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+    }
+    return NextResponse.next()
+  }
+
+  // Public API routes (auth, version and the MCP endpoint with its own
+  // Bearer authentication) bypass the session checks.
+  if (pathname.startsWith("/api")) {
+    return NextResponse.next()
+  }
 
   // Rutas públicas (siempre accesibles sin autenticación)
   const isPublicRoute =
@@ -28,6 +48,6 @@ export default auth((req) => {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico).*)",
+    "/((?!_next/static|_next/image|favicon.ico).*)",
   ],
 }

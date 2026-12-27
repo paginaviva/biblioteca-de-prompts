@@ -4,6 +4,7 @@ import { useEffect, useMemo } from "react"
 import { PromptFilters } from "@/components/prompt/PromptFilters"
 import { PromptList } from "@/components/prompt/PromptList"
 import { useUIContext } from "@/contexts/UIContext"
+import { useViewMode } from "@/contexts/ViewModeContext"
 
 export interface TransformedPrompt {
   id: string
@@ -98,10 +99,16 @@ export function PromptsPageContent({
   optionsLanguage,
   initialFilters,
 }: PromptsPageContentProps) {
-  const { filtersVisible, setActiveFilterCount, filterOrder, columns } = useUIContext()
+  const { filtersVisible, setActiveFilterCount, filterOrder, pageSize, columns } = useUIContext()
+  const { viewMode } = useViewMode()
 
   const activeFilterCount = useMemo(
     () => countActiveFilters(initialFilters),
+    [initialFilters],
+  )
+
+  const filterResetKey = useMemo(
+    () => JSON.stringify(initialFilters),
     [initialFilters],
   )
 
@@ -110,9 +117,11 @@ export function PromptsPageContent({
     return () => setActiveFilterCount(0)
   }, [activeFilterCount, setActiveFilterCount])
 
+  const showFilters = filtersVisible && viewMode !== "most-used"
+
   return (
     <div className="flex gap-6">
-      {filtersVisible && (
+      {showFilters && (
         <div className="w-64 flex-shrink-0">
           <PromptFilters
             categories={categories}
@@ -129,7 +138,12 @@ export function PromptsPageContent({
         </div>
       )}
       <div className="flex-1">
-        <PromptList prompts={prompts} columns={columns} />
+        <PromptList
+          prompts={prompts}
+          columns={columns}
+          pageSize={pageSize}
+          resetKey={filterResetKey}
+        />
       </div>
     </div>
   )

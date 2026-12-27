@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     if (error instanceof z.ZodError) {
       // Cada campo tiene una única regla de validación, así que el path
       // identifica de forma inequívoca el mensaje localizado sin tocar el schema.
-      const field = error.errors[0]?.path[0]
+      const field = error.issues[0]?.path[0]
       const errorKey =
         field === "name"
           ? "nameTooShort"

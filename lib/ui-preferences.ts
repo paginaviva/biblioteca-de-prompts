@@ -1,4 +1,9 @@
 import { z } from "zod"
+import {
+  DEFAULT_PAGE_SIZE,
+  isPageSize,
+  type PageSize,
+} from "./prompt-pagination"
 
 // Shared schema for UI preferences stored in User.uiPreferences.
 // Used by both the API route (validation on write/read) and the
@@ -37,6 +42,10 @@ export const DEFAULT_COLUMN_KEYS = [
   "clientProject",
 ] as const
 
+const pageSizeSchema = z.number().int().refine(isPageSize, {
+  message: "Invalid page size",
+})
+
 // Strict shape for incoming PATCH bodies (invalid values → 400).
 export const uiPreferencesShapeSchema = z.object({
   sidebarCollapsed: z.boolean().optional(),
@@ -46,6 +55,7 @@ export const uiPreferencesShapeSchema = z.object({
   // all produce #rrggbb.
   accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
   filterOrder: z.array(z.enum(DEFAULT_FILTER_ORDER)).optional(),
+  pageSize: pageSizeSchema.optional(),
   columns: z
     .object({
       visible: z.array(z.enum(ALL_COLUMN_KEYS)).min(1),
@@ -63,6 +73,7 @@ export type UIPreferencesPatch = {
   theme?: "light" | "dark"
   accentColor?: string
   filterOrder?: string[]
+  pageSize?: PageSize
   columns?: {
     visible: string[]
     order: string[]
@@ -81,6 +92,7 @@ export const uiPreferencesSchema = uiPreferencesShapeSchema
       .regex(/^#[0-9a-fA-F]{6}$/)
       .catch("")
       .optional(),
+    pageSize: pageSizeSchema.optional().catch(DEFAULT_PAGE_SIZE),
   })
   .catch({})
 
@@ -91,6 +103,7 @@ export interface UIPreferences {
   theme: "light" | "dark"
   accentColor: string
   filterOrder: string[]
+  pageSize: PageSize
   columns: {
     visible: string[]
     order: string[]
@@ -128,6 +141,7 @@ export function parseUIPreferences(value: unknown): UIPreferences {
     // "" is the per-field catch fallback for legacy invalid values
     accentColor: parsed.accentColor || "#7c3aed",
     filterOrder: normalizeFilterOrder(parsed.filterOrder ?? [...DEFAULT_FILTER_ORDER]),
+    pageSize: (parsed.pageSize ?? DEFAULT_PAGE_SIZE) as PageSize,
     columns: parsed.columns ?? {
       visible: [...DEFAULT_COLUMN_KEYS],
       order: [...ALL_COLUMN_KEYS],
@@ -141,6 +155,7 @@ export const UI_PREFERENCES_DEFAULTS: UIPreferences = {
   theme: "light",
   accentColor: "#7c3aed",
   filterOrder: [...DEFAULT_FILTER_ORDER],
+  pageSize: DEFAULT_PAGE_SIZE,
   columns: {
     visible: [...DEFAULT_COLUMN_KEYS],
     order: [...ALL_COLUMN_KEYS],

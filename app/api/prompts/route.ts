@@ -3,36 +3,11 @@ import { prisma, PROMPT_INCLUDES } from "@/lib/prisma"
 import { Prisma } from "@prisma/client"
 import { auth } from "@/lib/auth"
 import { z } from "zod"
-import { enrichWithParentCategories } from "@/lib/category-utils"
 import { getTranslations } from "next-intl/server"
 import { getLocaleFromRequest } from "@/lib/locale"
-
-const createPromptSchema = z.object({
-  title: z.string().min(1),
-  description: z.string().optional(),
-  body: z.string().min(1),
-  type: z.enum(["SYSTEM", "USER", "TOOL"]),
-  platform: z.enum(["CHATGPT", "CURSOR", "MIDJOURNEY", "SUNO", "OTHER"]).optional(),
-  platformIds: z.array(z.string()).optional(),
-  modelHint: z.string().optional(),
-  modelHintIds: z.array(z.string()).optional(),
-  language: z.enum(["en", "es", "nl", "fr", "de", "pt", "it", "catalán/valenciano", "vasco", "gallego"]).default("es"),
-  useCase: z.string().optional(),
-  useCaseIds: z.array(z.string()).optional(),
-  clientOrProject: z.string().optional(),
-  clientProjectIds: z.array(z.string()).optional(),
-  status: z.enum(["DRAFT", "TESTED", "PRODUCTION"]).default("DRAFT"),
-  isFavorite: z.boolean().default(false),
-  isShared: z.boolean().optional(),
-  version: z.number().default(1),
-  changelog: z.string().optional(),
-  notes: z.string().optional(),
-  prePrompt: z.string().optional(),
-  manualDeUso: z.string().optional(),
-  categoryId: z.string().optional(),
-  categoryIds: z.array(z.string()).optional(),
-  tagIds: z.array(z.string()).optional(),
-})
+import { restCreatePromptSchema } from "@/lib/prompts/schemas"
+import { createPromptForUser } from "@/lib/prompts/service"
+import { isPromptDomainError } from "@/lib/prompts/errors"
 
 export async function GET(request: NextRequest) {
   const locale = getLocaleFromRequest(request)
@@ -183,7 +158,7 @@ export async function POST(request: NextRequest) {
   try {
     const session = await auth()
     
-    if (!session?.user) {
+    if (!session?.user?.id) {
       return NextResponse.json(
         { error: t("unauthorized") },
         { status: 401 }
@@ -191,78 +166,21 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json()
-    const data = createPromptSchema.parse(body)
-
-    const { tagIds, categoryIds, platformIds, clientProjectIds, useCaseIds, modelHintIds, ...promptData } = data
-
-    // Auto-add parent categories when a child is selected without its parent
-    const enrichedCategoryIds = await enrichWithParentCategories(categoryIds)
-
-    const prompt = await prisma.prompt.create({
-      data: {
-        ...promptData,
-        userId: session.user.id,
-        tags: tagIds?.length
-          ? {
-              create: tagIds.map((tagId) => ({
-                tagId,
-              })),
-            }
-          : undefined,
-        categories: enrichedCategoryIds?.length
-          ? {
-              create: enrichedCategoryIds.map((categoryId) => ({
-                categoryId,
-              })),
-            }
-          : undefined,
-        platforms: platformIds?.length
-          ? {
-              create: platformIds.map((platformId) => ({
-                platformId,
-              })),
-            }
-          : undefined,
-        clientProjects: clientProjectIds?.length
-          ? {
-              create: clientProjectIds.map((clientProjectId) => ({
-                clientProjectId,
-              })),
-            }
-          : undefined,
-        useCases: useCaseIds?.length
-          ? {
-              create: useCaseIds.map((useCaseId) => ({
-                useCaseId,
-              })),
-            }
-          : undefined,
-        modelHints: modelHintIds?.length
-          ? {
-              create: modelHintIds.map((modelHintId) => ({
-                modelHintId,
-              })),
-            }
-          : undefined,
-      },
-      include: {
-        ...PROMPT_INCLUDES,
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          }
-        }
-      },
-    })
+    const data = restCreatePromptSchema.parse(body)
+    const prompt = await createPromptForUser(session.user.id, data)
 
     return NextResponse.json({ data: prompt, success: true }, { status: 201 })
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: t("invalidInput"), details: error.errors },
+        { error: t("invalidInput"), details: error.issues },
         { status: 400 }
+      )
+    }
+    if (isPromptDomainError(error)) {
+      return NextResponse.json(
+        { error: t(error.code), details: error.details },
+        { status: error.status }
       )
     }
     console.error("Error creating prompt:", error)
@@ -272,4 +190,3 @@ export async function POST(request: NextRequest) {
     )
   }
 }
-

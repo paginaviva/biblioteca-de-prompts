@@ -8,8 +8,20 @@
     "screenshots": "Capturas",
     "requirements": "Requisitos",
     "docs": "Documentación",
-    "github": "GitHub",
-    "source": "Código fuente"
+    "github": "GitHub"
+  },
+  "language": {
+    "switchLabel": "Cambiar a inglés"
+  },
+  "badges": {
+    "label": "Insignias del proyecto",
+    "version": "Versión",
+    "license": "Licencia MIT",
+    "nextjs": "Next.js 14",
+    "react": "React 18",
+    "typescript": "TypeScript 5",
+    "prisma": "Prisma 5 con PostgreSQL",
+    "node": "Node.js 20 o superior"
   },
   "hero": {
     "badge": "Código abierto",
@@ -17,8 +29,7 @@
     "subtitle": "Gestiona, organiza y busca tus instrucciones para inteligencia artificial",
     "description": "Aplicación web de código abierto para crear, editar y organizar mensajes (prompts) para diferentes modelos de IA, con categorías, etiquetas, búsqueda de texto completo y copiado con un clic.",
     "ctaGithub": "Ver en GitHub",
-    "ctaDocs": "Manual de usuario",
-    "forkNote": "Tenedor (fork) de YellowBerry007/prompt-database, con crédito a su creador Berry @ Yellowgrape."
+    "ctaDocs": "Manual de usuario"
   },
   "features": {
     "title": "Características",
@@ -38,8 +49,17 @@
   },
   "screenshots": {
     "title": "Capturas de pantalla",
-    "subtitle": "Próximamente: pantallas de la aplicación",
-    "pending": "Las capturas de pantalla se publicarán próximamente."
+    "subtitle": "Vista general de la aplicación",
+    "items": {
+      "principal": "Listado de prompts con búsqueda y filtros",
+      "formulario": "Formulario de creación y edición de un prompt",
+      "detalle": "Detalle de un prompt con botón de copiar",
+      "categorias": "Gestión de categorías jerárquicas",
+      "etiquetas": "Gestión de etiquetas",
+      "perfil": "Perfil de usuario con pestañas",
+      "administracion": "Gestión de usuarios para administradores",
+      "idiomas": "Selector de idioma de la interfaz"
+    }
   },
   "requirements": {
     "title": "Requisitos",
@@ -59,13 +79,13 @@
     "userManualText": "Guía de uso completa de la aplicación, en español e inglés.",
     "devManualText": "Guía técnica de instalación, configuración y despliegue."
   },
+  "github": {
+    "title": "GitHub",
+    "subtitle": "Repositorio del proyecto y código fuente",
+    "cta": "Ver repositorio en GitHub",
+    "originPrefix": "Clon del proyecto original:"
+  },
   "footer": {
-    "project": "Proyecto",
-    "resources": "Recursos",
-    "credit": "Proyecto base:",
-    "creditAuthor": "YellowBerry007/prompt-database por Berry @ Yellowgrape",
-    "fork": "Tenedor desarrollado por",
-    "org": "PáginaVIVA",
     "license": "Licencia MIT",
     "rights": "Código original: derechos reservados a su autor."
   }

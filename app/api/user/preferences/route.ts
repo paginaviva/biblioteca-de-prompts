@@ -8,14 +8,19 @@ import {
   parseUIPreferences,
   uiPreferencesShapeSchema,
 } from "@/lib/ui-preferences"
+import {
+  DEFAULT_VIEW_MODE,
+  parseViewMode,
+  VIEW_MODES,
+} from "@/lib/view-mode"
 
 const updatePreferencesSchema = z.object({
-  promptListViewPreference: z.enum(["cards", "list"]).optional(),
+  promptListViewPreference: z.enum(VIEW_MODES).optional(),
   language: z.enum(["en-GB", "es-ES"]).nullable().optional(),
   uiPreferences: uiPreferencesShapeSchema.optional(),
 })
 
-const PROMPT_LIST_VIEW_DEFAULT = "cards" as const
+const PROMPT_LIST_VIEW_DEFAULT = DEFAULT_VIEW_MODE
 
 export async function PATCH(request: NextRequest) {
   const locale = getLocaleFromRequest(request)
@@ -72,7 +77,7 @@ export async function PATCH(request: NextRequest) {
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: t("invalidInput"), details: error.errors },
+        { error: t("invalidInput"), details: error.issues },
         { status: 400 }
       )
     }
@@ -108,7 +113,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ 
       data: { 
-        promptListViewPreference: user?.promptListViewPreference || PROMPT_LIST_VIEW_DEFAULT,
+        promptListViewPreference: parseViewMode(user?.promptListViewPreference),
         language: user?.language ?? null,
         uiPreferences: parseUIPreferences(user?.uiPreferences),
       },

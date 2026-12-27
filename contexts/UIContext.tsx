@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react'
 import type { UIPreferences, UIPreferencesPatch } from '@/lib/ui-preferences'
+import { DEFAULT_PAGE_SIZE, type PageSize } from '@/lib/prompt-pagination'
 import { hexToHsl } from '@/lib/color'
 
 interface UIContextType {
@@ -11,6 +12,7 @@ interface UIContextType {
   theme: "light" | "dark"
   accentColor: string
   filterOrder: string[]
+  pageSize: PageSize
   columns: { visible: string[]; order: string[] }
   setSidebarCollapsed: (collapsed: boolean) => void
   setFiltersVisible: (visible: boolean) => void
@@ -18,6 +20,7 @@ interface UIContextType {
   setTheme: (theme: "light" | "dark") => void
   setAccentColor: (color: string) => void
   setFilterOrder: (order: string[]) => void
+  setPageSize: (pageSize: PageSize) => void
   setColumns: (columns: { visible: string[]; order: string[] }) => void
 }
 
@@ -44,6 +47,7 @@ export function UIContextProvider({
   initialTheme = "light",
   initialAccentColor = "#7c3aed",
   initialFilterOrder = [],
+  initialPageSize = DEFAULT_PAGE_SIZE,
   initialColumns = { visible: [], order: [] },
 }: {
   children: ReactNode
@@ -52,6 +56,7 @@ export function UIContextProvider({
   initialTheme?: UIPreferences["theme"]
   initialAccentColor?: UIPreferences["accentColor"]
   initialFilterOrder?: UIPreferences["filterOrder"]
+  initialPageSize?: PageSize
   initialColumns?: UIPreferences["columns"]
 }) {
   const [sidebarCollapsed, setSidebarCollapsedState] = useState<boolean>(initialSidebarCollapsed)
@@ -60,6 +65,7 @@ export function UIContextProvider({
   const [theme, setThemeState] = useState<UIPreferences["theme"]>(initialTheme)
   const [accentColor, setAccentColorState] = useState<UIPreferences["accentColor"]>(initialAccentColor)
   const [filterOrder, setFilterOrderState] = useState<UIPreferences["filterOrder"]>(initialFilterOrder)
+  const [pageSize, setPageSizeState] = useState<PageSize>(initialPageSize)
   const [columns, setColumnsState] = useState<UIPreferences["columns"]>(initialColumns)
 
   // Applies the "dark" class to <html> and overrides the accent CSS
@@ -106,6 +112,11 @@ export function UIContextProvider({
     patchUIPreferences({ filterOrder: order })
   }, [])
 
+  const setPageSize = useCallback((value: PageSize) => {
+    setPageSizeState(value)
+    patchUIPreferences({ pageSize: value })
+  }, [])
+
   const setColumns = useCallback((nextColumns: UIPreferences["columns"]) => {
     setColumnsState(nextColumns)
     patchUIPreferences({ columns: nextColumns })
@@ -119,6 +130,7 @@ export function UIContextProvider({
       theme,
       accentColor,
       filterOrder,
+      pageSize,
       columns,
       setSidebarCollapsed,
       setFiltersVisible,
@@ -126,6 +138,7 @@ export function UIContextProvider({
       setTheme,
       setAccentColor,
       setFilterOrder,
+      setPageSize,
       setColumns,
     }}>
       {children}

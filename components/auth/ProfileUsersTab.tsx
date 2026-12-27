@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
 import {
   Select,
   SelectContent,
@@ -33,6 +34,8 @@ interface AdminUser {
   email: string
   role: UserRole
   isActive: boolean
+  mcpAccess: boolean
+  restApiAccess: boolean
   createdAt: string
   updatedAt: string
 }
@@ -52,6 +55,8 @@ interface UserFormState {
   password: string
   confirmPassword: string
   role: UserRole
+  mcpAccess: boolean
+  restApiAccess: boolean
 }
 
 const EMPTY_FORM: UserFormState = {
@@ -60,6 +65,8 @@ const EMPTY_FORM: UserFormState = {
   password: "",
   confirmPassword: "",
   role: "user",
+  mcpAccess: true,
+  restApiAccess: true,
 }
 
 function apiUrl(path: string): string {
@@ -120,7 +127,13 @@ export function ProfileUsersTab() {
 
   const openEditDialog = (user: AdminUser) => {
     setEditingUser(user)
-    setForm({ ...EMPTY_FORM, name: user.name, role: user.role })
+    setForm({
+      ...EMPTY_FORM,
+      name: user.name,
+      role: user.role,
+      mcpAccess: user.mcpAccess,
+      restApiAccess: user.restApiAccess,
+    })
     setDialogOpen(true)
   }
 
@@ -161,6 +174,8 @@ export function ProfileUsersTab() {
           email: form.email.trim(),
           password: form.password,
           role: form.role,
+          mcpAccess: form.mcpAccess,
+          restApiAccess: form.restApiAccess,
         }),
       })
       const data = (await response.json().catch(() => null)) as
@@ -195,10 +210,14 @@ export function ProfileUsersTab() {
         name: string
         password?: string
         role: UserRole
+        mcpAccess: boolean
+        restApiAccess: boolean
       } = {
         id: editingUser.id,
         name: form.name.trim(),
         role: form.role,
+        mcpAccess: form.mcpAccess,
+        restApiAccess: form.restApiAccess,
       }
       // Empty password means "keep the current one".
       if (form.password) {
@@ -340,6 +359,9 @@ export function ProfileUsersTab() {
                   {t("status")}
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
+                  {t("access")}
+                </th>
+                <th scope="col" className="px-3 py-2 font-medium">
                   {t("createdAt")}
                 </th>
                 <th scope="col" className="px-3 py-2 text-right">
@@ -369,6 +391,20 @@ export function ProfileUsersTab() {
                       <Badge variant={user.isActive ? "default" : "secondary"}>
                         {user.isActive ? t("active") : t("inactive")}
                       </Badge>
+                    </td>
+                    <td className="px-3 py-2">
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant={user.mcpAccess ? "default" : "secondary"}>
+                          {t("accessMcp")}:{" "}
+                          {user.mcpAccess ? t("enabled") : t("disabled")}
+                        </Badge>
+                        <Badge
+                          variant={user.restApiAccess ? "default" : "secondary"}
+                        >
+                          {t("accessRestApi")}:{" "}
+                          {user.restApiAccess ? t("enabled") : t("disabled")}
+                        </Badge>
+                      </div>
                     </td>
                     <td className="px-3 py-2 text-muted-foreground">
                       {format.dateTime(new Date(user.createdAt), {
@@ -500,6 +536,27 @@ export function ProfileUsersTab() {
                   <SelectItem value="admin">{t("roleAdmin")}</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="user-mcp-access">{t("accessMcp")}</Label>
+              <Switch
+                id="user-mcp-access"
+                checked={form.mcpAccess}
+                onCheckedChange={(checked) =>
+                  setForm((prev) => ({ ...prev, mcpAccess: checked }))
+                }
+              />
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="user-rest-api-access">{t("accessRestApi")}</Label>
+              <Switch
+                id="user-rest-api-access"
+                checked={form.restApiAccess}
+                onCheckedChange={(checked) =>
+                  setForm((prev) => ({ ...prev, restApiAccess: checked }))
+                }
+                disabled={editingUser?.id === session?.user?.id}
+              />
             </div>
             <DialogFooter>
               <Button

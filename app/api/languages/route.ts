@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: t("invalidInput"), details: error.errors },
+        { error: t("invalidInput"), details: error.issues },
         { status: 400 }
       )
     }

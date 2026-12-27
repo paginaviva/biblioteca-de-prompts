@@ -73,7 +73,68 @@ jest.mock("@/lib/prisma", () => {
         create: jest.fn(),
       },
       category: {
-        findMany: jest.fn().mockResolvedValue([]),
+        findMany: jest.fn(async ({ where }) =>
+          (where?.id?.in ?? []).map((id: string) => ({ id, parentId: null }))
+        ),
+      },
+      tag: {
+        findMany: jest.fn(async ({ where }) =>
+          (where?.id?.in ?? []).map((id: string) => ({ id }))
+        ),
+      },
+      platform: {
+        findMany: jest.fn(async ({ where }) =>
+          (where?.id?.in ?? []).map((id: string) => ({ id }))
+        ),
+      },
+      clientProject: {
+        findMany: jest.fn(async ({ where }) =>
+          (where?.id?.in ?? []).map((id: string) => ({ id }))
+        ),
+      },
+      useCase: {
+        findMany: jest.fn(async ({ where }) =>
+          (where?.id?.in ?? []).map((id: string) => ({ id }))
+        ),
+      },
+      modelHint: {
+        findMany: jest.fn(async ({ where }) =>
+          (where?.id?.in ?? []).map((id: string) => ({ id }))
+        ),
+      },
+      type: {
+        findFirst: jest.fn(async ({ where }) =>
+          ["system", "user", "tool"].includes(where.OR[0].slug)
+            ? { slug: where.OR[0].slug }
+            : null
+        ),
+      },
+      status: {
+        findFirst: jest.fn(async ({ where }) =>
+          ["draft", "tested", "production"].includes(where.OR[0].slug)
+            ? { slug: where.OR[0].slug }
+            : null
+        ),
+      },
+      language: {
+        findFirst: jest.fn(async ({ where }) =>
+          [
+            "en",
+            "es",
+            "fr",
+            "de",
+            "it",
+            "pt",
+            "nl",
+            "pl",
+            "ru",
+            "ja",
+            "zh",
+            "ko",
+          ].includes(where.OR[0].slug)
+            ? { slug: where.OR[0].slug }
+            : null
+        ),
       },
       $transaction: jest.fn(async (fn) => {
         // Mock transaction by just executing the function

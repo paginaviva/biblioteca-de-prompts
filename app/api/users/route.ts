@@ -16,6 +16,8 @@ const createUserSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
   role: z.enum(["user", "admin"]).default("user"),
+  mcpAccess: z.boolean().default(true),
+  restApiAccess: z.boolean().default(true),
 })
 
 // PUT /api/users - Update an existing user (admin only); all fields optional
@@ -25,6 +27,8 @@ const updateUserSchema = z.object({
   email: z.string().email().optional(),
   role: z.enum(["user", "admin"]).optional(),
   password: z.string().min(6).optional(),
+  mcpAccess: z.boolean().optional(),
+  restApiAccess: z.boolean().optional(),
 })
 
 const userSelect = {
@@ -33,6 +37,8 @@ const userSelect = {
   email: true,
   role: true,
   isActive: true,
+  mcpAccess: true,
+  restApiAccess: true,
   createdAt: true,
   updatedAt: true,
 } satisfies Prisma.UserSelect
@@ -118,15 +124,11 @@ export async function POST(request: Request) {
         email: validatedData.email,
         password: hashedPassword,
         role: validatedData.role,
+        mcpAccess: validatedData.mcpAccess,
+        restApiAccess: validatedData.restApiAccess,
         isActive: true,
       },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        isActive: true,
-      },
+      select: userSelect,
     })
 
     return NextResponse.json({ data: user, success: true }, { status: 201 })
@@ -135,7 +137,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error: t("invalidInput"),
-          details: error.errors.map((issue) => ({
+          details: error.issues.map((issue) => ({
             path: issue.path.join("."),
             message: issue.message,
           })),
@@ -180,7 +182,15 @@ export async function PUT(request: Request) {
     }
 
     const body = await request.json()
-    const { id, name, email, role, password } = updateUserSchema.parse(body)
+    const { id, name, email, role, password, mcpAccess, restApiAccess } =
+      updateUserSchema.parse(body)
+
+    if (id === session.user.id && restApiAccess === false) {
+      return NextResponse.json(
+        { error: t("cannotDisableOwnRestApi") },
+        { status: 400 }
+      )
+    }
 
     try {
       // Serializable transaction: the last-admin check and the update are
@@ -188,7 +198,14 @@ export async function PUT(request: Request) {
       const user = await runSerializable(async (tx) => {
         const target = await tx.user.findUnique({
           where: { id },
-          select: { id: true, email: true, role: true, isActive: true },
+          select: {
+            id: true,
+            email: true,
+            role: true,
+            isActive: true,
+            mcpAccess: true,
+            restApiAccess: true,
+          },
         })
 
         if (!target) {
@@ -221,15 +238,20 @@ export async function PUT(request: Request) {
         if (name !== undefined) updateData.name = name
         if (email !== undefined) updateData.email = email
         if (role !== undefined) updateData.role = role
+        if (mcpAccess !== undefined) updateData.mcpAccess = mcpAccess
+        if (restApiAccess !== undefined) updateData.restApiAccess = restApiAccess
         if (password !== undefined) {
           updateData.password = await bcrypt.hash(password, 10)
         }
 
-        // Role demotion and password resets must revoke all existing
-        // sessions: a stale JWT would otherwise keep the old (elevated) role
-        // alive until expiry. Bumping tokenVersion forces re-login.
+        // Role demotion, REST access changes and password resets must revoke
+        // all existing sessions: a stale JWT would otherwise keep the old
+        // role or REST access alive until expiry. Bumping tokenVersion forces
+        // re-login.
         if (
           (role !== undefined && role !== target.role) ||
+          (restApiAccess !== undefined &&
+            restApiAccess !== target.restApiAccess) ||
           password !== undefined
         ) {
           updateData.tokenVersion = { increment: 1 }
@@ -269,7 +291,7 @@ export async function PUT(request: Request) {
       return NextResponse.json(
         {
           error: t("invalidInput"),
-          details: error.errors.map((issue) => ({
+          details: error.issues.map((issue) => ({
             path: issue.path.join("."),
             message: issue.message,
           })),

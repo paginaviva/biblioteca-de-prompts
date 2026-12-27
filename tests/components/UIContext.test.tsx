@@ -7,17 +7,21 @@ import { UIContextProvider, useUIContext } from "@/contexts/UIContext"
 
 // Test consumer: renders the context values so assertions can read them
 function ContextConsumer() {
-  const { sidebarCollapsed, filtersVisible, activeFilterCount, setSidebarCollapsed, setFiltersVisible } = useUIContext()
+  const { sidebarCollapsed, filtersVisible, activeFilterCount, pageSize, setSidebarCollapsed, setFiltersVisible, setPageSize } = useUIContext()
   return (
     <div>
       <span data-testid="sidebar-collapsed">{String(sidebarCollapsed)}</span>
       <span data-testid="filters-visible">{String(filtersVisible)}</span>
       <span data-testid="active-filter-count">{activeFilterCount}</span>
+      <span data-testid="page-size">{pageSize}</span>
       <button type="button" onClick={() => setSidebarCollapsed(true)}>
         collapse sidebar
       </button>
       <button type="button" onClick={() => setFiltersVisible(false)}>
         hide filters
+      </button>
+      <button type="button" onClick={() => setPageSize(30)}>
+        set page size
       </button>
     </div>
   )
@@ -129,6 +133,29 @@ describe("UIContext", () => {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uiPreferences: { filtersVisible: false } }),
+      })
+    )
+  })
+
+  it("updates and persists pageSize when setPageSize is called", () => {
+    // Arrange
+    render(
+      <UIContextProvider>
+        <ContextConsumer />
+      </UIContextProvider>
+    )
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "set page size" }))
+
+    // Assert
+    expect(screen.getByTestId("page-size")).toHaveTextContent("30")
+    expect(global.fetch).toHaveBeenCalledWith(
+      "/api/user/preferences",
+      expect.objectContaining({
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uiPreferences: { pageSize: 30 } }),
       })
     )
   })

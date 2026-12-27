@@ -60,7 +60,68 @@ jest.mock("@/lib/prisma", () => ({
       deleteMany: jest.fn(),
     },
     category: {
-      findMany: jest.fn().mockResolvedValue([]),
+      findMany: jest.fn(async ({ where }) =>
+        (where?.id?.in ?? []).map((id: string) => ({ id, parentId: null }))
+      ),
+    },
+    tag: {
+      findMany: jest.fn(async ({ where }) =>
+        (where?.id?.in ?? []).map((id: string) => ({ id }))
+      ),
+    },
+    platform: {
+      findMany: jest.fn(async ({ where }) =>
+        (where?.id?.in ?? []).map((id: string) => ({ id }))
+      ),
+    },
+    clientProject: {
+      findMany: jest.fn(async ({ where }) =>
+        (where?.id?.in ?? []).map((id: string) => ({ id }))
+      ),
+    },
+    useCase: {
+      findMany: jest.fn(async ({ where }) =>
+        (where?.id?.in ?? []).map((id: string) => ({ id }))
+      ),
+    },
+    modelHint: {
+      findMany: jest.fn(async ({ where }) =>
+        (where?.id?.in ?? []).map((id: string) => ({ id }))
+      ),
+    },
+    type: {
+      findFirst: jest.fn(async ({ where }) =>
+        ["system", "user", "tool"].includes(where.OR[0].slug)
+          ? { slug: where.OR[0].slug }
+          : null
+      ),
+    },
+    status: {
+      findFirst: jest.fn(async ({ where }) =>
+        ["draft", "tested", "production"].includes(where.OR[0].slug)
+          ? { slug: where.OR[0].slug }
+          : null
+      ),
+    },
+    language: {
+      findFirst: jest.fn(async ({ where }) =>
+        [
+          "en",
+          "es",
+          "fr",
+          "de",
+          "it",
+          "pt",
+          "nl",
+          "pl",
+          "ru",
+          "ja",
+          "zh",
+          "ko",
+        ].includes(where.OR[0].slug)
+          ? { slug: where.OR[0].slug }
+          : null
+      ),
     },
     $transaction: jest.fn(async (fn) => {
       // Mock transaction by just executing the function
@@ -642,14 +703,37 @@ describe("/api/prompts", () => {
       expect(response.status).toBe(201)
     })
 
-    it("should reject invalid language value", async () => {
+    it("should accept catalog language value outside the legacy enum", async () => {
+      ;(prisma.prompt.create as jest.Mock).mockResolvedValue({
+        id: "test-id",
+        title: "Test",
+        body: "body",
+        language: "zh",
+      })
+
       const request = new NextRequest("http://localhost:3000/api/prompts", {
         method: "POST",
         body: JSON.stringify({
           title: "Test",
           body: "body",
           type: "USER",
-          language: "zh", // Invalid: Chinese not in enum
+          language: "zh",
+        }),
+      })
+
+      const response = await POST(request)
+
+      expect(response.status).toBe(201)
+    })
+
+    it("should reject a language value that is not in the catalog", async () => {
+      const request = new NextRequest("http://localhost:3000/api/prompts", {
+        method: "POST",
+        body: JSON.stringify({
+          title: "Test",
+          body: "body",
+          type: "USER",
+          language: "xx",
         }),
       })
 
@@ -658,7 +742,7 @@ describe("/api/prompts", () => {
       expect(response.status).toBe(400)
       expect(response.json()).resolves.toEqual(
         expect.objectContaining({
-          error: "Invalid input",
+          error: "Invalid taxonomy value",
         })
       )
     })

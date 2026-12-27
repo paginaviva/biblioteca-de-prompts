@@ -24,13 +24,15 @@
         <a href="#documentacion" data-i18n="nav.docs">Documentación</a>
         <a href="#creditos" data-i18n="nav.github">GitHub</a>
       </nav>
-      <div class="selector-idioma">
-        <label class="selector-idioma-etiqueta" for="idioma">Idioma</label>
-        <select id="idioma" class="selector-idioma-select">
-          <option value="es">Español</option>
-          <option value="en">English</option>
-        </select>
-      </div>
+      <button
+        type="button"
+        id="language-toggle"
+        class="language-toggle"
+        aria-label="Cambiar a inglés"
+        title="Cambiar a inglés"
+      >
+        <img id="language-flag" src="img/flag-en.svg" alt="" width="24" height="16" aria-hidden="true">
+      </button>
     </div>
   </header>
 
@@ -41,11 +43,23 @@
         <h1 class="hero-titulo" data-i18n="hero.title">Biblioteca de Prompts</h1>
         <p class="hero-subtitulo" data-i18n="hero.subtitle">Gestiona, organiza y busca tus instrucciones para inteligencia artificial</p>
         <p class="hero-descripcion" data-i18n="hero.description">Aplicación web de código abierto para crear, editar y organizar mensajes (prompts) para diferentes modelos de IA, con categorías, etiquetas, búsqueda de texto completo y copiado con un clic.</p>
-        <div class="hero-acciones">
-          <a class="boton boton-primario" id="enlace-github" href="https://github.com/paginaviva/biblioteca-de-prompts" target="_blank" rel="noopener" data-i18n="hero.ctaGithub">Ver en GitHub</a>
-          <a class="boton boton-secundario" href="https://github.com/paginaviva/biblioteca-de-prompts/blob/main/manuales/manual-de-usuario.md" target="_blank" rel="noopener" data-i18n="hero.ctaDocs">Manual de usuario</a>
+        <div class="badges" role="group" aria-label="Insignias del proyecto" data-i18n-aria-label="badges.label">
+          <a class="badge-link" href="https://github.com/paginaviva/prompt-library/releases" target="_blank" rel="noopener">
+            <img src="https://img.shields.io/github/v/tag/paginaviva/prompt-library?label=version&amp;sort=semver&amp;color=1e3a8a" alt="Versión" data-i18n-alt="badges.version" height="20">
+          </a>
+          <a class="badge-link" href="https://github.com/paginaviva/prompt-library/blob/main/LICENSE" target="_blank" rel="noopener">
+            <img src="https://img.shields.io/badge/license-MIT-green" alt="Licencia MIT" data-i18n-alt="badges.license" height="20">
+          </a>
+          <img src="https://img.shields.io/badge/Next.js-14-black" alt="Next.js 14" data-i18n-alt="badges.nextjs" height="20">
+          <img src="https://img.shields.io/badge/React-18-61dafb" alt="React 18" data-i18n-alt="badges.react" height="20">
+          <img src="https://img.shields.io/badge/TypeScript-5-3178c6" alt="TypeScript 5" data-i18n-alt="badges.typescript" height="20">
+          <img src="https://img.shields.io/badge/Prisma-5%20%7C%20PostgreSQL-2d3748" alt="Prisma 5 con PostgreSQL" data-i18n-alt="badges.prisma" height="20">
+          <img src="https://img.shields.io/badge/Node.js-20%2B-339933" alt="Node.js 20 o superior" data-i18n-alt="badges.node" height="20">
         </div>
-        <p class="hero-credito" data-i18n="hero.forkNote">Tenedor (fork) de YellowBerry007/prompt-database, con crédito a su creador Berry @ Yellowgrape.</p>
+        <div class="hero-acciones">
+          <a class="boton boton-primario" id="enlace-github" href="https://github.com/paginaviva/prompt-library" target="_blank" rel="noopener" data-i18n="hero.ctaGithub">Ver en GitHub</a>
+          <a class="boton boton-secundario" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-de-usuario.md" target="_blank" rel="noopener" data-i18n="hero.ctaDocs">Manual de usuario</a>
+        </div>
       </div>
     </section>
 
@@ -101,9 +115,32 @@
     <section id="capturas" class="seccion seccion-alternativa">
       <div class="contenedor">
         <h2 class="seccion-titulo" data-i18n="screenshots.title">Capturas de pantalla</h2>
-        <p class="seccion-subtitulo" data-i18n="screenshots.subtitle">Próximamente: pantallas de la aplicación</p>
+        <p class="seccion-subtitulo" data-i18n="screenshots.subtitle">Vista general de la aplicación</p>
         <div class="galeria" id="galeria-capturas">
-          <p class="galeria-pendiente" data-i18n="screenshots.pending">Las capturas de pantalla se publicarán próximamente.</p>
+          <figure class="galeria-item">
+            <img class="galeria-captura" src="screenshots/pantalla-principal.webp" alt="Listado de prompts con búsqueda y filtros" data-i18n-alt="screenshots.items.principal" loading="lazy" decoding="async" width="1440" height="1982">
+          </figure>
+          <figure class="galeria-item">
+            <img class="galeria-captura" src="screenshots/pantalla-formulario.webp" alt="Formulario de creación y edición de un prompt" data-i18n-alt="screenshots.items.formulario" loading="lazy" decoding="async" width="1440" height="1828">
+          </figure>
+          <figure class="galeria-item">
+            <img class="galeria-captura" src="screenshots/pantalla-detalle.webp" alt="Detalle de un prompt con botón de copiar" data-i18n-alt="screenshots.items.detalle" loading="lazy" decoding="async" width="1440" height="1418">
+          </figure>
+          <figure class="galeria-item">
+            <img class="galeria-captura" src="screenshots/pantalla-categorias.webp" alt="Gestión de categorías jerárquicas" data-i18n-alt="screenshots.items.categorias" loading="lazy" decoding="async" width="1440" height="1002">
+          </figure>
+          <figure class="galeria-item">
+            <img class="galeria-captura" src="screenshots/pantalla-etiquetas.webp" alt="Gestión de etiquetas" data-i18n-alt="screenshots.items.etiquetas" loading="lazy" decoding="async" width="1440" height="1002">
+          </figure>
+          <figure class="galeria-item">
+            <img class="galeria-captura" src="screenshots/pantalla-perfil.webp" alt="Perfil de usuario con pestañas" data-i18n-alt="screenshots.items.perfil" loading="lazy" decoding="async" width="1440" height="1622">
+          </figure>
+          <figure class="galeria-item">
+            <img class="galeria-captura" src="screenshots/pantalla-administracion.webp" alt="Gestión de usuarios para administradores" data-i18n-alt="screenshots.items.administracion" loading="lazy" decoding="async" width="1440" height="1002">
+          </figure>
+          <figure class="galeria-item">
+            <img class="galeria-captura" src="screenshots/pantalla-idiomas.webp" alt="Selector de idioma de la interfaz" data-i18n-alt="screenshots.items.idiomas" loading="lazy" decoding="async" width="1440" height="1300">
+          </figure>
         </div>
       </div>
     </section>
@@ -129,12 +166,12 @@
           <article class="tarjeta">
             <h3 data-i18n="docs.userManual">Manual de usuario</h3>
             <p data-i18n="docs.userManualText">Guía de uso completa de la aplicación, en español e inglés.</p>
-            <a class="enlace" href="https://github.com/paginaviva/biblioteca-de-prompts/blob/main/manuales/manual-de-usuario.md" target="_blank" rel="noopener">manual-de-usuario.md</a>
+            <a class="enlace" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-de-usuario.md" target="_blank" rel="noopener">manual-de-usuario.md</a>
           </article>
           <article class="tarjeta">
             <h3 data-i18n="docs.devManual">Manual del desarrollador e instalador</h3>
             <p data-i18n="docs.devManualText">Guía técnica de instalación, configuración y despliegue.</p>
-            <a class="enlace" href="https://github.com/paginaviva/biblioteca-de-prompts/blob/main/manuales/manual-del-desarrollador.md" target="_blank" rel="noopener">manual-del-desarrollador.md</a>
+            <a class="enlace" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-del-desarrollador.md" target="_blank" rel="noopener">manual-del-desarrollador.md</a>
           </article>
         </div>
       </div>
@@ -142,17 +179,15 @@
 
     <section id="creditos" class="seccion">
       <div class="contenedor">
-        <h2 class="seccion-titulo" data-i18n="footer.credit">Proyecto base</h2>
-        <p class="credito-texto">
-          <span data-i18n="footer.creditAuthor">YellowBerry007/prompt-database por Berry @ Yellowgrape</span>
-          <span> · </span>
-          <a href="https://github.com/YellowBerry007/prompt-database" target="_blank" rel="noopener">github.com/YellowBerry007/prompt-database</a>
-        </p>
-        <p class="credito-texto">
-          <span data-i18n="footer.fork">Tenedor desarrollado por</span>
-          <span> </span>
-          <a href="https://github.com/paginaviva" target="_blank" rel="noopener">PáginaVIVA</a>
-        </p>
+        <h2 class="seccion-titulo" data-i18n="github.title">GitHub</h2>
+        <p class="seccion-subtitulo" data-i18n="github.subtitle">Repositorio del proyecto y código fuente</p>
+        <div class="github-card">
+          <a class="boton boton-primario" href="https://github.com/paginaviva/prompt-library" target="_blank" rel="noopener" data-i18n="github.cta">Ver repositorio en GitHub</a>
+          <p class="github-credit">
+            <span data-i18n="github.originPrefix">Clon del proyecto original:</span>
+            <a href="https://github.com/YellowBerry007/prompt-database" target="_blank" rel="noopener">YellowBerry007/prompt-database</a>
+          </p>
+        </div>
       </div>
     </section>
   </main>

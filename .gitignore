@@ -1,5 +1,5 @@
 # ============================================================================
-# .gitignore — Prompt Database
+# .gitignore — Prompt Library
 # ============================================================================
 # Next.js 14 + Prisma + TypeScript + OpenCode/OAC
 # ============================================================================
@@ -65,6 +65,8 @@ yarn-error.log*
 # ── DATOS DE PRODUCCIÓN ─────────────────────────────────────────────────────
 # Dumps SQL, backups, exportaciones de BD (contienen datos reales)
 docs/
+# Copias de seguridad centralizadas en directorios de jornada
+**/*copias-seguridad/
 
 # ── HERRAMIENTAS / CACHÉ ────────────────────────────────────────────────────
 # OpenCode / OAC: sesiones temporales de trabajo

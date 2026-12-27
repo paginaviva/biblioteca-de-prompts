@@ -3,8 +3,10 @@ import { prisma } from "@/lib/prisma"
 import { Prisma } from "@prisma/client"
 import { auth } from "@/lib/auth"
 import { ViewToggle } from "@/components/prompt/ViewToggle"
-import { ViewModeProvider } from "@/contexts/ViewModeContext"
+import { PromptPageTitle } from "@/components/prompt/PromptPageTitle"
 import { getTranslations } from "next-intl/server"
+import { parseViewMode, type ViewMode } from "@/lib/view-mode"
+import { compareMostUsedPrompts } from "@/lib/prompt-order"
 
 export const dynamic = 'force-dynamic'
 
@@ -21,9 +23,13 @@ async function getPrompts(searchParams: {
   language?: string | string[]
   clientProjectIds?: string[]
   useCaseIds?: string[]
-}, userId: string) {
-  // Isolation: each user only sees their own prompts (Fase D)
-  const where: Prisma.PromptWhereInput = { userId }
+}, userId: string, viewMode: ViewMode) {
+  // Isolation: each user only sees their own prompts (Fase D). Most Used has a
+  // fixed dataset: used prompts (usageCount > 0) excluding drafts.
+  const where: Prisma.PromptWhereInput =
+    viewMode === "most-used"
+      ? { userId, usageCount: { gt: 0 }, status: { not: "DRAFT" } }
+      : { userId }
 
   if (searchParams.search) {
     const searchWords = searchParams.search.trim().split(/\s+/).filter((word) => word.length > 0)
@@ -41,91 +47,95 @@ async function getPrompts(searchParams: {
     }
   }
 
-  // Build AND conditions for N:M filters (each selected value must match)
-  const andConditions: Prisma.PromptWhereInput[] = []
+  // Filters are disabled and hidden in Most Used, so URL filter parameters
+  // are ignored there; only the search box remains active.
+  if (viewMode !== "most-used") {
+    // Build AND conditions for N:M filters (each selected value must match)
+    const andConditions: Prisma.PromptWhereInput[] = []
 
-  if (searchParams.categoryIds && searchParams.categoryIds.length > 0) {
-    for (const catId of searchParams.categoryIds) {
+    if (searchParams.categoryIds && searchParams.categoryIds.length > 0) {
+      for (const catId of searchParams.categoryIds) {
+        andConditions.push({
+          categories: { some: { categoryId: catId } },
+        })
+      }
+    } else if (searchParams.categoryId) {
       andConditions.push({
-        categories: { some: { categoryId: catId } },
+        categories: { some: { categoryId: searchParams.categoryId } },
       })
     }
-  } else if (searchParams.categoryId) {
-    andConditions.push({
-      categories: { some: { categoryId: searchParams.categoryId } },
-    })
-  }
 
-  if (searchParams.platformIds && searchParams.platformIds.length > 0) {
-    for (const platId of searchParams.platformIds) {
-      andConditions.push({
-        platforms: { some: { platformId: platId } },
-      })
+    if (searchParams.platformIds && searchParams.platformIds.length > 0) {
+      for (const platId of searchParams.platformIds) {
+        andConditions.push({
+          platforms: { some: { platformId: platId } },
+        })
+      }
+    } else if (searchParams.platform) {
+      where.platform = searchParams.platform
     }
-  } else if (searchParams.platform) {
-    where.platform = searchParams.platform
-  }
 
-  if (searchParams.tagIds && searchParams.tagIds.length > 0) {
-    for (const tagId of searchParams.tagIds) {
-      andConditions.push({
-        tags: { some: { tagId: tagId } },
-      })
-    }
-  }
-
-  if (searchParams.clientProjectIds && searchParams.clientProjectIds.length > 0) {
-    for (const cpId of searchParams.clientProjectIds) {
-      andConditions.push({
-        clientProjects: { some: { clientProjectId: cpId } },
-      })
-    }
-  }
-
-  if (searchParams.useCaseIds && searchParams.useCaseIds.length > 0) {
-    for (const ucId of searchParams.useCaseIds) {
-      andConditions.push({
-        useCases: { some: { useCaseId: ucId } },
-      })
-    }
-  }
-
-  // Merge AND conditions with existing search where.AND
-  if (andConditions.length > 0) {
-    if (where.AND) {
-      where.AND = [...(Array.isArray(where.AND) ? where.AND : [where.AND]), ...andConditions]
-    } else {
-      where.AND = andConditions
-    }
-  }
-
-  if (searchParams.status) {
-    const statuses = Array.isArray(searchParams.status) ? searchParams.status : [searchParams.status]
-    if (statuses.length > 0) {
-      where.status = {
-        in: statuses,
+    if (searchParams.tagIds && searchParams.tagIds.length > 0) {
+      for (const tagId of searchParams.tagIds) {
+        andConditions.push({
+          tags: { some: { tagId: tagId } },
+        })
       }
     }
-  }
 
-  if (searchParams.type) {
-    const types = Array.isArray(searchParams.type) ? searchParams.type : [searchParams.type]
-    if (types.length > 0) {
-      where.type = {
-        in: types,
+    if (searchParams.clientProjectIds && searchParams.clientProjectIds.length > 0) {
+      for (const cpId of searchParams.clientProjectIds) {
+        andConditions.push({
+          clientProjects: { some: { clientProjectId: cpId } },
+        })
       }
     }
-  }
 
-  if (searchParams.isFavorite !== undefined && searchParams.isFavorite !== null) {
-    where.isFavorite = searchParams.isFavorite === "true"
-  }
+    if (searchParams.useCaseIds && searchParams.useCaseIds.length > 0) {
+      for (const ucId of searchParams.useCaseIds) {
+        andConditions.push({
+          useCases: { some: { useCaseId: ucId } },
+        })
+      }
+    }
 
-  if (searchParams.language) {
-    const languages = Array.isArray(searchParams.language) ? searchParams.language : [searchParams.language]
-    if (languages.length > 0) {
-      where.language = {
-        in: languages,
+    // Merge AND conditions with existing search where.AND
+    if (andConditions.length > 0) {
+      if (where.AND) {
+        where.AND = [...(Array.isArray(where.AND) ? where.AND : [where.AND]), ...andConditions]
+      } else {
+        where.AND = andConditions
+      }
+    }
+
+    if (searchParams.status) {
+      const statuses = Array.isArray(searchParams.status) ? searchParams.status : [searchParams.status]
+      if (statuses.length > 0) {
+        where.status = {
+          in: statuses,
+        }
+      }
+    }
+
+    if (searchParams.type) {
+      const types = Array.isArray(searchParams.type) ? searchParams.type : [searchParams.type]
+      if (types.length > 0) {
+        where.type = {
+          in: types,
+        }
+      }
+    }
+
+    if (searchParams.isFavorite !== undefined && searchParams.isFavorite !== null) {
+      where.isFavorite = searchParams.isFavorite === "true"
+    }
+
+    if (searchParams.language) {
+      const languages = Array.isArray(searchParams.language) ? searchParams.language : [searchParams.language]
+      if (languages.length > 0) {
+        where.language = {
+          in: languages,
+        }
       }
     }
   }
@@ -159,12 +169,16 @@ async function getPrompts(searchParams: {
           },
         },
       },
-      orderBy: {
-        updatedAt: "desc",
-      },
+      orderBy:
+        viewMode === "most-used"
+          ? [{ usageCount: "desc" }, { title: "asc" }]
+          : { updatedAt: "desc" },
     })
 
-    const transformedPrompts = prompts.map((prompt) => {
+    const orderedPrompts =
+      viewMode === "most-used" ? [...prompts].sort(compareMostUsedPrompts) : prompts
+
+    const transformedPrompts = orderedPrompts.map((prompt) => {
       const result: TransformedPrompt = {
         id: prompt.id,
         title: prompt.title,
@@ -382,17 +396,17 @@ async function getUseCases() {
   }))
 }
 
-async function getUserViewPreference(userId?: string): Promise<"cards" | "list"> {
-  if (!userId) return "cards"
-  
+async function getUserViewPreference(userId?: string): Promise<ViewMode> {
+  if (!userId) return parseViewMode(null)
+
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: {
       promptListViewPreference: true,
     },
   })
-  
-  return (user?.promptListViewPreference as "cards" | "list") || "cards"
+
+  return parseViewMode(user?.promptListViewPreference)
 }
 
 export default async function PromptsPage({
@@ -460,26 +474,25 @@ export default async function PromptsPage({
     ? [searchParams.language]
     : []
 
-  const [prompts, categories, tags, platforms, clients, useCases, viewMode, catalogTypes, catalogStatuses, catalogLanguages] = await Promise.all([
-    getPrompts({ ...searchParams, tagIds, categoryIds, platformIds, clientProjectIds, useCaseIds }, userId),
+  const viewMode = await getUserViewPreference(userId)
+
+  const [prompts, categories, tags, platforms, clients, useCases, catalogTypes, catalogStatuses, catalogLanguages] = await Promise.all([
+    getPrompts({ ...searchParams, tagIds, categoryIds, platformIds, clientProjectIds, useCaseIds }, userId, viewMode),
     getCategories(userId),
     getTags(userId),
     getPlatforms(),
     getClientProjects(),
     getUseCases(),
-    getUserViewPreference(userId),
     getCatalogTypes(),
     getCatalogStatuses(),
     getCatalogLanguages(),
   ])
 
   return (
-    <ViewModeProvider initialViewMode={viewMode}>
+    <>
       <div className="mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-[var(--accent-color)] to-pink-500 bg-clip-text text-transparent">
-            {t("title")}
-          </h1>
+          <PromptPageTitle />
           <ViewToggle />
         </div>
         <p className="text-muted-foreground font-medium">
@@ -498,6 +511,6 @@ export default async function PromptsPage({
         optionsLanguage={catalogLanguages}
         initialFilters={{ ...searchParams, categoryIds, platformIds, clientProjectIds, useCaseIds, status, language }}
       />
-    </ViewModeProvider>
+    </>
   )
 }

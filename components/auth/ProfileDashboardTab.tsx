@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useUIContext } from "@/contexts/UIContext"
+import { PAGE_SIZE_OPTIONS, type PageSize } from "@/lib/prompt-pagination"
 
 // Preset accent colors (the current purple is the default).
 const ACCENT_COLORS = [
@@ -44,6 +45,8 @@ export function ProfileDashboardTab() {
     setAccentColor,
     filterOrder,
     setFilterOrder,
+    pageSize,
+    setPageSize,
     columns,
     setColumns,
   } = useUIContext()
@@ -93,6 +96,11 @@ export function ProfileDashboardTab() {
       ? columns.visible.filter((columnKey) => columnKey !== key)
       : [...columns.visible, key]
     setColumns({ ...columns, visible })
+  }
+
+  const handlePageSizeChange = (value: PageSize) => {
+    if (value === pageSize) return
+    setPageSize(value)
   }
 
   return (
@@ -159,6 +167,24 @@ export function ProfileDashboardTab() {
               aria-label={t("accentHexLabel")}
             />
           </div>
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <h3 className="text-sm font-semibold">{t("pageSizeLabel")}</h3>
+        <p className="text-xs text-muted-foreground">{t("pageSizeHint")}</p>
+        <div role="group" aria-label={t("pageSizeLabel")} className="flex flex-wrap gap-2">
+          {PAGE_SIZE_OPTIONS.map((option) => (
+            <Button
+              key={option}
+              type="button"
+              variant={pageSize === option ? "default" : "outline"}
+              onClick={() => handlePageSizeChange(option)}
+              aria-pressed={pageSize === option}
+            >
+              {option}
+            </Button>
+          ))}
         </div>
       </section>
 

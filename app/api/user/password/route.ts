@@ -129,7 +129,7 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json(
         {
           error: isNewPasswordTooShort ? t("passwordTooShort") : t("invalidInput"),
-          details: error.errors,
+          details: error.issues,
         },
         { status: 400 }
       )

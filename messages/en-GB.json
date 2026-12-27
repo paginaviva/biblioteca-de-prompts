@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Prompt Database",
+    "title": "Prompt Library",
     "description": "Manage and organize your AI prompts"
   },
   "Common": {
@@ -17,7 +17,7 @@
     "edit": "Edit"
   },
   "Sidebar": {
-    "appName": "Prompt DB",
+    "appName": "Prompt Library",
     "prompts": "Prompts",
     "categories": "Categories",
     "tags": "Tags",
@@ -80,12 +80,15 @@
     "showFavoritesOnly": "Show favorites only"
   },
   "PromptsPage": {
-    "title": "Prompts",
+    "titleCards": "Prompt Cards",
+    "titleList": "Prompt List",
+    "titleMostUsed": "Most Used",
     "promptsFound": "{count, plural, one {# prompt} other {# prompts}} found"
   },
   "ViewToggle": {
     "cards": "Cards",
-    "list": "List"
+    "list": "List",
+    "mostUsed": "Most Used"
   },
   "PromptFilters": {
     "title": "Filters",
@@ -116,7 +119,6 @@
   "PromptList": {
     "noPromptsFound": "No prompts found.",
     "createFirstPrompt": "Create your first prompt",
-    "colCopy": "Copy",
     "colEdit": "Edit",
     "colTitle": "Title",
     "colStatus": "Status",
@@ -124,6 +126,8 @@
     "colCategories": "Categories",
     "colTags": "Tags",
     "colClientProject": "Client/Project",
+    "addToFavorites": "Add to favorites",
+    "removeFromFavorites": "Remove from favorites",
     "uses": "{count, plural, one {use} other {uses}}",
     "byUser": "by {name}"
   },
@@ -302,12 +306,15 @@
     "accentHexLabel": "Custom color (HEX)",
     "filterOrderLabel": "Filter boxes order",
     "filterOrderHint": "Reorder the filter boxes shown in the prompts page",
+    "pageSizeLabel": "Prompts per page",
+    "pageSizeHint": "Choose how many prompts to show per page in the three view modes",
     "columnsLabel": "List and card columns",
-    "columnsHint": "Choose which fields to show and their order (applies to list and cards)",
+    "columnsHint": "Choose which fields to show and their order (applies to list, cards and Most Used)",
     "moveUp": "Move up",
     "moveDown": "Move down",
     "confirmPassword": "Confirm new password",
-    "passwordMismatch": "The passwords do not match"
+    "passwordMismatch": "The passwords do not match",
+    "mcpTab": "MCP"
   },
   "Users": {
     "title": "User management",
@@ -335,7 +342,12 @@
     "deactivateConfirm": "All open sessions will be closed and the user will not be able to log in. Continue?",
     "createdAt": "Created",
     "confirmPassword": "Confirm new password",
-    "passwordMismatch": "The passwords do not match"
+    "passwordMismatch": "The passwords do not match",
+    "access": "Access",
+    "accessMcp": "MCP",
+    "accessRestApi": "REST API",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
   },
   "Columns": {
     "status": "Status",
@@ -356,6 +368,12 @@
     "language": "Language",
     "clientProject": "Client / Project",
     "useCase": "Use Case"
+  },
+  "Pagination": {
+    "previous": "Previous page",
+    "next": "Next page",
+    "pageInfo": "Page {current} of {total}",
+    "pageNumber": "Page {page}"
   },
   "NotFound": {
     "code": "404",
@@ -457,6 +475,44 @@
     "userActivated": "User activated successfully",
     "userDeactivated": "User deactivated successfully",
     "userCreated": "User created successfully",
-    "userUpdated": "User updated successfully"
+    "userUpdated": "User updated successfully",
+    "versionConflict": "The prompt has changed since the expected version",
+    "invalidTaxonomy": "Invalid taxonomy value",
+    "cannotDisableOwnRestApi": "You cannot disable your own REST API access",
+    "mcpInvalidOwner": "The indicated email must belong to an active administrator account",
+    "mcpTokenNotFound": "There is no active MCP token"
+  },
+  "Mcp": {
+    "title": "MCP integration",
+    "subtitle": "Manage the access token and review usage statistics",
+    "loading": "Loading MCP integration...",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "lastUsed": "Last used",
+    "never": "Never",
+    "emailLabel": "Administrator account email",
+    "emailHint": "admin@example.com",
+    "emailHelp": "The token is bound to this email; MCP requests must send it in the X-MCP-Email header.",
+    "generate": "Generate token",
+    "rotate": "Rotate token",
+    "rotateConfirm": "The current token will be revoked and stop working. Continue?",
+    "revoke": "Revoke token",
+    "revokeConfirm": "The token will be revoked and cannot be recovered. Continue?",
+    "enable": "Enable",
+    "disable": "Disable",
+    "tokenGenerated": "Token generated successfully",
+    "tokenRevoked": "Token revoked successfully",
+    "tokenOnceTitle": "Save this token now",
+    "tokenOnceWarning": "The full value is shown only once and cannot be recovered afterwards.",
+    "copyToken": "Copy token",
+    "copied": "Token copied",
+    "copyFailed": "Could not copy the token",
+    "hideToken": "Hide token",
+    "statsTitle": "Usage statistics by tool and user",
+    "statsEmpty": "No usage recorded",
+    "tool": "Tool",
+    "user": "User",
+    "calls": "Calls",
+    "lastUsage": "Last usage"
   }
 }

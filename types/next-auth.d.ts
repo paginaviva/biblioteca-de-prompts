@@ -7,6 +7,8 @@ declare module "next-auth" {
       id?: string
       role?: string
       language?: string | null
+      restApiAccess?: boolean
+      mcpAccess?: boolean
     } & DefaultSession["user"]
   }
 
@@ -14,6 +16,8 @@ declare module "next-auth" {
     role: string
     language?: string | null
     tokenVersion?: number
+    restApiAccess?: boolean
+    mcpAccess?: boolean
   }
 }
 
@@ -23,6 +27,8 @@ declare module "next-auth/jwt" {
     role?: string
     language?: string | null
     tokenVersion?: number
+    restApiAccess?: boolean
+    mcpAccess?: boolean
   }
 }
 
@@ -32,5 +38,7 @@ declare module "@auth/core/jwt" {
     role?: string
     language?: string | null
     tokenVersion?: number
+    restApiAccess?: boolean
+    mcpAccess?: boolean
   }
 }

@@ -4,6 +4,14 @@ Aplicación web de código abierto para gestionar, organizar y buscar instruccio
 
 > 🪧 **Página web del proyecto**: [bprompts.paginaviva.net](https://bprompts.paginaviva.net)
 
+[![Versión](https://img.shields.io/github/v/tag/paginaviva/prompt-library?label=version&sort=semver&color=1e3a8a)](https://github.com/paginaviva/prompt-library/releases)
+![Licencia MIT](https://img.shields.io/badge/license-MIT-green)
+![Next.js 14](https://img.shields.io/badge/Next.js-14-black)
+![React 18](https://img.shields.io/badge/React-18-61dafb)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6)
+![Prisma 5 con PostgreSQL](https://img.shields.io/badge/Prisma-5%20%7C%20PostgreSQL-2d3748)
+![Node.js 20 o superior](https://img.shields.io/badge/Node.js-20%2B-339933)
+
 ---
 
 ## Índice
@@ -53,18 +61,39 @@ La aplicación permite crear, editar y eliminar instrucciones, organizarlas con 
 
 ## Capturas de pantalla
 
-Las capturas de pantalla de la aplicación se publicarán próximamente. La lista de capturas previstas y su ubicación está documentada en [screenshots/lista-de-capturas.md](screenshots/lista-de-capturas.md).
+Las capturas muestran la interfaz de la aplicación en inglés y se reutilizan en las versiones española e inglesa. La lista y las descripciones están documentadas en [screenshots/lista-de-capturas.md](screenshots/lista-de-capturas.md).
 
-| Captura | Descripción |
-|---|---|
-| `screenshots/pantalla-principal.png` | Listado de mensajes con búsqueda y filtros |
-| `screenshots/pantalla-formulario.png` | Formulario de creación y edición |
-| `screenshots/pantalla-detalle.png` | Detalle con botón de copiado |
-| `screenshots/pantalla-categorias.png` | Gestión de categorías jerárquicas |
-| `screenshots/pantalla-etiquetas.png` | Gestión de etiquetas |
-| `screenshots/pantalla-perfil.png` | Perfil de usuario con pestañas |
-| `screenshots/pantalla-administracion.png` | Gestión de usuarios (administrador) |
-| `screenshots/pantalla-idiomas.png` | Selector de idioma |
+### Pantalla principal
+
+![Listado de prompts con búsqueda y filtros](screenshots/pantalla-principal.webp)
+
+### Formulario de creación y edición
+
+![Formulario de creación y edición de un prompt](screenshots/pantalla-formulario.webp)
+
+### Detalle de un prompt
+
+![Detalle de un prompt con botón de copiar](screenshots/pantalla-detalle.webp)
+
+### Categorías
+
+![Gestión de categorías jerárquicas](screenshots/pantalla-categorias.webp)
+
+### Etiquetas
+
+![Gestión de etiquetas](screenshots/pantalla-etiquetas.webp)
+
+### Perfil de usuario
+
+![Perfil de usuario con pestañas](screenshots/pantalla-perfil.webp)
+
+### Administración de usuarios
+
+![Gestión de usuarios para administradores](screenshots/pantalla-administracion.webp)
+
+### Selector de idioma
+
+![Selector de idioma de la interfaz](screenshots/pantalla-idiomas.webp)
 
 ## Tecnologías
 
@@ -91,8 +120,8 @@ Las capturas de pantalla de la aplicación se publicarán próximamente. La list
 1. Clonar el repositorio:
 
 ```bash
-git clone https://github.com/paginaviva/biblioteca-de-prompts.git
-cd biblioteca-de-prompts
+git clone https://github.com/paginaviva/prompt-library.git
+cd prompt-library
 ```
 
 2. Instalar las dependencias:
@@ -176,7 +205,7 @@ npm start
 La aplicación se despliega en producción en Vercel con una base de datos PostgreSQL gestionada en Neon.
 
 1. Configurar las variables de entorno en el panel de Vercel (Proyecto → Configuración → Variables de entorno)
-2. Conectar el repositorio `paginaviva/biblioteca-de-prompts`
+2. Conectar el repositorio `paginaviva/prompt-library`
 3. Desplegar desde la rama principal
 
 El detalle completo del procedimiento está en el [manual del desarrollador e instalador](manuales/manual-del-desarrollador.md).
@@ -195,7 +224,7 @@ El detalle completo del procedimiento está en el [manual del desarrollador e in
 Este proyecto es un tenedor (fork) de [YellowBerry007/prompt-database](https://github.com/YellowBerry007/prompt-database), creado por **Berry @ Yellowgrape**. El desarrollo posterior ha sido realizado por la organización [PáginaVIVA](https://github.com/paginaviva).
 
 - Repositorio original: [github.com/YellowBerry007/prompt-database](https://github.com/YellowBerry007/prompt-database)
-- Tenedor: [github.com/paginaviva/biblioteca-de-prompts](https://github.com/paginaviva/biblioteca-de-prompts)
+- Tenedor: [github.com/paginaviva/prompt-library](https://github.com/paginaviva/prompt-library)
 - Página web: [bprompts.paginaviva.net](https://bprompts.paginaviva.net)
 
 ## Licencia

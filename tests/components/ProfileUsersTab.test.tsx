@@ -52,6 +52,8 @@ const adminUser = {
   email: "ada@example.com",
   role: "admin",
   isActive: true,
+  mcpAccess: true,
+  restApiAccess: true,
   createdAt: "2026-01-15T10:00:00.000Z",
   updatedAt: "2026-01-15T10:00:00.000Z",
 }
@@ -62,6 +64,8 @@ const regularUser = {
   email: "grace@example.com",
   role: "user",
   isActive: false,
+  mcpAccess: true,
+  restApiAccess: true,
   createdAt: "2026-02-20T10:00:00.000Z",
   updatedAt: "2026-02-20T10:00:00.000Z",
 }
@@ -231,6 +235,8 @@ describe("ProfileUsersTab", () => {
             email: "new@example.com",
             password: "secret123",
             role: "user",
+            mcpAccess: true,
+            restApiAccess: true,
           }),
         })
       )

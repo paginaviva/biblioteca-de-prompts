@@ -145,6 +145,42 @@ describe("ProfileDashboardTab", () => {
     )
   })
 
+  it("renders the page size options with 20 selected by default and persists 30", async () => {
+    // Arrange
+    const user = userEvent.setup()
+    renderDashboardTab()
+    const pageSizeGroup = screen.getByRole("group", { name: "Prompts per page" })
+
+    // Assert initial options
+    expect(within(pageSizeGroup).getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+    ])
+    expect(within(pageSizeGroup).getByRole("button", { name: "20" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    )
+
+    // Act
+    await user.click(within(pageSizeGroup).getByRole("button", { name: "30" }))
+
+    // Assert
+    expect(within(pageSizeGroup).getByRole("button", { name: "30" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    )
+    expect(global.fetch).toHaveBeenCalledWith(
+      "/api/user/preferences",
+      expect.objectContaining({
+        method: "PATCH",
+        body: JSON.stringify({ uiPreferences: { pageSize: 30 } }),
+      })
+    )
+  })
+
   it("disables the last remaining visible column checkbox", async () => {
     // Arrange
     const user = userEvent.setup()

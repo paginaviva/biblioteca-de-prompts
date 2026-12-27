@@ -80,6 +80,8 @@ const userSelect = {
   email: true,
   role: true,
   isActive: true,
+  mcpAccess: true,
+  restApiAccess: true,
   createdAt: true,
   updatedAt: true,
 }
@@ -90,6 +92,10 @@ const createUserSelect = {
   email: true,
   role: true,
   isActive: true,
+  mcpAccess: true,
+  restApiAccess: true,
+  createdAt: true,
+  updatedAt: true,
 }
 
 const adminSession = { user: { id: "admin-1", name: "Admin", role: "admin" } }
@@ -231,6 +237,8 @@ describe("/api/users (admin user management)", () => {
           email: "new@example.com",
           password: "hashed_password",
           role: "user",
+          mcpAccess: true,
+          restApiAccess: true,
           isActive: true,
         },
         select: createUserSelect,
@@ -448,6 +456,52 @@ describe("/api/users (admin user management)", () => {
         data: { password: "hashed_password", tokenVersion: { increment: 1 } },
         select: userSelect,
       })
+    })
+
+    it("bumps tokenVersion when REST API access changes", async () => {
+      ;(prisma.user.findUnique as jest.Mock).mockResolvedValue({
+        id: "u2",
+        email: "u2@example.com",
+        role: "user",
+        isActive: true,
+        mcpAccess: true,
+        restApiAccess: true,
+      })
+      ;(prisma.user.update as jest.Mock).mockResolvedValue({
+        id: "u2",
+        restApiAccess: false,
+      })
+      const request = new NextRequest("http://localhost:3000/api/users", {
+        method: "PUT",
+        body: JSON.stringify({ id: "u2", restApiAccess: false }),
+      })
+
+      const response = await PUT(request)
+
+      expect(response.status).toBe(200)
+      expect(prisma.user.update).toHaveBeenCalledWith({
+        where: { id: "u2" },
+        data: { restApiAccess: false, tokenVersion: { increment: 1 } },
+        select: userSelect,
+      })
+    })
+
+    it("rejects disabling the administrator's own REST API access", async () => {
+      mockAuth.mockResolvedValue({
+        user: { id: "u2", name: "Admin", role: "admin" },
+      })
+      const request = new NextRequest("http://localhost:3000/api/users", {
+        method: "PUT",
+        body: JSON.stringify({ id: "u2", restApiAccess: false }),
+      })
+
+      const response = await PUT(request)
+
+      expect(response.status).toBe(400)
+      expect(await response.json()).toEqual({
+        error: "You cannot disable your own REST API access",
+      })
+      expect(prisma.user.update).not.toHaveBeenCalled()
     })
 
     it("returns 200 without touching tokenVersion when only the name changes", async () => {

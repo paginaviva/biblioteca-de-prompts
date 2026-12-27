@@ -154,6 +154,24 @@ describe("parseUIPreferences", () => {
     expect(result.columns.order).not.toBe(UI_PREFERENCES_DEFAULTS.columns.order)
   })
 
+  it("defaults pageSize to 20 and keeps a valid page size", () => {
+    // Arrange & Act
+    const defaults = parseUIPreferences(null)
+    const custom = parseUIPreferences({ pageSize: 30 })
+
+    // Assert
+    expect(defaults.pageSize).toBe(20)
+    expect(custom.pageSize).toBe(30)
+  })
+
+  it("resets an invalid pageSize to 20 without losing the other fields", () => {
+    // Arrange & Act
+    const result = parseUIPreferences({ pageSize: 25, theme: "dark" })
+
+    // Assert
+    expect(result).toEqual({ ...UI_PREFERENCES_DEFAULTS, theme: "dark" })
+  })
+
   it("exposes the expected default constant lengths", () => {
     // Arrange & Act — constants are the source of truth for the defaults
     const filterOrder = DEFAULT_FILTER_ORDER.length

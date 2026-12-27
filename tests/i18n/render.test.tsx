@@ -9,6 +9,10 @@ import { ViewModeProvider } from "@/contexts/ViewModeContext"
 import messagesEnGB from "../../messages/en-GB.json"
 import messagesEsES from "../../messages/es-ES.json"
 
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: jest.fn() }),
+}))
+
 describe("ViewToggle i18n rendering", () => {
   it("renders the en-GB labels with the real en-GB messages", () => {
     // Arrange
@@ -23,6 +27,7 @@ describe("ViewToggle i18n rendering", () => {
     // Assert
     expect(screen.getByText("Cards")).toBeInTheDocument()
     expect(screen.getByText("List")).toBeInTheDocument()
+    expect(screen.getByText("Most Used")).toBeInTheDocument()
   })
 
   it("renders the es-ES labels with the real es-ES messages", () => {
@@ -38,5 +43,6 @@ describe("ViewToggle i18n rendering", () => {
     // Assert
     expect(screen.getByText("Tarjetas")).toBeInTheDocument()
     expect(screen.getByText("Lista")).toBeInTheDocument()
+    expect(screen.getByText("Más usados")).toBeInTheDocument()
   })
 })

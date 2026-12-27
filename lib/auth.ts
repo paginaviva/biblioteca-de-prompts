@@ -36,6 +36,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         if (token.id) session.user.id = token.id
         if (token.role) session.user.role = token.role
         session.user.language = token.language ?? null
+        session.user.restApiAccess = token.restApiAccess ?? true
+        session.user.mcpAccess = token.mcpAccess ?? true
         // JWT strategy pre-fills session.user.name from token.name, but set it
         // explicitly so the session always reflects the stored account name.
         if (token.name) session.user.name = token.name
@@ -48,6 +50,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.role = user.role
         token.language = user.language ?? null
         token.tokenVersion = user.tokenVersion
+        token.restApiAccess = user.restApiAccess ?? true
+        token.mcpAccess = user.mcpAccess ?? true
       }
       // Apply client-side session updates (useSession().update) so name and
       // language changes reflect immediately without re-login. tokenVersion

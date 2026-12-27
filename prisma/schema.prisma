@@ -17,6 +17,8 @@ model User {
   password                 String?
   role                     String    @default("user")
   isActive                 Boolean   @default(true)
+  mcpAccess                Boolean   @default(true)
+  restApiAccess            Boolean   @default(true)
   language                 String?
   promptListViewPreference String    @default("cards")
   uiPreferences            Json      @default("{}")
@@ -28,6 +30,9 @@ model User {
   accounts                 Account[]
   prompts                  Prompt[]
   sessions                 Session[]
+  mcpTokens                McpToken[]
+  mcpAuditLogs             McpAuditLog[]
+  mcpUsageStats            McpUsageStat[]
 }
 
 // Per-IP failed attempt tracking (brute-force mitigation complementing the
@@ -296,4 +301,74 @@ model Language {
   updatedAt DateTime @updatedAt
 
   @@index([slug])
+}
+
+// Single general MCP access token, manageable only by administrators.
+// Only the SHA-256 hash and the normalized owner email are persisted; the
+// plaintext value is returned once on generation/rotation.
+model McpToken {
+  id              String         @id @default(cuid())
+  tokenHash       String         @unique
+  ownerEmail      String
+  isEnabled       Boolean        @default(true)
+  revokedAt       DateTime?
+  lastUsedAt      DateTime?
+  createdByUserId String?
+  createdBy       User?          @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  auditLogs       McpAuditLog[]
+
+  @@index([isEnabled])
+  @@index([ownerEmail])
+}
+
+// Audit trail for MCP tool calls and token administration. Never stores token
+// values or prompt bodies.
+model McpAuditLog {
+  id        String    @id @default(cuid())
+  tool      String
+  action    String?
+  userId    String?
+  tokenId   String?
+  promptId  String?
+  success   Boolean   @default(true)
+  errorCode String?
+  createdAt DateTime  @default(now())
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  token     McpToken? @relation(fields: [tokenId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([tokenId])
+  @@index([tool])
+  @@index([createdAt])
+}
+
+// Aggregated MCP usage statistics by user and tool.
+model McpUsageStat {
+  id         String    @id @default(cuid())
+  userId     String
+  tool       String
+  count      Int       @default(0)
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tool])
+  @@index([tool])
+}
+
+// PostgreSQL-backed fixed-window rate limiting (no Redis/Upstash).
+model McpRateLimit {
+  id            String   @id @default(cuid())
+  key           String
+  windowSeconds Int
+  windowStart   DateTime
+  count         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([key, windowSeconds, windowStart])
+  @@index([windowStart])
 }

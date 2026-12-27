@@ -1,10 +1,10 @@
-# Developer and Installer Manual — biblioteca-de-prompts
+# Developer and Installer Manual — Prompt Library
 
-> **Application**: biblioteca-de-prompts (formerly "Prompt Database")
-> **Fork developed by**: PáginaVIVA (original repository: `YellowBerry007/prompt-database`, author Berry @ Yellowgrape)
-> **Current repository**: <https://github.com/paginaviva/biblioteca-de-prompts>
+> **Application**: Prompt Library (formerly "Prompt DB" and "Prompt Database")
+> **Clone developed by**: PáginaVIVA (original repository: `YellowBerry007/prompt-database`, author Berry @ Yellowgrape)
+> **Current repository**: <https://github.com/paginaviva/prompt-library>
 > **Deployment**: production on Vercel + Neon.tech PostgreSQL
-> **Manual version**: 1.2 — updated on 26 December 2026 (versioning and publishing; current public repository and language decision; baseline verified against the code on 7 August 2026)
+> **Manual version**: 1.5 — updated on 26 December 2026 (brand, slug, badges, language selector and GitHub section; favourites in the title, unified column, Most Used mode and pagination; updated test measurement; versioning and publishing; baseline verified against the code on 7 August 2026)
 
 ---
 
@@ -33,9 +33,9 @@
 
 ### 1.1 What the application is
 
-**biblioteca-de-prompts** is a full-stack web application for managing and organizing messages addressed to artificial intelligences, known as *prompts*. The application lets you create, edit, delete, duplicate, mark as favourite, share, export and import prompts, as well as organize them by hierarchical categories, tags, platforms, use cases, clients or projects, suggested models and languages. It also records the usage count of each prompt and the date it was last used.
+**Prompt Library** is a full-stack web application for managing and organizing messages addressed to artificial intelligences, known as *prompts*. The application lets you create, edit, delete, duplicate, mark as favourite, share, export and import prompts, as well as organize them by hierarchical categories, tags, platforms, use cases, clients or projects, suggested models and languages. It also records the usage count of each prompt and the date it was last used.
 
-The current application is a **fork** of the repository `YellowBerry007/prompt-database`, whose original author is Berry (@ Yellowgrape). The fork is developed by **PáginaVIVA** and is hosted in the public repository <https://github.com/paginaviva/biblioteca-de-prompts>. The Vercel project keeps the historical name `prompt-database`.
+The current application is a **clone** of the repository `YellowBerry007/prompt-database`, whose original author is Berry (@ Yellowgrape). The clone is developed by **PáginaVIVA** and is hosted in the public repository <https://github.com/paginaviva/prompt-library>. The Vercel project keeps the historical name `prompt-database`.
 
 ### 1.2 Important warning about the development model
 
@@ -94,7 +94,7 @@ Verified notes:
 ### 1.5 Directory structure (verified in the repository)
 
 ```
-biblioteca-de-prompts/
+prompt-library/
 ├── app/                    # Application routes (App Router)
 │   ├── (app)/              #   Protected sections: prompts, categories, tags,
 │   │                       #   taxonomy (seven pages), shared, auth/profile
@@ -104,13 +104,13 @@ biblioteca-de-prompts/
 │   ├── auth/               #   Session and authentication forms
 │   ├── layout/             #   Top bar and sidebar
 │   ├── profile/            #   User profile (tabs)
-│   ├── prompt/             #   Prompt form, list and filters
+│   ├── prompt/             #   Prompt form, list, filters, pagination, title and favourites
 │   ├── shared/             #   Shared prompts
 │   ├── taxonomy/           #   Catalog management (taxonomy)
 │   └── ui/                 #   shadcn/ui components
-├── contexts/               # React contexts (UIContext: theme, columns, preferences)
+├── contexts/               # React contexts (UIContext and ViewModeContext)
 ├── i18n/                   # Locale configuration (locales.ts, request.ts)
-├── lib/                    # Prisma, authentication, utilities
+├── lib/                    # Prisma, authentication, preferences and utilities
 ├── messages/               # Translation catalogs (es-ES.json, en-GB.json)
 ├── prisma/                 # Schema, seed and data migration script
 ├── tests/                  # Jest tests (api, components, i18n, unit)
@@ -128,17 +128,20 @@ biblioteca-de-prompts/
 - Organization through hierarchical categories (tree relationship with parent and children) and tags.
 - Filtering by category, tags, platform, status, language, use cases, clients or projects and models, plus the favourites view.
 - Full-text search across the prompt title, description and body.
+- Three view modes: Cards, List and Most Used; the last shows only prompts with usage and not in draft status, sorted by descending usage and title on ties, with side filters disabled.
+- Interactive favourite star at the start of the title in List and Most Used; unified «Edit» column with copy and edit.
+- Pagination in all three modes with configurable prompts per page in the account (10, 20, 30, 40 or 50; 20 by default).
 - Usage tracking (usage count and last used date) when copying a prompt.
 - Export and import in JSON format (export produces version 2.0 with N:M relations as arrays; import accepts both version 2.0 and the legacy version 1.0).
 - Per-user isolation: each user sees exclusively their own prompts (the list, search, filters, detail, usage, export and import are all filtered by owner). Other users' prompts return a 404 error so their existence is not revealed.
 - Sharing prompts: the `/shared` page shows prompts shared by **other** users; the detail is read-only and allows copying (which increments the usage counter).
 - User management by the administrator: creation, editing, deactivation and deletion. The last active administrator cannot be deactivated or deleted.
-- Account personalization: language, light or dark theme, accent colour, filter order and list columns.
+- Account personalization: language, light or dark theme, accent colour, filter order, list columns, view mode and prompts per page.
 - Internationalization with two active languages: British English and Spanish from Spain.
 
 ### 1.7 About the repository's README.md file
 
-The `README.md` file retains content from the original fork and **must not be taken as a reliable reference** for this project. Among the verified discrepancies:
+The `README.md` file retains content from the original project and **must not be taken as a reliable reference** for this project. Among the verified discrepancies:
 
 - It mentions a `docs/index.md` file that does not exist in the repository (there is a `docs/README.md` instead).
 - It mentions `DOCKER.md` and `DEPLOYMENT.md`, files that do not exist.
@@ -221,8 +224,8 @@ The repository includes a development container configuration (`.devcontainer/de
 Open a terminal and run:
 
 ```bash
-git clone https://github.com/paginaviva/biblioteca-de-prompts.git
-cd biblioteca-de-prompts
+git clone https://github.com/paginaviva/prompt-library.git
+cd prompt-library
 ```
 
 > **Warning**: there is no alternative installation path. The project is not distributed as a package; the only way to obtain the code is by cloning the Git repository.
@@ -269,7 +272,7 @@ npm --version
 
 ### 4.1 Installation command
 
-From the root of the repository (`biblioteca-de-prompts` or the directory where you cloned it), run:
+From the root of the repository (`prompt-library` or the directory where you cloned it), run:
 
 ```bash
 npm install
@@ -334,7 +337,7 @@ Below is an explanation of each variable that appears in `.env.example`, plus th
 | `DATABASE_URL` | PostgreSQL connection string **with pooling**. Prisma uses it at runtime. Format: `postgresql://user:password@host-pooler.region.neon.tech/dbname?sslmode=require` | Neon.tech Dashboard → Connection Details → pooled connection |
 | `DATABASE_URL_UNPOOLED` | PostgreSQL connection string **without** pooling. It is recommended for running Prisma migrations. Format: `postgresql://user:password@host.region.neon.tech/dbname?sslmode=require` | Neon.tech Dashboard → Connection Details → direct connection |
 
-> **Verified warning**: the Prisma schema database is `postgresql` (datasource `db` in `prisma/schema.prisma`, with `provider = "postgresql"` and `url = env("DATABASE_URL")`). The project **does not** use SQLite in production; the mentions of `file:./dev.db` belong to the `README.md` inherited from the original fork and are not applicable.
+> **Verified warning**: the Prisma schema database is `postgresql` (datasource `db` in `prisma/schema.prisma`, with `provider = "postgresql"` and `url = env("DATABASE_URL")`). The project **does not** use SQLite in production; the mentions of `file:./dev.db` belong to the `README.md` inherited from the original project and are not applicable.
 
 #### 5.2.2 Authentication variables
 
@@ -414,7 +417,7 @@ These targets guarantee that the generated Prisma client works in the Vercel env
 
 ### 6.2 The Prisma schema
 
-The `prisma/schema.prisma` file defines **21 models**. They are grouped as follows:
+The `prisma/schema.prisma` file defines **25 models**. They are grouped as follows:
 
 | Group | Models | Purpose |
 |---|---|---|
@@ -423,14 +426,16 @@ The `prisma/schema.prisma` file defines **21 models**. They are grouped as follo
 | Prompt taxonomy | `Category`, `Tag`, `Platform`, `ClientProject`, `UseCase`, `ModelHint` | Classification entities with name, slug and sort order |
 | N:M junction tables | `PromptCategory`, `PromptTag`, `PromptPlatform`, `PromptClientProject`, `PromptUseCase`, `PromptModelHint` | Many-to-many relationships between `Prompt` and the taxonomy. **All use `onDelete: Cascade` on both foreign keys** |
 | Administration catalogs | `Type`, `Status`, `Language` | Allowed type, status and language values managed by the administrator on the taxonomy pages. They are seeded (Part 6.6). Prompts keep their type, status and language as plain strings; the catalogs define the values offered by the form and the filters. Deleting a catalog value **never** touches existing prompts (simple unlinking) |
+| MCP integration | `McpToken`, `McpAuditLog`, `McpUsageStat`, `McpRateLimit` | General token (hash and owner email only), audit trail, per-tool and per-user statistics and PostgreSQL rate limiting |
 
 Highlights of the `User` model (security-related, all verified in the schema):
 
 - `role` with the default value `"user"` (the administrator is assigned through the seed or user management).
 - `isActive` with the default value `true`; inactive users cannot sign in.
+- `mcpAccess` and `restApiAccess` with the default value `true`; the administrator can disable them per user in user management.
 - `failedLoginAttempts` and `lockoutUntil`: five failed attempts produce a fifteen-minute lockout.
 - `tokenVersion`: when a password is changed or a user is deactivated, this number increases and **all previously issued JWTs become revoked**.
-- `promptListViewPreference` (cards or table view) and `uiPreferences` (interface preferences in JSON).
+- `promptListViewPreference` (Cards, List or Most Used view) and `uiPreferences` (interface preferences in JSON, including `pageSize`).
 
 The `IpAttempt` model records failed attempts per IP address, deliberately decoupled from any account so that a locked IP cannot be used to deliberately lock out other users' accounts.
 
@@ -621,11 +626,11 @@ npm run test:watch
 
 ### 8.2 Verified state of the test suite
 
-According to the internal coverage report (`docs/informe-cobertura.md`, updated 6 August 2026):
+Last measurement verified on 26 December 2026:
 
-- **388 tests in 40 suites** in the second measurement (314 tests in 33 suites in the first).
-- Line coverage: **79.61%** (target met: at least 70%).
-- The coverage threshold is set in `jest.config.js`: 75 lines, 60 functions, 72 statements and 60 branches. **If a measurement falls below these thresholds, the test suite fails**, so coverage cannot degrade unnoticed.
+- **441 tests in 49 suites**, all passing; includes the version tests (`tests/unit/version.test.ts` and `tests/api/version.test.ts`), the favourites tests (`tests/api/prompts-[id]-favorite.test.ts`) and the view mode, order and pagination tests (`tests/unit/view-mode.test.ts`, `tests/unit/prompt-pagination.test.ts`).
+- Coverage: lines **80.45%**, functions **67.65%**, statements **78.82%** and branches **68.86%**.
+- The coverage threshold is set in `jest.config.js`: 75 lines, 60 functions, 72 statements and 60 branches. **If a measurement falls below these thresholds, the test suite fails**, so coverage cannot degrade unnoticed. The 26 December 2026 measurement exceeds all thresholds.
 
 ### 8.3 Measuring coverage
 
@@ -639,10 +644,10 @@ The detailed report is generated in the `coverage/` directory, which is excluded
 
 | Directory | Contents |
 |---|---|
-| `tests/api/` | API endpoint tests (authentication, prompts, catalogs, export, import, users, preferences, shared) |
-| `tests/components/` | Interface component tests with Testing Library (prompt form, filters, lists, profile, taxonomy, switches, tabs) |
+| `tests/api/` | API endpoint tests (authentication, prompts, favourites, catalogs, export, import, users, preferences, shared, version) |
+| `tests/components/` | Interface component tests with Testing Library (prompt form, filters, lists, pagination, titles, top bar, profile, taxonomy, switches, tabs) |
 | `tests/i18n/` | Internationalization tests (messages, locales, API errors, rendering) |
-| `tests/unit/` | Unit tests of utilities (auth security, colours, UI preferences) |
+| `tests/unit/` | Unit tests of utilities (auth security, colours, UI preferences, view modes, order and pagination) |
 
 ### 8.5 Technical details of the tests (verified)
 
@@ -707,7 +712,7 @@ The file is **versioned** in Git (it is not in `.gitignore`). Do not put secrets
 If the project is linked for the first time (or recreated from scratch), the steps are:
 
 1. Go to <https://vercel.com/new>.
-2. Import the repository `paginaviva/biblioteca-de-prompts`.
+2. Import the repository `paginaviva/prompt-library`.
 3. Recommended configuration (verified in the internal guide):
    - Framework: Next.js (auto-detected).
    - Root directory: `./` (the project root).
@@ -905,7 +910,16 @@ The application version is defined in `package.json` (`version`) as the single s
 7. Verify the visible version and `GET /api/version`; both must match `package.json` and the published tag.
 8. Publish the release notes on GitHub from `CHANGELOG.md` only with the leader's authorisation.
 
-On the website and in the README files the version will be derived from the published GitHub tags through the version badge, which is added in Sprint 02; the number is not duplicated by hand in those documents.
+On the website the version is derived from the published GitHub tags through the version badge; in the README files it is incorporated when they are updated at the close of the last sprint. The number is not duplicated by hand in those documents.
+
+### 9.12 MCP integration, per-user permissions and Vercel Hobby compatibility
+
+- **MCP route**: `/api/mcp` over Streamable HTTP, `mcp-handler` 2.6.0, Node.js runtime and stateless operation (no Redis or legacy HTTP+SSE). Tools: `create_prompt`, `search_prompts`, `get_prompt`, `update_prompt`, `delete_prompt` and `list_taxonomies`. The API details are in `docs/reference/api-endpoints.md` and the deployment guide in `docs/guide/deployment.md` (section 12).
+- **Authentication**: `Authorization: Bearer <token>` and the `X-MCP-Email` header with the administrator account email. No session or cookies. The token is generated, rotated, enabled, disabled and revoked in the administrator's MCP profile tab; it is stored as a SHA-256 hash and its value is shown only once. It has no automatic expiry. The email is bound to the token and must belong to an active administrator account.
+- **Per-user permissions**: in the Users tab the administrator enables or disables MCP and REST API usage for each account. The web interface consumes REST routes, so disabling REST API access for a user limits the interface operations that depend on them until it is enabled again. An administrator cannot remove their own REST API access.
+- **Rate limiting**: in PostgreSQL, per token and per IP address, with two simultaneous windows: 80 requests per minute and 300 per 5 minutes. Values are configurable in `MCP_RATE_LIMIT_WINDOW_1_SECONDS`, `MCP_RATE_LIMIT_MAX_1`, `MCP_RATE_LIMIT_WINDOW_2_SECONDS` and `MCP_RATE_LIMIT_MAX_2`.
+- **Vercel Hobby**: with Fluid Compute, up to 300 seconds maximum duration, 2 GB of memory and 4.5 MB per request and response. The previous internal 10-second reference is corrected to 300 seconds. Invocation, active CPU and memory consumption, cold starts and the plan's personal or non-commercial use conditions must be considered.
+- **Schema**: the `McpToken`, `McpAuditLog`, `McpUsageStat` and `McpRateLimit` models were created with `prisma db push` after a backup; `User` includes `mcpAccess` and `restApiAccess`. Before any schema change in production, back up the database and keep the Vercel deployment reference to be able to revert.
 
 ---
 
@@ -1065,7 +1079,7 @@ git add "app/(app)/prompts/page.tsx"
 
 **Symptom**: the `README.md` links to `docs/index.md`, `DOCKER.md` and `DEPLOYMENT.md` lead nowhere.
 
-**Cause (verified)**: the `README.md` retains content from the original fork and has not been fully updated.
+**Cause (verified)**: the `README.md` retains content from the original project and has not been fully updated.
 
 **Solution**: treat the `README.md` as legacy documentation. This manual and `docs/reference/` are the reliable sources. Updating the `README.md` is pending.
 
@@ -1093,7 +1107,7 @@ git add "app/(app)/prompts/page.tsx"
 
 | Task | Command |
 |---|---|
-| Clone the repository | `git clone https://github.com/paginaviva/biblioteca-de-prompts.git` |
+| Clone the repository | `git clone https://github.com/paginaviva/prompt-library.git` |
 | Install dependencies (with automatic Prisma generation) | `npm install` |
 | Reproducible installation | `npm ci` |
 | Generate the Prisma client | `npm run db:generate` |
@@ -1162,7 +1176,7 @@ VERCEL_TOKEN="vcp_your_token" vercel deploy --prod
 | Route | Purpose |
 |---|---|
 | `/` | Main page (redirects to the prompts) |
-| `/prompts` | List of your own prompts with search and filters |
+| `/prompts` | List of your own prompts with search, filters, three view modes and pagination |
 | `/prompts/new` | Create a prompt |
 | `/prompts/[id]` | Prompt detail and editing |
 | `/categories` and `/tags` | Category and tag pages |
@@ -1180,6 +1194,7 @@ VERCEL_TOKEN="vcp_your_token" vercel deploy --prod
 | `/api/prompts` | GET, POST | Listing (with filters) and creation (requires a session) |
 | `/api/prompts/[id]` | GET, PUT, DELETE | Detail, update and deletion. The detail allows the owner or the author of a shared prompt; editing and deletion require ownership |
 | `/api/prompts/[id]/usage` | PATCH | Usage tracking (counter and date) |
+| `/api/prompts/[id]/favorite` | PATCH | Updates `isFavorite` of your own prompt; returns 404 if it does not belong to the user |
 | `/api/categories` and `/api/categories/[id]` | GET, POST / PUT, DELETE | Categories |
 | `/api/tags` and `/api/tags/[id]` | GET, POST / PUT, DELETE | Tags |
 | `/api/platforms` and `/api/platforms/[id]` | GET, POST / PUT, DELETE | Platforms |
@@ -1190,8 +1205,11 @@ VERCEL_TOKEN="vcp_your_token" vercel deploy --prod
 | `/api/users` and `/api/users/[id]` | GET, PUT / DELETE | User management (administrators only) |
 | `/api/user/profile` | GET, PATCH | Profile of the signed-in user |
 | `/api/user/password` | PATCH | Password change (increments `tokenVersion` and revokes previous sessions) |
-| `/api/user/preferences` | GET, PATCH | Interface preferences |
+| `/api/user/preferences` | GET, PATCH | Interface preferences (view mode `cards`, `list` or `most-used` and `pageSize`) |
 | `/api/version` | GET | Application version (public, read-only) |
+| `/api/mcp` | GET, POST, DELETE | Remote MCP server (Streamable HTTP) with its own Bearer authentication and the `X-MCP-Email` header |
+| `/api/mcp/admin/token` | GET, POST, PATCH, DELETE | MCP token management (administrator only): status, generate or rotate, enable or disable and revoke |
+| `/api/mcp/admin/stats` | GET | MCP usage statistics by tool and user (administrator only) |
 | `/api/export/prompts` | GET | Export of your own prompts as JSON |
 | `/api/import/prompts` | POST | Import of prompts from JSON (versions 2.0 and 1.0) |
 | `/api/shared/prompts` | GET | Prompts shared by other users |
@@ -1200,11 +1218,11 @@ VERCEL_TOKEN="vcp_your_token" vercel deploy --prod
 
 ## Appendix B. Data models of Prisma
 
-Summary of the 21 models of `prisma/schema.prisma` with their main fields:
+Summary of the 25 models of `prisma/schema.prisma` with their main fields:
 
 | Model | Main fields |
 |---|---|
-| `User` | `id` (cuid), `name`, `email` (unique), `emailVerified`, `image`, `password`, `role` (default "user"), `isActive` (default true), `language`, `promptListViewPreference` (default "cards"), `uiPreferences` (JSON), `failedLoginAttempts`, `lockoutUntil`, `tokenVersion`, creation and update timestamps |
+| `User` | `id` (cuid), `name`, `email` (unique), `emailVerified`, `image`, `password`, `role` (default "user"), `isActive` (default true), `language`, `promptListViewPreference` (default "cards"; accepts `cards`, `list` and `most-used`), `uiPreferences` (JSON, includes `pageSize`), `failedLoginAttempts`, `lockoutUntil`, `tokenVersion`, creation and update timestamps |
 | `IpAttempt` | `ip` (unique), `failedAttempts`, `lockoutUntil`, timestamps. Index on `lockoutUntil` |
 | `Account` | `userId`, `type`, `provider`, `providerAccountId`, OAuth tokens. Unique per `provider` and `providerAccountId`; cascades with the user |
 | `Session` | `sessionToken` (unique), `userId`, `expires`. Cascades with the user |
@@ -1218,6 +1236,10 @@ Summary of the 21 models of `prisma/schema.prisma` with their main fields:
 | `ModelHint` | `name` (unique), `slug` (unique), `sortOrder`. Index on `slug` |
 | `PromptCategory`, `PromptTag`, `PromptPlatform`, `PromptClientProject`, `PromptUseCase`, `PromptModelHint` | Composite keys (`promptId` + entity id), cascade deletes on both keys |
 | `Type`, `Status`, `Language` | Catalogs: `name` (unique), `slug` (unique), `sortOrder`. Index on `slug` |
+| `McpToken` | General MCP token: `tokenHash` (unique), `ownerEmail`, `isEnabled`, `revokedAt`, `lastUsedAt`, `createdByUserId`, timestamps |
+| `McpAuditLog` | MCP audit trail: `tool`, `action`, `userId`, `tokenId`, `promptId`, `success`, `errorCode`, `createdAt`; no token values or prompt content |
+| `McpUsageStat` | Aggregated usage statistics per user and tool: `count`, `lastUsedAt`; unique on `userId` and `tool` |
+| `McpRateLimit` | PostgreSQL rate limiting: `key`, `windowSeconds`, `windowStart`, `count`; unique on key, window and start |
 
 ---
 

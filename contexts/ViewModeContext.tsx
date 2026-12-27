@@ -1,8 +1,8 @@
 "use client"
 
-import { createContext, useContext, useState, useCallback, ReactNode, useEffect } from 'react'
-
-type ViewMode = 'cards' | 'list'
+import { createContext, useContext, useState, useCallback, ReactNode } from 'react'
+import { useRouter } from 'next/navigation'
+import type { ViewMode } from '@/lib/view-mode'
 
 interface ViewModeContextType {
   viewMode: ViewMode
@@ -16,6 +16,7 @@ export function ViewModeProvider({ children, initialViewMode }: {
   initialViewMode: ViewMode
 }) {
   const [viewMode, setViewModeState] = useState<ViewMode>(initialViewMode)
+  const router = useRouter()
 
   const setViewMode = useCallback((mode: ViewMode) => {
     setViewModeState(mode)
@@ -25,10 +26,19 @@ export function ViewModeProvider({ children, initialViewMode }: {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ promptListViewPreference: mode }),
-    }).catch((error) => {
-      console.error("Failed to update view preference:", error)
     })
-  }, [])
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to update view preference")
+        }
+        // Server data depends on the mode (Most Used filters and sorts), so the
+        // page reloads the prompts after the preference is persisted.
+        router.refresh()
+      })
+      .catch((error) => {
+        console.error("Failed to update view preference:", error)
+      })
+  }, [router])
 
   return (
     <ViewModeContext.Provider value={{ viewMode, setViewMode }}>

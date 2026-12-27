@@ -18,6 +18,8 @@ const userSelect = {
   email: true,
   role: true,
   isActive: true,
+  mcpAccess: true,
+  restApiAccess: true,
   createdAt: true,
   updatedAt: true,
 }
@@ -119,7 +121,7 @@ export async function PATCH(
       return NextResponse.json(
         {
           error: t("invalidInput"),
-          details: error.errors.map((issue) => ({
+          details: error.issues.map((issue) => ({
             path: issue.path.join("."),
             message: issue.message,
           })),

@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ProfileAccountTab } from "@/components/auth/ProfileAccountTab"
 import { ProfileDashboardTab } from "@/components/auth/ProfileDashboardTab"
 import { ProfileUsersTab } from "@/components/auth/ProfileUsersTab"
+import { ProfileMcpTab } from "@/components/auth/ProfileMcpTab"
 import type { UIPreferences } from "@/lib/ui-preferences"
 
 interface UserProfileProps {
@@ -44,6 +45,7 @@ export function UserProfile({
           <TabsTrigger value="account">{t("accountTab")}</TabsTrigger>
           <TabsTrigger value="dashboard">{t("dashboardTab")}</TabsTrigger>
           {isAdmin && <TabsTrigger value="users">{t("usersTab")}</TabsTrigger>}
+          {isAdmin && <TabsTrigger value="mcp">{t("mcpTab")}</TabsTrigger>}
         </TabsList>
         <TabsContent value="account">
           <ProfileAccountTab initialLanguage={initialLanguage} />
@@ -54,6 +56,11 @@ export function UserProfile({
         {isAdmin && (
           <TabsContent value="users">
             <ProfileUsersTab />
+          </TabsContent>
+        )}
+        {isAdmin && (
+          <TabsContent value="mcp">
+            <ProfileMcpTab />
           </TabsContent>
         )}
       </Tabs>

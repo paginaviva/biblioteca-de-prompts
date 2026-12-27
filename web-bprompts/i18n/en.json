@@ -8,8 +8,20 @@
     "screenshots": "Screenshots",
     "requirements": "Requirements",
     "docs": "Documentation",
-    "github": "GitHub",
-    "source": "Source code"
+    "github": "GitHub"
+  },
+  "language": {
+    "switchLabel": "Switch to Spanish"
+  },
+  "badges": {
+    "label": "Project badges",
+    "version": "Version",
+    "license": "MIT License",
+    "nextjs": "Next.js 14",
+    "react": "React 18",
+    "typescript": "TypeScript 5",
+    "prisma": "Prisma 5 with PostgreSQL",
+    "node": "Node.js 20 or higher"
   },
   "hero": {
     "badge": "Open source",
@@ -17,8 +29,7 @@
     "subtitle": "Manage, organise and search your AI prompts",
     "description": "Open source web application to create, edit and organise prompts for different AI models, with categories, tags, full-text search and one-click copy.",
     "ctaGithub": "View on GitHub",
-    "ctaDocs": "User manual",
-    "forkNote": "Fork of YellowBerry007/prompt-database, with credit to its creator Berry @ Yellowgrape."
+    "ctaDocs": "User manual"
   },
   "features": {
     "title": "Features",
@@ -38,8 +49,17 @@
   },
   "screenshots": {
     "title": "Screenshots",
-    "subtitle": "Coming soon: application screens",
-    "pending": "Application screenshots will be published soon."
+    "subtitle": "Overview of the application",
+    "items": {
+      "principal": "Prompt list with search and filters",
+      "formulario": "Prompt creation and editing form",
+      "detalle": "Prompt detail with copy button",
+      "categorias": "Hierarchical category management",
+      "etiquetas": "Tag management",
+      "perfil": "User profile with tabs",
+      "administracion": "User management for administrators",
+      "idiomas": "Interface language selector"
+    }
   },
   "requirements": {
     "title": "Requirements",
@@ -59,13 +79,13 @@
     "userManualText": "Complete usage guide for the application, in Spanish and English.",
     "devManualText": "Technical guide for installation, configuration and deployment."
   },
+  "github": {
+    "title": "GitHub",
+    "subtitle": "Project repository and source code",
+    "cta": "View repository on GitHub",
+    "originPrefix": "Clone of the original project:"
+  },
   "footer": {
-    "project": "Project",
-    "resources": "Resources",
-    "credit": "Base project:",
-    "creditAuthor": "YellowBerry007/prompt-database by Berry @ Yellowgrape",
-    "fork": "Fork developed by",
-    "org": "PáginaVIVA",
     "license": "MIT License",
     "rights": "Original code: all rights reserved to its author."
   }

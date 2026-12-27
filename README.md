@@ -6,6 +6,14 @@ Open-source web application to manage, organize, and search instructions (prompt
 
 > 🪧 **Project website**: [bprompts.paginaviva.net](https://bprompts.paginaviva.net)
 
+[![Version](https://img.shields.io/github/v/tag/paginaviva/prompt-library?label=version&sort=semver&color=1e3a8a)](https://github.com/paginaviva/prompt-library/releases)
+![MIT License](https://img.shields.io/badge/license-MIT-green)
+![Next.js 14](https://img.shields.io/badge/Next.js-14-black)
+![React 18](https://img.shields.io/badge/React-18-61dafb)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6)
+![Prisma 5 with PostgreSQL](https://img.shields.io/badge/Prisma-5%20%7C%20PostgreSQL-2d3748)
+![Node.js 20 or higher](https://img.shields.io/badge/Node.js-20%2B-339933)
+
 ---
 
 ## Table of Contents
@@ -55,18 +63,39 @@ The application lets you create, edit, and delete prompts, organize them with hi
 
 ## Screenshots
 
-Application screenshots will be published soon. The list of planned screenshots and their location is documented in [screenshots/lista-de-capturas.md](screenshots/lista-de-capturas.md).
+The screenshots show the application interface in English and are reused in the Spanish and English versions. The list and descriptions are documented in [screenshots/lista-de-capturas.md](screenshots/lista-de-capturas.md).
 
-| Screenshot | Description |
-|---|---|
-| `screenshots/pantalla-principal.png` | Message listing with search and filters |
-| `screenshots/pantalla-formulario.png` | Creation and editing form |
-| `screenshots/pantalla-detalle.png` | Detail view with copy button |
-| `screenshots/pantalla-categorias.png` | Hierarchical category management |
-| `screenshots/pantalla-etiquetas.png` | Tag management |
-| `screenshots/pantalla-perfil.png` | User profile with tabs |
-| `screenshots/pantalla-administracion.png` | User management (admin) |
-| `screenshots/pantalla-idiomas.png` | Language selector |
+### Main screen
+
+![Prompt list with search and filters](screenshots/pantalla-principal.webp)
+
+### Prompt creation and editing form
+
+![Prompt creation and editing form](screenshots/pantalla-formulario.webp)
+
+### Prompt detail
+
+![Prompt detail with copy button](screenshots/pantalla-detalle.webp)
+
+### Categories
+
+![Hierarchical category management](screenshots/pantalla-categorias.webp)
+
+### Tags
+
+![Tag management](screenshots/pantalla-etiquetas.webp)
+
+### User profile
+
+![User profile with tabs](screenshots/pantalla-perfil.webp)
+
+### User administration
+
+![User management for administrators](screenshots/pantalla-administracion.webp)
+
+### Language selector
+
+![Interface language selector](screenshots/pantalla-idiomas.webp)
 
 ## Technologies
 
@@ -93,8 +122,8 @@ Application screenshots will be published soon. The list of planned screenshots 
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/paginaviva/biblioteca-de-prompts.git
-cd biblioteca-de-prompts
+git clone https://github.com/paginaviva/prompt-library.git
+cd prompt-library
 ```
 
 2. Install the dependencies:
@@ -178,7 +207,7 @@ npm start
 The application is deployed to production on Vercel with a PostgreSQL database managed on Neon.
 
 1. Configure the environment variables in the Vercel dashboard (Project → Settings → Environment variables)
-2. Connect the `paginaviva/biblioteca-de-prompts` repository
+2. Connect the `paginaviva/prompt-library` repository
 3. Deploy from the main branch
 
 The full procedure is detailed in the [developer and installer manual](manuales/manual-del-desarrollador.md).
@@ -197,7 +226,7 @@ The full procedure is detailed in the [developer and installer manual](manuales/
 This project is a fork of [YellowBerry007/prompt-database](https://github.com/YellowBerry007/prompt-database), created by **Berry @ Yellowgrape**. Subsequent development has been carried out by the [PáginaVIVA](https://github.com/paginaviva) organization.
 
 - Original repository: [github.com/YellowBerry007/prompt-database](https://github.com/YellowBerry007/prompt-database)
-- Fork: [github.com/paginaviva/biblioteca-de-prompts](https://github.com/paginaviva/biblioteca-de-prompts)
+- Fork: [github.com/paginaviva/prompt-library](https://github.com/paginaviva/prompt-library)
 - Website: [bprompts.paginaviva.net](https://bprompts.paginaviva.net)
 
 ## License

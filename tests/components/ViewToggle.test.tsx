@@ -16,9 +16,15 @@ import userEvent from "@testing-library/user-event"
 import { NextIntlClientProvider } from "next-intl"
 import { ViewToggle } from "@/components/prompt/ViewToggle"
 import { ViewModeProvider } from "@/contexts/ViewModeContext"
+import type { ViewMode } from "@/lib/view-mode"
 import messages from "../../messages/en-GB.json"
 
-function renderToggle(initialViewMode: "cards" | "list" = "cards") {
+const mockRefresh = jest.fn()
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: mockRefresh }),
+}))
+
+function renderToggle(initialViewMode: ViewMode = "cards") {
   return render(
     <NextIntlClientProvider locale="en-GB" messages={messages}>
       <ViewModeProvider initialViewMode={initialViewMode}>
@@ -30,6 +36,7 @@ function renderToggle(initialViewMode: "cards" | "list" = "cards") {
 
 describe("ViewToggle", () => {
   beforeEach(() => {
+    mockRefresh.mockClear()
     // The provider persists the preference with a PATCH request.
     global.fetch = jest.fn().mockResolvedValue({ ok: true } as Response) as typeof fetch
   })
@@ -91,5 +98,26 @@ describe("ViewToggle", () => {
         body: JSON.stringify({ promptListViewPreference: "list" }),
       })
     })
+    await waitFor(() => expect(mockRefresh).toHaveBeenCalled())
+  })
+
+  it("renders the Most Used mode and persists it when clicked", async () => {
+    // Arrange
+    const user = userEvent.setup()
+    renderToggle("cards")
+
+    // Act
+    await user.click(screen.getByRole("button", { name: "Most Used" }))
+
+    // Assert
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Most Used" })).toHaveClass("bg-primary")
+    })
+    expect(global.fetch).toHaveBeenCalledWith("/api/user/preferences", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ promptListViewPreference: "most-used" }),
+    })
+    await waitFor(() => expect(mockRefresh).toHaveBeenCalled())
   })
 })

@@ -7,6 +7,7 @@ import { NextIntlClientProvider } from "next-intl"
 import { PromptsPageContent } from "@/components/prompt/PromptsPageContent"
 import { UIContextProvider, useUIContext } from "@/contexts/UIContext"
 import { ViewModeProvider } from "@/contexts/ViewModeContext"
+import type { ViewMode } from "@/lib/view-mode"
 import messages from "../../messages/en-GB.json"
 
 jest.mock("next/navigation", () => ({
@@ -23,12 +24,13 @@ function ActiveFilterCountDisplay() {
 
 function renderPageContent(
   initialFilters: React.ComponentProps<typeof PromptsPageContent>["initialFilters"],
-  initialFiltersVisible = true
+  initialFiltersVisible = true,
+  viewMode: ViewMode = "cards"
 ) {
   return render(
     <NextIntlClientProvider locale="en-GB" messages={messages}>
       <UIContextProvider initialFiltersVisible={initialFiltersVisible}>
-        <ViewModeProvider initialViewMode="cards">
+        <ViewModeProvider initialViewMode={viewMode}>
           <ActiveFilterCountDisplay />
           <PromptsPageContent
             prompts={[]}
@@ -67,6 +69,15 @@ describe("PromptsPageContent", () => {
   it("hides the filters panel when filtersVisible is false", () => {
     // Arrange & Act
     renderPageContent({}, false)
+
+    // Assert
+    expect(screen.queryByText("Filters")).not.toBeInTheDocument()
+    expect(screen.getByText("No prompts found.")).toBeInTheDocument()
+  })
+
+  it("hides the filters panel in Most Used mode even when filtersVisible is true", () => {
+    // Arrange & Act
+    renderPageContent({}, true, "most-used")
 
     // Assert
     expect(screen.queryByText("Filters")).not.toBeInTheDocument()
