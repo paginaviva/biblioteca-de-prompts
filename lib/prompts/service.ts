@@ -283,13 +283,27 @@ export async function updatePromptForUser(
     ? (promptData.version ?? (current.version + 1))
     : promptData.version
 
+  // Only replace an N:M relation group when its field is present in the
+  // update; omitted fields keep the existing relations.
   return prisma.$transaction(async (tx) => {
-    await tx.promptTag.deleteMany({ where: { promptId: id } })
-    await tx.promptCategory.deleteMany({ where: { promptId: id } })
-    await tx.promptPlatform.deleteMany({ where: { promptId: id } })
-    await tx.promptClientProject.deleteMany({ where: { promptId: id } })
-    await tx.promptUseCase.deleteMany({ where: { promptId: id } })
-    await tx.promptModelHint.deleteMany({ where: { promptId: id } })
+    if (tagIds !== undefined) {
+      await tx.promptTag.deleteMany({ where: { promptId: id } })
+    }
+    if (categoryIds !== undefined) {
+      await tx.promptCategory.deleteMany({ where: { promptId: id } })
+    }
+    if (platformIds !== undefined) {
+      await tx.promptPlatform.deleteMany({ where: { promptId: id } })
+    }
+    if (clientProjectIds !== undefined) {
+      await tx.promptClientProject.deleteMany({ where: { promptId: id } })
+    }
+    if (useCaseIds !== undefined) {
+      await tx.promptUseCase.deleteMany({ where: { promptId: id } })
+    }
+    if (modelHintIds !== undefined) {
+      await tx.promptModelHint.deleteMany({ where: { promptId: id } })
+    }
 
     return tx.prompt.update({
       where: { id },
@@ -297,32 +311,48 @@ export async function updatePromptForUser(
         ...promptData,
         ...resolved,
         ...(version !== undefined ? { version } : {}),
-        tags: tagIds?.length
-          ? { create: tagIds.map((tagId) => ({ tagId })) }
-          : undefined,
-        categories: enrichedCategoryIds?.length
+        ...(tagIds?.length
+          ? { tags: { create: tagIds.map((tagId) => ({ tagId })) } }
+          : {}),
+        ...(enrichedCategoryIds?.length
           ? {
-              create: enrichedCategoryIds.map((categoryId) => ({
-                categoryId,
-              })),
+              categories: {
+                create: enrichedCategoryIds.map((categoryId) => ({
+                  categoryId,
+                })),
+              },
             }
-          : undefined,
-        platforms: platformIds?.length
-          ? { create: platformIds.map((platformId) => ({ platformId })) }
-          : undefined,
-        clientProjects: clientProjectIds?.length
+          : {}),
+        ...(platformIds?.length
           ? {
-              create: clientProjectIds.map((clientProjectId) => ({
-                clientProjectId,
-              })),
+              platforms: {
+                create: platformIds.map((platformId) => ({ platformId })),
+              },
             }
-          : undefined,
-        useCases: useCaseIds?.length
-          ? { create: useCaseIds.map((useCaseId) => ({ useCaseId })) }
-          : undefined,
-        modelHints: modelHintIds?.length
-          ? { create: modelHintIds.map((modelHintId) => ({ modelHintId })) }
-          : undefined,
+          : {}),
+        ...(clientProjectIds?.length
+          ? {
+              clientProjects: {
+                create: clientProjectIds.map((clientProjectId) => ({
+                  clientProjectId,
+                })),
+              },
+            }
+          : {}),
+        ...(useCaseIds?.length
+          ? {
+              useCases: {
+                create: useCaseIds.map((useCaseId) => ({ useCaseId })),
+              },
+            }
+          : {}),
+        ...(modelHintIds?.length
+          ? {
+              modelHints: {
+                create: modelHintIds.map((modelHintId) => ({ modelHintId })),
+              },
+            }
+          : {}),
       },
       include: PROMPT_WRITE_INCLUDES,
     })

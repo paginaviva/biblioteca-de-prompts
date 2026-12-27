@@ -342,6 +342,208 @@ describe("prompt domain service", () => {
     )
   })
 
+  it("preserves N:M relations when their fields are omitted on update", async () => {
+    mockPrisma.prompt.findUnique.mockResolvedValue({
+      userId: "u1",
+      version: 1,
+    })
+    const tx = {
+      promptTag: { deleteMany: jest.fn() },
+      promptCategory: { deleteMany: jest.fn() },
+      promptPlatform: { deleteMany: jest.fn() },
+      promptClientProject: { deleteMany: jest.fn() },
+      promptUseCase: { deleteMany: jest.fn() },
+      promptModelHint: { deleteMany: jest.fn() },
+      prompt: {
+        update: jest.fn().mockResolvedValue(emptyRelations({ version: 2 })),
+      },
+    }
+    mockPrisma.$transaction.mockImplementation(
+      async (fn: (t: typeof tx) => Promise<unknown>) => fn(tx)
+    )
+
+    await updatePromptForUser(
+      "u1",
+      "p1",
+      { title: "Solo titulo" },
+      { requireVersion: true, expectedVersion: 1 }
+    )
+
+    for (const model of [
+      tx.promptTag,
+      tx.promptCategory,
+      tx.promptPlatform,
+      tx.promptClientProject,
+      tx.promptUseCase,
+      tx.promptModelHint,
+    ]) {
+      expect(model.deleteMany).not.toHaveBeenCalled()
+    }
+    const data = tx.prompt.update.mock.calls[0][0].data
+    for (const field of [
+      "tags",
+      "categories",
+      "platforms",
+      "clientProjects",
+      "useCases",
+      "modelHints",
+    ]) {
+      expect(data).not.toHaveProperty(field)
+    }
+    expect(data.title).toBe("Solo titulo")
+  })
+
+  it("replaces or clears N:M relations when their fields are present", async () => {
+    const makeTx = () => ({
+      promptTag: { deleteMany: jest.fn() },
+      promptCategory: { deleteMany: jest.fn() },
+      promptPlatform: { deleteMany: jest.fn() },
+      promptClientProject: { deleteMany: jest.fn() },
+      promptUseCase: { deleteMany: jest.fn() },
+      promptModelHint: { deleteMany: jest.fn() },
+      prompt: {
+        update: jest.fn().mockResolvedValue(emptyRelations({ version: 2 })),
+      },
+    })
+    const deleteManyModels = [
+      "promptTag",
+      "promptCategory",
+      "promptPlatform",
+      "promptClientProject",
+      "promptUseCase",
+      "promptModelHint",
+    ] as const
+    mockPrisma.prompt.findUnique.mockResolvedValue({
+      userId: "u1",
+      version: 1,
+    })
+
+    const txReplace = makeTx()
+    mockPrisma.$transaction.mockImplementationOnce(
+      async (fn: (t: typeof txReplace) => Promise<unknown>) => fn(txReplace)
+    )
+    await updatePromptForUser(
+      "u1",
+      "p1",
+      {
+        tagIds: ["t1", "t2"],
+        categoryIds: ["child"],
+        platformIds: ["p1"],
+        modelHintIds: ["m1"],
+        useCaseIds: ["u1"],
+        clientProjectIds: ["cp1"],
+      },
+      { requireVersion: true, expectedVersion: 1 }
+    )
+
+    for (const model of deleteManyModels) {
+      expect(txReplace[model].deleteMany).toHaveBeenCalledWith({
+        where: { promptId: "p1" },
+      })
+    }
+    const replaced = txReplace.prompt.update.mock.calls[0][0].data
+    expect(replaced.tags.create).toEqual([{ tagId: "t1" }, { tagId: "t2" }])
+    expect(replaced.categories.create).toEqual(
+      expect.arrayContaining([
+        { categoryId: "child" },
+        { categoryId: "parent" },
+      ])
+    )
+    expect(replaced.platforms.create).toEqual([{ platformId: "p1" }])
+    expect(replaced.modelHints.create).toEqual([{ modelHintId: "m1" }])
+    expect(replaced.useCases.create).toEqual([{ useCaseId: "u1" }])
+    expect(replaced.clientProjects.create).toEqual([
+      { clientProjectId: "cp1" },
+    ])
+
+    const txClear = makeTx()
+    mockPrisma.$transaction.mockImplementationOnce(
+      async (fn: (t: typeof txClear) => Promise<unknown>) => fn(txClear)
+    )
+    await updatePromptForUser(
+      "u1",
+      "p1",
+      {
+        tagIds: [],
+        categoryId: null,
+        platformIds: [],
+        modelHintIds: [],
+        useCaseIds: [],
+        clientProjectIds: [],
+      },
+      { requireVersion: true, expectedVersion: 1 }
+    )
+
+    for (const model of deleteManyModels) {
+      expect(txClear[model].deleteMany).toHaveBeenCalledWith({
+        where: { promptId: "p1" },
+      })
+    }
+    const cleared = txClear.prompt.update.mock.calls[0][0].data
+    for (const field of [
+      "tags",
+      "categories",
+      "platforms",
+      "clientProjects",
+      "useCases",
+      "modelHints",
+    ]) {
+      expect(cleared).not.toHaveProperty(field)
+    }
+  })
+
+  it("only updates the N:M relation groups present in the payload", async () => {
+    mockPrisma.prompt.findUnique.mockResolvedValue({
+      userId: "u1",
+      version: 1,
+    })
+    const tx = {
+      promptTag: { deleteMany: jest.fn() },
+      promptCategory: { deleteMany: jest.fn() },
+      promptPlatform: { deleteMany: jest.fn() },
+      promptClientProject: { deleteMany: jest.fn() },
+      promptUseCase: { deleteMany: jest.fn() },
+      promptModelHint: { deleteMany: jest.fn() },
+      prompt: {
+        update: jest.fn().mockResolvedValue(emptyRelations({ version: 2 })),
+      },
+    }
+    mockPrisma.$transaction.mockImplementation(
+      async (fn: (t: typeof tx) => Promise<unknown>) => fn(tx)
+    )
+
+    await updatePromptForUser(
+      "u1",
+      "p1",
+      { tagIds: ["t1"] },
+      { requireVersion: true, expectedVersion: 1 }
+    )
+
+    expect(tx.promptTag.deleteMany).toHaveBeenCalledWith({
+      where: { promptId: "p1" },
+    })
+    for (const model of [
+      tx.promptCategory,
+      tx.promptPlatform,
+      tx.promptClientProject,
+      tx.promptUseCase,
+      tx.promptModelHint,
+    ]) {
+      expect(model.deleteMany).not.toHaveBeenCalled()
+    }
+    const data = tx.prompt.update.mock.calls[0][0].data
+    expect(data.tags.create).toEqual([{ tagId: "t1" }])
+    for (const field of [
+      "categories",
+      "platforms",
+      "clientProjects",
+      "useCases",
+      "modelHints",
+    ]) {
+      expect(data).not.toHaveProperty(field)
+    }
+  })
+
   it("deletes only owned prompts", async () => {
     mockPrisma.prompt.findUnique.mockResolvedValue({ userId: "other" })
     await expect(deletePromptForUser("u1", "p1")).rejects.toMatchObject({

@@ -2,6 +2,12 @@
 
 Todas las versiones publicadas de la aplicación se registran en este archivo. La versión vigente se toma de `package.json` y de la etiqueta publicada en GitHub; este documento recoge las notas de cada versión.
 
+## [2.1.1] — 2026-12-27
+
+### Corregido
+
+- `update_prompt` y las actualizaciones parciales de prompts conservan las relaciones de muchos a muchos (etiquetas, categorías, plataformas, clientes o proyectos, casos de uso y sugerencias de modelo) cuando sus campos no se envían. Una lista vacía o `categoryId: null` las limpia explícitamente.
+
 ## [2.1.0] — 2026-12-27
 
 Versión con las mejoras de interfaz, capturas, integración MCP y permisos por usuario de los Sprints 02 a 05.

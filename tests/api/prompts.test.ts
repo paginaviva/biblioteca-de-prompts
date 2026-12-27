@@ -883,8 +883,17 @@ describe("/api/prompts", () => {
 
       expect(response.status).toBe(200)
       expect(prisma.$transaction).toHaveBeenCalled()
-      expect(mockTx.promptTag.deleteMany).toHaveBeenCalled()
+      expect(mockTx.promptTag.deleteMany).not.toHaveBeenCalled()
       expect(mockTx.promptPlatform.deleteMany).toHaveBeenCalled()
+      expect(mockTx.prompt.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            platforms: {
+              create: [{ platformId: "platform-new-1" }, { platformId: "platform-new-2" }],
+            },
+          }),
+        })
+      )
     })
 
     it("should delete all platform relations when platformIds is empty array", async () => {
@@ -950,10 +959,13 @@ describe("/api/prompts", () => {
       const response = await PUT(request, { params: { id: "test-id" } })
 
       expect(response.status).toBe(200)
-      // All deleteMany should be called (for all relation tables)
-      expect(mockTx.promptTag.deleteMany).toHaveBeenCalled()
-      expect(mockTx.promptCategory.deleteMany).toHaveBeenCalled()
+      // Only the relation group present in the payload is replaced
       expect(mockTx.promptPlatform.deleteMany).toHaveBeenCalled()
+      expect(mockTx.promptTag.deleteMany).not.toHaveBeenCalled()
+      expect(mockTx.promptCategory.deleteMany).not.toHaveBeenCalled()
+      expect(mockTx.promptClientProject.deleteMany).not.toHaveBeenCalled()
+      expect(mockTx.promptUseCase.deleteMany).not.toHaveBeenCalled()
+      expect(mockTx.promptModelHint.deleteMany).not.toHaveBeenCalled()
     })
   })
 })
