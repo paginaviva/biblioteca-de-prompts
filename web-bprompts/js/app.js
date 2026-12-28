@@ -300,6 +300,9 @@
       } else if (event.key === "ArrowRight") {
         event.preventDefault()
         moveGallery(1)
+      } else if (event.key === "Escape") {
+        event.preventDefault()
+        closeViewer()
       } else if (event.key === "Tab") {
         var candidates = visor.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")
         var focusables = []
