@@ -3,8 +3,8 @@
 > **Application**: Prompt Library (formerly "Prompt DB" and "Prompt Database")
 > **Clone developed by**: PáginaVIVA (original repository: `YellowBerry007/prompt-database`, author Berry @ Yellowgrape)
 > **Current repository**: <https://github.com/paginaviva/prompt-library>
-> **Deployment**: production on Vercel + Neon.tech PostgreSQL
-> **Manual version**: 1.5 — updated on 26 December 2026 (brand, slug, badges, language selector and GitHub section; favourites in the title, unified column, Most Used mode and pagination; updated test measurement; versioning and publishing; baseline verified against the code on 7 August 2026)
+> **Deployment**: application in production on Vercel + Neon.tech PostgreSQL; static presentation website on Cloudflare Pages
+> **Manual version**: 1.6 — updated on 28 December 2026 (brand, slug, badges, flag selector and GitHub section; gallery with viewer and descriptions; static website publishing on Cloudflare Pages; favourites in the title, unified column, Most Used mode and pagination; updated test measurement; versioning and publishing; baseline verified against the code on 7 August 2026)
 
 ---
 
@@ -77,7 +77,7 @@ The application follows the Next.js App Router server-rendering model:
 | Authentication | next-auth | `^5.0.0-beta.31` |
 | Authentication adapter | @auth/prisma-adapter | `^2.11.2` |
 | Internationalization | next-intl | `^4.13.5` |
-| Validation | zod | `^3.23.8` |
+| Validation | zod | `^4.6.7` |
 | Passwords | bcryptjs | `^3.0.3` |
 | Notifications | sonner | `^1.7.0` |
 | Testing | Jest, @testing-library/react, jest-environment-jsdom | `^29.7.0`, `^16.0.0`, `^29.7.0` |
@@ -115,6 +115,8 @@ prompt-library/
 ├── prisma/                 # Schema, seed and data migration script
 ├── tests/                  # Jest tests (api, components, i18n, unit)
 ├── types/                  # Shared TypeScript types
+├── screenshots/            # Canonical screenshots (inventory and eight WebP images)
+├── web-bprompts/           # Static landing page (HTML, CSS, JavaScript, i18n, brands, favicon and screenshots)
 ├── .env.example            # Environment variable reference (no real values)
 ├── next.config.js          # Next.js configuration (with the next-intl plugin)
 ├── vercel.json             # Vercel deployment configuration
@@ -679,6 +681,7 @@ Key points, verified in `vercel.json` and in the internal guide `docs/guide/depl
 - **Automatic deployment from the `main` branch is deliberately disabled**. The property `git.deploymentEnabled.main: false` in `vercel.json` prevents it; deployments are made manually from `main`.
 - The platform is Vercel (Hobby plan) and the database is Neon.tech PostgreSQL.
 - The Vercel project keeps the name `prompt-database` (verified in the team's `.vercel/project.json`: `projectName: "prompt-database"`).
+- The static presentation website (`web-bprompts/`) is published separately on Cloudflare Pages; the procedure is in section 9.13.
 
 ### 9.2 The vercel.json file
 
@@ -921,6 +924,34 @@ On the website the version is derived from the published GitHub tags through the
 - **Rate limiting**: in PostgreSQL, per token and per IP address, with two simultaneous windows: 80 requests per minute and 300 per 5 minutes. Values are configurable in `MCP_RATE_LIMIT_WINDOW_1_SECONDS`, `MCP_RATE_LIMIT_MAX_1`, `MCP_RATE_LIMIT_WINDOW_2_SECONDS` and `MCP_RATE_LIMIT_MAX_2`.
 - **Vercel Hobby**: with Fluid Compute, up to 300 seconds maximum duration, 2 GB of memory and 4.5 MB per request and response. The previous internal 10-second reference is corrected to 300 seconds. Invocation, active CPU and memory consumption, cold starts and the plan's personal or non-commercial use conditions must be considered.
 - **Schema**: the `McpToken`, `McpAuditLog`, `McpUsageStat` and `McpRateLimit` models were created with `prisma db push` after a backup; `User` includes `mcpAccess` and `restApiAccess`. Before any schema change in production, back up the database and keep the Vercel deployment reference to be able to revert.
+
+### 9.13 Publishing the presentation website on Cloudflare Pages
+
+The static website `web-bprompts/` is published independently of the application on Cloudflare Pages, in the `bprompts` project, with the custom domain `https://bprompts.paginaviva.net` and the subdomain `https://bprompts.pages.dev`. The project has no Git integration: publishing is manual and a `git push` does not update the website.
+
+Requirements:
+
+- `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the local `.env` file (never in Git).
+- Node.js and npx available; Wrangler is downloaded with `npx`.
+
+Procedure:
+
+1. Check that `web-bprompts/` contains the validated version (HTML, CSS, JavaScript, `i18n/`, `img/`, `assets/marcas/`, favicon and `screenshots/`).
+2. Load `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from `.env` into the process environment.
+3. Publish to production with:
+
+```bash
+npx --yes wrangler@4 pages deploy web-bprompts --project-name=bprompts --branch=main --commit-dirty=true
+```
+
+4. Note the deployment identifier and check `https://bprompts.paginaviva.net` and `https://bprompts.pages.dev` in both languages, with all resources returning no `404` errors and the console free of errors.
+5. Remove the generated `.wrangler/` directory if it remains in the working tree.
+
+Notes:
+
+- Publishing does not require a build: the static files from `web-bprompts/` are uploaded.
+- The files in `web-bprompts/screenshots/` must be identical to the canonical files in `screenshots/`.
+- The landing page is not included in `next build` and is excluded from Vercel through `.vercelignore`.
 
 ---
 

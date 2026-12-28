@@ -78,5 +78,6 @@ session-*
 
 # ── DIRECTORIOS TEMPORALES ──────────────────────────────────────────────────
 temp/
+.wrangler/
 .env*
 !.env.example

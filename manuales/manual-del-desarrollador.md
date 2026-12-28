@@ -3,8 +3,8 @@
 > **Aplicación**: Biblioteca de Prompts (en inglés, «Prompt Library»; antes «Prompt DB» y «Prompt Database»)
 > **Clon desarrollado por**: PáginaVIVA (repositorio original: `YellowBerry007/prompt-database`, autor Berry @ Yellowgrape)
 > **Repositorio actual**: <https://github.com/paginaviva/prompt-library>
-> **Despliegue**: producción en Vercel + Neon.tech PostgreSQL
-> **Versión del manual**: 1.5 — actualizado el 26 de diciembre de 2026 (marca, slug, insignias, selector de idioma y sección GitHub; favoritos en el título, columna unificada, modo Más usados y paginación; medición de pruebas actualizada; versionado y publicación; base verificada contra el código el 7 de agosto de 2026)
+> **Despliegue**: aplicación en producción en Vercel + Neon.tech PostgreSQL; web de presentación estática en Cloudflare Pages
+> **Versión del manual**: 1.6 — actualizado el 28 de diciembre de 2026 (marca, slug, insignias, selector de banderas y sección GitHub; galería con visor y descripciones; publicación de la web en Cloudflare Pages; favoritos en el título, columna unificada, modo Más usados y paginación; medición de pruebas actualizada; versionado y publicación; base verificada contra el código el 7 de agosto de 2026)
 
 ---
 
@@ -77,7 +77,7 @@ La aplicación sigue el modelo de renderizado del servidor de Next.js con App Ro
 | Autenticación | next-auth | `^5.0.0-beta.31` |
 | Adaptador de autenticación | @auth/prisma-adapter | `^2.11.2` |
 | Internacionalización | next-intl | `^4.13.5` |
-| Validación | zod | `^3.23.8` |
+| Validación | zod | `^4.6.7` |
 | Contraseñas | bcryptjs | `^3.0.3` |
 | Notificaciones | sonner | `^1.7.0` |
 | Pruebas | Jest, @testing-library/react, jest-environment-jsdom | `^29.7.0`, `^16.0.0`, `^29.7.0` |
@@ -115,6 +115,8 @@ prompt-library/
 ├── prisma/                 # Esquema, semilla y script de migración de datos
 ├── tests/                  # Pruebas Jest (api, components, i18n, unit)
 ├── types/                  # Tipos compartidos de TypeScript
+├── screenshots/            # Capturas canónicas (inventario y ocho imágenes WebP)
+├── web-bprompts/           # Landing estática (HTML, CSS, JavaScript, i18n, marcas, favicon y capturas)
 ├── .env.example            # Referencia de variables de entorno (no contiene valores reales)
 ├── next.config.js          # Configuración de Next.js (con plugin de next-intl)
 ├── vercel.json             # Configuración de despliegue de Vercel
@@ -677,6 +679,7 @@ Puntos clave, verificados en `vercel.json` y en la guía interna `docs/guide/dep
 - **El despliegue automático desde la rama `main` está deshabilitado a propósito**. La propiedad `git.deploymentEnabled.main: false` de `vercel.json` lo impide; los despliegues se hacen manualmente desde `main`.
 - La plataforma es Vercel (plan Hobby) y la base de datos, Neon.tech PostgreSQL.
 - El proyecto en Vercel conserva el nombre `prompt-database` (verificado en `.vercel/project.json` del equipo de trabajo: `projectName: "prompt-database"`).
+- La web de presentación estática (`web-bprompts/`) se publica de forma independiente en Cloudflare Pages; el procedimiento está en el apartado 9.13.
 
 ### 9.2 El archivo vercel.json
 
@@ -919,6 +922,34 @@ En el sitio web la versión se deriva de las etiquetas publicadas de GitHub medi
 - **Limitación de peticiones**: en PostgreSQL, por token y por dirección IP, con dos ventanas simultáneas: 80 peticiones por minuto y 300 por 5 minutos. Valores configurables en `MCP_RATE_LIMIT_WINDOW_1_SECONDS`, `MCP_RATE_LIMIT_MAX_1`, `MCP_RATE_LIMIT_WINDOW_2_SECONDS` y `MCP_RATE_LIMIT_MAX_2`.
 - **Vercel Hobby**: con Fluid Compute, hasta 300 segundos de duración máxima, 2 GB de memoria y 4,5 MB por petición y respuesta. La referencia interna anterior de 10 segundos queda corregida a 300 segundos. Hay que considerar el consumo de invocaciones, CPU activa y memoria, los arranques en frío y las condiciones de uso personal o no comercial del plan.
 - **Esquema**: los modelos `McpToken`, `McpAuditLog`, `McpUsageStat` y `McpRateLimit` se crearon con `prisma db push` previa copia de seguridad; `User` incorpora `mcpAccess` y `restApiAccess`. Antes de cualquier cambio de esquema en producción, crear la copia de seguridad de la base de datos y conservar la referencia del despliegue de Vercel para poder revertir.
+
+### 9.13 Publicación de la web de presentación en Cloudflare Pages
+
+La web estática `web-bprompts/` se publica de forma independiente a la aplicación en Cloudflare Pages, en el proyecto `bprompts`, con dominio `https://bprompts.paginaviva.net` y subdominio `https://bprompts.pages.dev`. El proyecto no tiene integración Git: la publicación es manual y un `git push` no actualiza la web.
+
+Requisitos:
+
+- `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en el archivo local `.env` (nunca en Git).
+- Node.js y npx disponibles; Wrangler se descarga con `npx`.
+
+Procedimiento:
+
+1. Verificar que `web-bprompts/` contiene la versión validada (HTML, CSS, JavaScript, `i18n/`, `img/`, `assets/marcas/`, favicon y `screenshots/`).
+2. Cargar `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` desde `.env` en el entorno del proceso.
+3. Publicar en producción con:
+
+```bash
+npx --yes wrangler@4 pages deploy web-bprompts --project-name=bprompts --branch=main --commit-dirty=true
+```
+
+4. Anotar el identificador del despliegue y comprobar `https://bprompts.paginaviva.net` y `https://bprompts.pages.dev` en ambos idiomas, con todos los recursos sin error `404` y la consola sin errores.
+5. Eliminar el directorio `.wrangler/` generado si queda en el árbol de trabajo.
+
+Notas:
+
+- La publicación no requiere compilación: se suben los archivos estáticos de `web-bprompts/`.
+- Los archivos de `web-bprompts/screenshots/` deben ser idénticos a los canónicos de `screenshots/`.
+- La landing no está incluida en `next build` y está excluida de Vercel mediante `.vercelignore`.
 
 ---
 
