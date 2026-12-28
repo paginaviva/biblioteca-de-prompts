@@ -1,92 +1,276 @@
 {
   "meta": {
-    "title": "Biblioteca de Prompts — Gestión y organización de instrucciones para IA",
-    "description": "Aplicación web para gestionar, organizar y buscar instrucciones (prompts) para inteligencia artificial. Código abierto en GitHub."
+    "title": "Biblioteca de Prompts de código abierto · PáginaVIVA",
+    "description": "Guarda, organiza y reutiliza tus prompts de IA. Explora capturas, ejemplos y manuales de Biblioteca de Prompts, una aplicación web de código abierto.",
+    "ogLocale": "es_ES"
+  },
+  "header": {
+    "homeAria": "Biblioteca de Prompts, inicio",
+    "navLabel": "Navegación principal",
+    "menuOpen": "Abrir menú",
+    "menuClose": "Cerrar menú"
+  },
+  "brand": {
+    "name": "Biblioteca de Prompts"
   },
   "nav": {
+    "brand": "Marca",
     "features": "Características",
     "screenshots": "Capturas",
-    "requirements": "Requisitos",
+    "useCases": "Ideas de uso",
     "docs": "Documentación",
-    "github": "GitHub"
+    "requirements": "Requisitos",
+    "faq": "Preguntas",
+    "source": "Código fuente"
   },
   "language": {
-    "switchLabel": "Cambiar a inglés"
+    "groupLabel": "Idioma",
+    "switchTarget": "Cambiar a inglés"
+  },
+  "links": {
+    "site": "https://paginaviva.net/",
+    "contact": "https://paginaviva.net/paginaviva-contacto-direccion-telefono-horario-redes-sociales/index.html",
+    "repo": "https://github.com/paginaviva/prompt-library",
+    "releases": "https://github.com/paginaviva/prompt-library/releases",
+    "license": "https://github.com/paginaviva/prompt-library/blob/main/LICENSE",
+    "origin": "https://github.com/YellowBerry007/prompt-database",
+    "userManual": "https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-de-usuario.md",
+    "devManual": "https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-del-desarrollador.md"
+  },
+  "hero": {
+    "badge": "Código abierto",
+    "title": "Biblioteca de Prompts",
+    "frase": "Todas tus instrucciones para la IA, en un solo lugar.",
+    "description": "Un prompt es la instrucción que das a una IA. Con esta aplicación web puedes guardar tus prompts, organizarlos por proyecto y copiarlos cuando vuelvas a necesitarlos.",
+    "ctaGithub": "Ver en GitHub",
+    "ctaCapturas": "Explorar capturas",
+    "imageAlt": "Lista de prompts con buscador y filtros.",
+    "badgesLabel": "Información del proyecto"
   },
   "badges": {
-    "label": "Insignias del proyecto",
     "version": "Versión",
     "license": "Licencia MIT",
+    "techLabel": "Tecnologías utilizadas",
     "nextjs": "Next.js 14",
     "react": "React 18",
     "typescript": "TypeScript 5",
     "prisma": "Prisma 5 con PostgreSQL",
     "node": "Node.js 20 o superior"
   },
-  "hero": {
-    "badge": "Código abierto",
-    "title": "Biblioteca de Prompts",
-    "subtitle": "Gestiona, organiza y busca tus instrucciones para inteligencia artificial",
-    "description": "Aplicación web de código abierto para crear, editar y organizar mensajes (prompts) para diferentes modelos de IA, con categorías, etiquetas, búsqueda de texto completo y copiado con un clic.",
-    "ctaGithub": "Ver en GitHub",
-    "ctaDocs": "Manual de usuario"
-  },
   "features": {
-    "title": "Características",
-    "subtitle": "Todo lo necesario para mantener tu biblioteca de instrucciones bajo control",
+    "title": "Características principales",
+    "subtitle": "Desde la primera idea hasta el prompt que usas a diario.",
     "items": [
-      { "title": "Creación y edición", "text": "Crea, edita y elimina instrucciones con un formulario completo." },
-      { "title": "Categorías jerárquicas", "text": "Organiza con categorías de dos niveles y etiquetas." },
-      { "title": "Búsqueda de texto completo", "text": "Busca en título, descripción y cuerpo de cada instrucción." },
-      { "title": "Filtros combinados", "text": "Filtra por categoría, etiqueta, plataforma, estado y favoritos." },
-      { "title": "Copiado con un clic", "text": "Copia cualquier instrucción al portapapeles con un solo clic." },
-      { "title": "Seguimiento de uso", "text": "Contador de usos y fecha del último uso de cada instrucción." },
-      { "title": "Favoritos y duplicado", "text": "Marca como favoritas y duplica instrucciones fácilmente." },
-      { "title": "Exportación e importación", "text": "Exporta e importa tu biblioteca en formato JSON." },
-      { "title": "Multiusuario", "text": "Autenticación de usuarios y aislamiento de instrucciones por usuario." },
-      { "title": "Multilingüe", "text": "Interfaz en español e inglés, con selector de idioma." }
+      {
+        "title": "Crea y edita",
+        "text": "Guarda cada prompt con un título, una descripción y el texto que quieres reutilizar."
+      },
+      {
+        "title": "Organiza por temas",
+        "text": "Agrupa tus prompts en categorías y subcategorías, y añade etiquetas para relacionarlos."
+      },
+      {
+        "title": "Busca en el texto",
+        "text": "Encuentra un prompt por una palabra del título, la descripción o el contenido."
+      },
+      {
+        "title": "Copia con un clic",
+        "text": "Lleva el texto al portapapeles para pegarlo en la herramienta de IA que elijas."
+      },
+      {
+        "title": "Afina los resultados",
+        "text": "Combina filtros de proyecto, idioma, plataforma o estado en las vistas de lista y tarjetas."
+      },
+      {
+        "title": "Marca favoritos",
+        "text": "Destaca los prompts que quieres tener a mano y consulta solo tus favoritos."
+      },
+      {
+        "title": "Prepara variantes",
+        "text": "Duplica un prompt para adaptar la copia sin cambiar el original."
+      },
+      {
+        "title": "Consulta las copias",
+        "text": "Comprueba cuántas veces se ha copiado cada prompt y la fecha de la última copia."
+      },
+      {
+        "title": "Tu propio espacio",
+        "text": "Cada usuario dispone de su biblioteca y puede ajustar sus preferencias de visualización."
+      },
+      {
+        "title": "Comparte para consulta",
+        "text": "Permite que otros usuarios lean los prompts que decidas compartir."
+      },
+      {
+        "title": "Exporta e importa",
+        "text": "Guarda prompts, categorías y etiquetas en un archivo JSON que puedes volver a importar."
+      },
+      {
+        "title": "Elige el idioma",
+        "text": "Usa la interfaz en español o inglés, o deja que siga el idioma del navegador."
+      }
     ]
   },
   "screenshots": {
     "title": "Capturas de pantalla",
-    "subtitle": "Vista general de la aplicación",
+    "subtitle": "Amplía una captura para ver los detalles.",
     "items": {
-      "principal": "Listado de prompts con búsqueda y filtros",
-      "formulario": "Formulario de creación y edición de un prompt",
-      "detalle": "Detalle de un prompt con botón de copiar",
-      "categorias": "Gestión de categorías jerárquicas",
-      "etiquetas": "Gestión de etiquetas",
-      "perfil": "Perfil de usuario con pestañas",
-      "administracion": "Gestión de usuarios para administradores",
-      "idiomas": "Selector de idioma de la interfaz"
+      "principal": {
+        "caption": "Encuentra un prompt",
+        "alt": "Lista de prompts con barra de búsqueda y panel de filtros."
+      },
+      "formulario": {
+        "caption": "Edita el contenido",
+        "alt": "Formulario de edición con campos de título, descripción y texto del prompt."
+      },
+      "detalle": {
+        "caption": "Consulta y copia",
+        "alt": "Vista de detalle de un prompt con la acción de copiar."
+      },
+      "categorias": {
+        "caption": "Organiza por categorías",
+        "alt": "Vista de categorías principales y subcategorías."
+      },
+      "etiquetas": {
+        "caption": "Gestiona las etiquetas",
+        "alt": "Pantalla de gestión de etiquetas de la biblioteca."
+      },
+      "perfil": {
+        "caption": "Personaliza tu perfil",
+        "alt": "Perfil de usuario con pestañas de configuración."
+      },
+      "administracion": {
+        "caption": "Administra usuarios",
+        "alt": "Panel de gestión de usuarios reservado a administradores."
+      },
+      "idiomas": {
+        "caption": "Cambia el idioma",
+        "alt": "Selector del idioma de la interfaz."
+      }
     }
   },
-  "requirements": {
-    "title": "Requisitos",
-    "subtitle": "Para instalar y ejecutar la aplicación",
+  "gallery": {
+    "enlarge": "Ampliar captura: {caption}",
+    "viewerHeading": "{caption}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "close": "Cerrar",
+    "position": "{current} de {total}",
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reducir"
+  },
+  "useCases": {
+    "title": "¿Para qué puedes usar tu biblioteca?",
+    "subtitle": "Piensa en las tareas que repites. Guarda aquí las instrucciones y cópialas en tu herramienta de IA cuando las necesites.",
     "items": [
-      "Node.js versión 20 o superior",
-      "npm, yarn o pnpm como gestor de paquetes",
-      "Base de datos PostgreSQL (por ejemplo, Neon)",
-      "Cuenta de Vercel para el despliegue"
+      {
+        "title": "Responder a clientes",
+        "text": "Guarda un prompt para explicar un presupuesto y otro para responder dudas sobre plazos."
+      },
+      {
+        "title": "Planificar publicaciones",
+        "text": "Reúne por campaña los prompts que utilizas para pedir ideas, titulares y textos para redes."
+      },
+      {
+        "title": "Preparar reuniones",
+        "text": "Ten a mano una instrucción para pedir a la IA que convierta tus notas en acuerdos y tareas pendientes."
+      },
+      {
+        "title": "Estudiar por temas",
+        "text": "Clasifica por asignatura los prompts que usas para pedir ejemplos, preguntas de repaso o explicaciones sencillas."
+      },
+      {
+        "title": "Revisar traducciones",
+        "text": "Separa por idioma tus instrucciones para revisar el tono, la terminología y los nombres propios."
+      },
+      {
+        "title": "Adaptar un mismo texto",
+        "text": "Conserva dos variantes de un prompt para pedir una explicación técnica o una versión para principiantes."
+      },
+      {
+        "title": "Documentar código",
+        "text": "Marca como favoritos los prompts que utilizas para pedir ejemplos de uso o explicaciones de funciones."
+      },
+      {
+        "title": "Unificar criterios de equipo",
+        "text": "Comparte un prompt de revisión para que otros usuarios puedan consultar y copiar las mismas instrucciones."
+      }
     ]
   },
   "docs": {
     "title": "Documentación",
-    "subtitle": "Manuales disponibles en el repositorio",
-    "userManual": "Manual de usuario",
-    "devManual": "Manual del desarrollador e instalador",
-    "userManualText": "Guía de uso completa de la aplicación, en español e inglés.",
-    "devManualText": "Guía técnica de instalación, configuración y despliegue."
+    "subtitle": "Elige la guía que necesitas. Ambos manuales se abren en GitHub.",
+    "userManual": {
+      "title": "Manual de usuario",
+      "text": "Aprende a crear, buscar, compartir y exportar prompts.",
+      "link": "Consultar el manual de usuario"
+    },
+    "devManual": {
+      "title": "Manual de desarrollo e instalación",
+      "text": "Consulta cómo preparar el entorno, configurar la base de datos y desplegar la aplicación.",
+      "link": "Consultar la guía de instalación"
+    }
   },
-  "github": {
-    "title": "GitHub",
-    "subtitle": "Repositorio del proyecto y código fuente",
+  "requirements": {
+    "title": "Requisitos de instalación",
+    "subtitle": "Estos requisitos son para quien instala la aplicación. Si ya tienes acceso a una instalación, puedes usarla desde el navegador.",
+    "items": [
+      "Git para obtener el código del repositorio.",
+      "Node.js 20 o superior según el proyecto. El manual utiliza npm como gestor de paquetes.",
+      "Una base de datos PostgreSQL. La guía utiliza Neon.",
+      "OpenSSL para generar el secreto de autenticación siguiendo el manual.",
+      "Para el despliegue en Vercel, una cuenta con acceso al proyecto. Para el despliegue manual descrito en la guía, también la CLI de Vercel."
+    ],
+    "cta": "Ver instrucciones de instalación"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Dónde se utiliza el prompt?",
+        "answer": "En la biblioteca guardas y copias el texto. Después lo pegas en la herramienta de IA que quieras utilizar."
+      },
+      {
+        "question": "¿Necesito instalar algo en mi ordenador?",
+        "answerBefore": "Si tienes acceso a una instalación de la aplicación, puedes entrar desde el navegador. Para instalar tu propia copia, consulta la ",
+        "answerLink": "guía de instalación",
+        "answerAfter": "."
+      },
+      {
+        "question": "¿Pueden otras personas modificar mis prompts compartidos?",
+        "answer": "Otros usuarios pueden leer y copiar los prompts que compartes. La vista compartida es de solo lectura."
+      },
+      {
+        "question": "¿Puedo importar cualquier archivo JSON?",
+        "answer": "Solo se admiten archivos JSON exportados desde esta aplicación. La exportación incluye prompts, categorías y etiquetas."
+      },
+      {
+        "question": "¿Qué cuenta como uso?",
+        "answer": "Al copiar un prompt se actualizan el contador y la fecha del último uso. Esa cifra no indica cuántas respuestas ha generado una IA."
+      }
+    ]
+  },
+  "credits": {
+    "title": "Código fuente en GitHub",
+    "signaturePrefix": "Esta versión de Biblioteca de Prompts es un desarrollo de ",
+    "brand": "PáginaVIVA",
+    "signatureSuffix": ".",
+    "availabilityPrefix": "El código fuente está disponible en GitHub bajo la ",
+    "licenseLink": "licencia MIT",
+    "availabilitySuffix": ".",
     "cta": "Ver repositorio en GitHub",
-    "originPrefix": "Clon del proyecto original:"
+    "originPrefix": "Proyecto basado en ",
+    "originProject": "YellowBerry007/prompt-database",
+    "originSuffix": ", creado por Berry @ Yellowgrape."
   },
   "footer": {
+    "copyright": "© 2026",
+    "brand": "PáginaVIVA",
     "license": "Licencia MIT",
-    "rights": "Código original: derechos reservados a su autor."
+    "contact": "Contacto",
+    "releases": "Historial de versiones",
+    "authorityPrefix": "El código original conserva los derechos de su autor, ",
+    "authorLink": "Berry @ Yellowgrape",
+    "authoritySuffix": "."
   }
 }

@@ -3,110 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="meta.title">Biblioteca de Prompts</title>
-  <meta name="description" data-i18n="meta.description">
+  <title data-i18n="meta.title">Biblioteca de Prompts de código abierto · PáginaVIVA</title>
+  <meta name="description" data-i18n="meta.description" content="Guarda, organiza y reutiliza tus prompts de IA. Explora capturas, ejemplos y manuales de Biblioteca de Prompts, una aplicación web de código abierto.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-i18n="meta.title" content="Biblioteca de Prompts de código abierto · PáginaVIVA">
+  <meta property="og:description" data-i18n="meta.description" content="Guarda, organiza y reutiliza tus prompts de IA. Explora capturas, ejemplos y manuales de Biblioteca de Prompts, una aplicación web de código abierto.">
+  <meta property="og:locale" data-i18n="meta.ogLocale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" data-i18n="meta.title" content="Biblioteca de Prompts de código abierto · PáginaVIVA">
+  <meta name="twitter:description" data-i18n="meta.description" content="Guarda, organiza y reutiliza tus prompts de IA. Explora capturas, ejemplos y manuales de Biblioteca de Prompts, una aplicación web de código abierto.">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor cabecera-interior">
-      <a class="marca" href="#inicio">
-        <span class="marca-logotipo" id="logotipo">
-          <!-- Espacio reservado para el logotipo de PáginaVIVA -->
-          <span class="logotipo-sustituto">BP</span>
+      <a class="marca" href="#inicio" aria-label="Biblioteca de Prompts, inicio" data-i18n-aria-label="header.homeAria">
+        <span class="marca-logotipo">
+          <img src="assets/marcas/biblioteca-de-prompts.webp" alt="" width="607" height="335">
         </span>
-        <span class="marca-nombre" data-i18n="hero.title">Biblioteca de Prompts</span>
+        <span class="marca-nombre" data-i18n="brand.name">Biblioteca de Prompts</span>
       </a>
-      <nav class="navegacion" aria-label="Navegación principal">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <nav class="navegacion" id="menu-principal" aria-label="Navegación principal" data-i18n-aria-label="header.navLabel">
+        <a href="#inicio" data-i18n="nav.brand">Marca</a>
         <a href="#caracteristicas" data-i18n="nav.features">Características</a>
         <a href="#capturas" data-i18n="nav.screenshots">Capturas</a>
-        <a href="#requisitos" data-i18n="nav.requirements">Requisitos</a>
+        <a href="#casos-de-uso" data-i18n="nav.useCases">Ideas de uso</a>
         <a href="#documentacion" data-i18n="nav.docs">Documentación</a>
-        <a href="#creditos" data-i18n="nav.github">GitHub</a>
+        <a href="#requisitos" data-i18n="nav.requirements">Requisitos</a>
+        <a href="#preguntas" data-i18n="nav.faq">Preguntas</a>
+        <a href="#creditos" data-i18n="nav.source">Código fuente</a>
       </nav>
-      <button
-        type="button"
-        id="language-toggle"
-        class="language-toggle"
-        aria-label="Cambiar a inglés"
-        title="Cambiar a inglés"
-      >
-        <img id="language-flag" src="img/flag-en.svg" alt="" width="24" height="16" aria-hidden="true">
-      </button>
+      <div class="selector-idioma" role="group" aria-label="Idioma" data-i18n-aria-label="language.groupLabel">
+        <button type="button" class="idioma-opcion" data-lang="es" aria-current="true">ES</button>
+        <button type="button" class="idioma-opcion" data-lang="en" aria-label="Cambiar a inglés">EN</button>
+      </div>
     </div>
   </header>
 
   <main>
     <section id="inicio" class="hero">
-      <div class="contenedor">
-        <span class="hero-insignia" data-i18n="hero.badge">Código abierto</span>
-        <h1 class="hero-titulo" data-i18n="hero.title">Biblioteca de Prompts</h1>
-        <p class="hero-subtitulo" data-i18n="hero.subtitle">Gestiona, organiza y busca tus instrucciones para inteligencia artificial</p>
-        <p class="hero-descripcion" data-i18n="hero.description">Aplicación web de código abierto para crear, editar y organizar mensajes (prompts) para diferentes modelos de IA, con categorías, etiquetas, búsqueda de texto completo y copiado con un clic.</p>
-        <div class="badges" role="group" aria-label="Insignias del proyecto" data-i18n-aria-label="badges.label">
-          <a class="badge-link" href="https://github.com/paginaviva/prompt-library/releases" target="_blank" rel="noopener">
-            <img src="https://img.shields.io/github/v/tag/paginaviva/prompt-library?label=version&amp;sort=semver&amp;color=1e3a8a" alt="Versión" data-i18n-alt="badges.version" height="20">
-          </a>
-          <a class="badge-link" href="https://github.com/paginaviva/prompt-library/blob/main/LICENSE" target="_blank" rel="noopener">
-            <img src="https://img.shields.io/badge/license-MIT-green" alt="Licencia MIT" data-i18n-alt="badges.license" height="20">
-          </a>
-          <img src="https://img.shields.io/badge/Next.js-14-black" alt="Next.js 14" data-i18n-alt="badges.nextjs" height="20">
-          <img src="https://img.shields.io/badge/React-18-61dafb" alt="React 18" data-i18n-alt="badges.react" height="20">
-          <img src="https://img.shields.io/badge/TypeScript-5-3178c6" alt="TypeScript 5" data-i18n-alt="badges.typescript" height="20">
-          <img src="https://img.shields.io/badge/Prisma-5%20%7C%20PostgreSQL-2d3748" alt="Prisma 5 con PostgreSQL" data-i18n-alt="badges.prisma" height="20">
-          <img src="https://img.shields.io/badge/Node.js-20%2B-339933" alt="Node.js 20 o superior" data-i18n-alt="badges.node" height="20">
+      <div class="contenedor hero-interior">
+        <div class="hero-contenido">
+          <span class="hero-insignia" data-i18n="hero.badge">Código abierto</span>
+          <h1 class="hero-titulo" data-i18n="hero.title">Biblioteca de Prompts</h1>
+          <p class="hero-frase" data-i18n="hero.frase">Todas tus instrucciones para la IA, en un solo lugar.</p>
+          <p class="hero-descripcion" data-i18n="hero.description">Un prompt es la instrucción que das a una IA. Con esta aplicación web puedes guardar tus prompts, organizarlos por proyecto y copiarlos cuando vuelvas a necesitarlos.</p>
+          <div class="hero-acciones">
+            <a class="boton boton-primario" href="https://github.com/paginaviva/prompt-library" target="_blank" rel="noopener" data-link="repo" data-i18n="hero.ctaGithub">Ver en GitHub</a>
+            <a class="boton boton-secundario" href="#capturas" data-i18n="hero.ctaCapturas">Explorar capturas</a>
+          </div>
+          <div class="hero-insignias badges" role="group" aria-label="Información del proyecto" data-i18n-aria-label="hero.badgesLabel">
+            <a class="badge-link" href="https://github.com/paginaviva/prompt-library/releases" target="_blank" rel="noopener" data-link="releases">
+              <img src="https://img.shields.io/github/v/tag/paginaviva/prompt-library?label=version&amp;sort=semver&amp;color=1e3a8a" alt="Versión" data-i18n-alt="badges.version" height="20">
+            </a>
+            <a class="badge-link" href="https://github.com/paginaviva/prompt-library/blob/main/LICENSE" target="_blank" rel="noopener" data-link="license">
+              <img src="https://img.shields.io/badge/license-MIT-green" alt="Licencia MIT" data-i18n-alt="badges.license" height="20">
+            </a>
+          </div>
         </div>
-        <div class="hero-acciones">
-          <a class="boton boton-primario" id="enlace-github" href="https://github.com/paginaviva/prompt-library" target="_blank" rel="noopener" data-i18n="hero.ctaGithub">Ver en GitHub</a>
-          <a class="boton boton-secundario" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-de-usuario.md" target="_blank" rel="noopener" data-i18n="hero.ctaDocs">Manual de usuario</a>
+        <div class="hero-vista">
+          <img src="screenshots/pantalla-principal.webp" alt="Lista de prompts con buscador y filtros." data-i18n-alt="hero.imageAlt" width="1440" height="1982" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
 
     <section id="caracteristicas" class="seccion">
       <div class="contenedor">
-        <h2 class="seccion-titulo" data-i18n="features.title">Características</h2>
-        <p class="seccion-subtitulo" data-i18n="features.subtitle">Todo lo necesario para mantener tu biblioteca de instrucciones bajo control</p>
-        <div class="rejilla-caracteristicas">
+        <h2 class="seccion-titulo" data-i18n="features.title">Características principales</h2>
+        <p class="seccion-subtitulo" data-i18n="features.subtitle">Desde la primera idea hasta el prompt que usas a diario.</p>
+        <div class="rejilla-tarjetas">
           <article class="tarjeta">
-            <h3>Creación y edición</h3>
-            <p>Crea, edita y elimina instrucciones con un formulario completo.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 4.5l4 4L8 20H4v-4L15.5 4.5z"/><path d="M13.5 6.5l4 4"/></svg>
+            <h3 data-i18n="features.items.0.title">Crea y edita</h3>
+            <p data-i18n="features.items.0.text">Guarda cada prompt con un título, una descripción y el texto que quieres reutilizar.</p>
           </article>
           <article class="tarjeta">
-            <h3>Categorías jerárquicas</h3>
-            <p>Organiza con categorías de dos niveles y etiquetas.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+            <h3 data-i18n="features.items.1.title">Organiza por temas</h3>
+            <p data-i18n="features.items.1.text">Agrupa tus prompts en categorías y subcategorías, y añade etiquetas para relacionarlos.</p>
           </article>
           <article class="tarjeta">
-            <h3>Búsqueda de texto completo</h3>
-            <p>Busca en título, descripción y cuerpo de cada instrucción.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>
+            <h3 data-i18n="features.items.2.title">Busca en el texto</h3>
+            <p data-i18n="features.items.2.text">Encuentra un prompt por una palabra del título, la descripción o el contenido.</p>
           </article>
           <article class="tarjeta">
-            <h3>Filtros combinados</h3>
-            <p>Filtra por categoría, etiqueta, plataforma, estado y favoritos.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="4" width="10" height="17" rx="2"/><path d="M10 4V3h6v1"/><path d="M11 10h4M11 14h4"/></svg>
+            <h3 data-i18n="features.items.3.title">Copia con un clic</h3>
+            <p data-i18n="features.items.3.text">Lleva el texto al portapapeles para pegarlo en la herramienta de IA que elijas.</p>
           </article>
           <article class="tarjeta">
-            <h3>Copiado con un clic</h3>
-            <p>Copia cualquier instrucción al portapapeles con un solo clic.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5z"/></svg>
+            <h3 data-i18n="features.items.4.title">Afina los resultados</h3>
+            <p data-i18n="features.items.4.text">Combina filtros de proyecto, idioma, plataforma o estado en las vistas de lista y tarjetas.</p>
           </article>
           <article class="tarjeta">
-            <h3>Seguimiento de uso</h3>
-            <p>Contador de usos y fecha del último uso de cada instrucción.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></svg>
+            <h3 data-i18n="features.items.5.title">Marca favoritos</h3>
+            <p data-i18n="features.items.5.text">Destaca los prompts que quieres tener a mano y consulta solo tus favoritos.</p>
           </article>
           <article class="tarjeta">
-            <h3>Favoritos y duplicado</h3>
-            <p>Marca como favoritas y duplica instrucciones fácilmente.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="3" width="12" height="15" rx="2"/><path d="M4 7v12a2 2 0 002 2h9"/></svg>
+            <h3 data-i18n="features.items.6.title">Prepara variantes</h3>
+            <p data-i18n="features.items.6.text">Duplica un prompt para adaptar la copia sin cambiar el original.</p>
           </article>
           <article class="tarjeta">
-            <h3>Exportación e importación</h3>
-            <p>Exporta e importa tu biblioteca en formato JSON.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 109-9 9 9 0 00-7.5 4"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg>
+            <h3 data-i18n="features.items.7.title">Consulta las copias</h3>
+            <p data-i18n="features.items.7.text">Comprueba cuántas veces se ha copiado cada prompt y la fecha de la última copia.</p>
           </article>
           <article class="tarjeta">
-            <h3>Multiusuario</h3>
-            <p>Autenticación de usuarios y aislamiento de instrucciones por usuario.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+            <h3 data-i18n="features.items.8.title">Tu propio espacio</h3>
+            <p data-i18n="features.items.8.text">Cada usuario dispone de su biblioteca y puede ajustar sus preferencias de visualización.</p>
           </article>
           <article class="tarjeta">
-            <h3>Multilingüe</h3>
-            <p>Interfaz en español e inglés, con selector de idioma.</p>
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.5A5.5 5.5 0 0122 20"/></svg>
+            <h3 data-i18n="features.items.9.title">Comparte para consulta</h3>
+            <p data-i18n="features.items.9.text">Permite que otros usuarios lean los prompts que decidas compartir.</p>
+          </article>
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/><path d="M10 12h4"/></svg>
+            <h3 data-i18n="features.items.10.title">Exporta e importa</h3>
+            <p data-i18n="features.items.10.text">Guarda prompts, categorías y etiquetas en un archivo JSON que puedes volver a importar.</p>
+          </article>
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+            <h3 data-i18n="features.items.11.title">Elige el idioma</h3>
+            <p data-i18n="features.items.11.text">Usa la interfaz en español o inglés, o deja que siga el idioma del navegador.</p>
           </article>
         </div>
       </div>
@@ -115,63 +147,159 @@
     <section id="capturas" class="seccion seccion-alternativa">
       <div class="contenedor">
         <h2 class="seccion-titulo" data-i18n="screenshots.title">Capturas de pantalla</h2>
-        <p class="seccion-subtitulo" data-i18n="screenshots.subtitle">Vista general de la aplicación</p>
+        <p class="seccion-subtitulo" data-i18n="screenshots.subtitle">Amplía una captura para ver los detalles.</p>
         <div class="galeria" id="galeria-capturas">
           <figure class="galeria-item">
-            <img class="galeria-captura" src="screenshots/pantalla-principal.webp" alt="Listado de prompts con búsqueda y filtros" data-i18n-alt="screenshots.items.principal" loading="lazy" decoding="async" width="1440" height="1982">
+            <img class="galeria-captura" src="screenshots/pantalla-principal.webp" alt="Lista de prompts con barra de búsqueda y panel de filtros." data-i18n-alt="screenshots.items.principal.alt" loading="lazy" decoding="async" width="1440" height="1982">
+            <figcaption class="galeria-pie" data-i18n="screenshots.items.principal.caption">Encuentra un prompt</figcaption>
           </figure>
           <figure class="galeria-item">
-            <img class="galeria-captura" src="screenshots/pantalla-formulario.webp" alt="Formulario de creación y edición de un prompt" data-i18n-alt="screenshots.items.formulario" loading="lazy" decoding="async" width="1440" height="1828">
+            <img class="galeria-captura" src="screenshots/pantalla-formulario.webp" alt="Formulario de edición con campos de título, descripción y texto del prompt." data-i18n-alt="screenshots.items.formulario.alt" loading="lazy" decoding="async" width="1440" height="1828">
+            <figcaption class="galeria-pie" data-i18n="screenshots.items.formulario.caption">Edita el contenido</figcaption>
           </figure>
           <figure class="galeria-item">
-            <img class="galeria-captura" src="screenshots/pantalla-detalle.webp" alt="Detalle de un prompt con botón de copiar" data-i18n-alt="screenshots.items.detalle" loading="lazy" decoding="async" width="1440" height="1418">
+            <img class="galeria-captura" src="screenshots/pantalla-detalle.webp" alt="Vista de detalle de un prompt con la acción de copiar." data-i18n-alt="screenshots.items.detalle.alt" loading="lazy" decoding="async" width="1440" height="1418">
+            <figcaption class="galeria-pie" data-i18n="screenshots.items.detalle.caption">Consulta y copia</figcaption>
           </figure>
           <figure class="galeria-item">
-            <img class="galeria-captura" src="screenshots/pantalla-categorias.webp" alt="Gestión de categorías jerárquicas" data-i18n-alt="screenshots.items.categorias" loading="lazy" decoding="async" width="1440" height="1002">
+            <img class="galeria-captura" src="screenshots/pantalla-categorias.webp" alt="Vista de categorías principales y subcategorías." data-i18n-alt="screenshots.items.categorias.alt" loading="lazy" decoding="async" width="1440" height="1002">
+            <figcaption class="galeria-pie" data-i18n="screenshots.items.categorias.caption">Organiza por categorías</figcaption>
           </figure>
           <figure class="galeria-item">
-            <img class="galeria-captura" src="screenshots/pantalla-etiquetas.webp" alt="Gestión de etiquetas" data-i18n-alt="screenshots.items.etiquetas" loading="lazy" decoding="async" width="1440" height="1002">
+            <img class="galeria-captura" src="screenshots/pantalla-etiquetas.webp" alt="Pantalla de gestión de etiquetas de la biblioteca." data-i18n-alt="screenshots.items.etiquetas.alt" loading="lazy" decoding="async" width="1440" height="1002">
+            <figcaption class="galeria-pie" data-i18n="screenshots.items.etiquetas.caption">Gestiona las etiquetas</figcaption>
           </figure>
           <figure class="galeria-item">
-            <img class="galeria-captura" src="screenshots/pantalla-perfil.webp" alt="Perfil de usuario con pestañas" data-i18n-alt="screenshots.items.perfil" loading="lazy" decoding="async" width="1440" height="1622">
+            <img class="galeria-captura" src="screenshots/pantalla-perfil.webp" alt="Perfil de usuario con pestañas de configuración." data-i18n-alt="screenshots.items.perfil.alt" loading="lazy" decoding="async" width="1440" height="1622">
+            <figcaption class="galeria-pie" data-i18n="screenshots.items.perfil.caption">Personaliza tu perfil</figcaption>
           </figure>
           <figure class="galeria-item">
-            <img class="galeria-captura" src="screenshots/pantalla-administracion.webp" alt="Gestión de usuarios para administradores" data-i18n-alt="screenshots.items.administracion" loading="lazy" decoding="async" width="1440" height="1002">
+            <img class="galeria-captura" src="screenshots/pantalla-administracion.webp" alt="Panel de gestión de usuarios reservado a administradores." data-i18n-alt="screenshots.items.administracion.alt" loading="lazy" decoding="async" width="1440" height="1002">
+            <figcaption class="galeria-pie" data-i18n="screenshots.items.administracion.caption">Administra usuarios</figcaption>
           </figure>
           <figure class="galeria-item">
-            <img class="galeria-captura" src="screenshots/pantalla-idiomas.webp" alt="Selector de idioma de la interfaz" data-i18n-alt="screenshots.items.idiomas" loading="lazy" decoding="async" width="1440" height="1300">
+            <img class="galeria-captura" src="screenshots/pantalla-idiomas.webp" alt="Selector del idioma de la interfaz." data-i18n-alt="screenshots.items.idiomas.alt" loading="lazy" decoding="async" width="1440" height="1300">
+            <figcaption class="galeria-pie" data-i18n="screenshots.items.idiomas.caption">Cambia el idioma</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <section id="requisitos" class="seccion">
+    <section id="casos-de-uso" class="seccion">
       <div class="contenedor">
-        <h2 class="seccion-titulo" data-i18n="requirements.title">Requisitos</h2>
-        <p class="seccion-subtitulo" data-i18n="requirements.subtitle">Para instalar y ejecutar la aplicación</p>
-        <ul class="lista-requisitos">
-          <li>Node.js versión 20 o superior</li>
-          <li>npm, yarn o pnpm como gestor de paquetes</li>
-          <li>Base de datos PostgreSQL (por ejemplo, Neon)</li>
-          <li>Cuenta de Vercel para el despliegue</li>
-        </ul>
+        <h2 class="seccion-titulo" data-i18n="useCases.title">¿Para qué puedes usar tu biblioteca?</h2>
+        <p class="seccion-subtitulo" data-i18n="useCases.subtitle">Piensa en las tareas que repites. Guarda aquí las instrucciones y cópialas en tu herramienta de IA cuando las necesites.</p>
+        <div class="rejilla-tarjetas">
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <h3 data-i18n="useCases.items.0.title">Responder a clientes</h3>
+            <p data-i18n="useCases.items.0.text">Guarda un prompt para explicar un presupuesto y otro para responder dudas sobre plazos.</p>
+          </article>
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <h3 data-i18n="useCases.items.1.title">Planificar publicaciones</h3>
+            <p data-i18n="useCases.items.1.text">Reúne por campaña los prompts que utilizas para pedir ideas, titulares y textos para redes.</p>
+          </article>
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>
+            <h3 data-i18n="useCases.items.2.title">Preparar reuniones</h3>
+            <p data-i18n="useCases.items.2.text">Ten a mano una instrucción para pedir a la IA que convierta tus notas en acuerdos y tareas pendientes.</p>
+          </article>
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1z"/><path d="M12 6v13"/></svg>
+            <h3 data-i18n="useCases.items.3.title">Estudiar por temas</h3>
+            <p data-i18n="useCases.items.3.text">Clasifica por asignatura los prompts que usas para pedir ejemplos, preguntas de repaso o explicaciones sencillas.</p>
+          </article>
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h9M8.5 3v2c0 4-2 7-5 9"/><path d="M5 10c1.5 2.5 4 4.5 7 5.5"/><path d="M13 20l4-10 4 10M14.5 17h5"/></svg>
+            <h3 data-i18n="useCases.items.4.title">Revisar traducciones</h3>
+            <p data-i18n="useCases.items.4.text">Separa por idioma tus instrucciones para revisar el tono, la terminología y los nombres propios.</p>
+          </article>
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="3" width="13" height="18" rx="2"/><path d="M4 7v12a2 2 0 002 2h9"/></svg>
+            <h3 data-i18n="useCases.items.5.title">Adaptar un mismo texto</h3>
+            <p data-i18n="useCases.items.5.text">Conserva dos variantes de un prompt para pedir una explicación técnica o una versión para principiantes.</p>
+          </article>
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+            <h3 data-i18n="useCases.items.6.title">Documentar código</h3>
+            <p data-i18n="useCases.items.6.text">Marca como favoritos los prompts que utilizas para pedir ejemplos de uso o explicaciones de funciones.</p>
+          </article>
+          <article class="tarjeta">
+            <svg class="tarjeta-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17" cy="8" r="3"/><path d="M14.5 14.5A5 5 0 0122 19"/></svg>
+            <h3 data-i18n="useCases.items.7.title">Unificar criterios de equipo</h3>
+            <p data-i18n="useCases.items.7.text">Comparte un prompt de revisión para que otros usuarios puedan consultar y copiar las mismas instrucciones.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="documentacion" class="seccion seccion-alternativa">
       <div class="contenedor">
         <h2 class="seccion-titulo" data-i18n="docs.title">Documentación</h2>
-        <p class="seccion-subtitulo" data-i18n="docs.subtitle">Manuales disponibles en el repositorio</p>
+        <p class="seccion-subtitulo" data-i18n="docs.subtitle">Elige la guía que necesitas. Ambos manuales se abren en GitHub.</p>
         <div class="rejilla-documentacion">
           <article class="tarjeta">
-            <h3 data-i18n="docs.userManual">Manual de usuario</h3>
-            <p data-i18n="docs.userManualText">Guía de uso completa de la aplicación, en español e inglés.</p>
-            <a class="enlace" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-de-usuario.md" target="_blank" rel="noopener">manual-de-usuario.md</a>
+            <h3 data-i18n="docs.userManual.title">Manual de usuario</h3>
+            <p data-i18n="docs.userManual.text">Aprende a crear, buscar, compartir y exportar prompts.</p>
+            <a class="enlace" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-de-usuario.md" target="_blank" rel="noopener" data-link="userManual" data-i18n="docs.userManual.link">Consultar el manual de usuario</a>
           </article>
           <article class="tarjeta">
-            <h3 data-i18n="docs.devManual">Manual del desarrollador e instalador</h3>
-            <p data-i18n="docs.devManualText">Guía técnica de instalación, configuración y despliegue.</p>
-            <a class="enlace" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-del-desarrollador.md" target="_blank" rel="noopener">manual-del-desarrollador.md</a>
+            <h3 data-i18n="docs.devManual.title">Manual de desarrollo e instalación</h3>
+            <p data-i18n="docs.devManual.text">Consulta cómo preparar el entorno, configurar la base de datos y desplegar la aplicación.</p>
+            <a class="enlace" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-del-desarrollador.md" target="_blank" rel="noopener" data-link="devManual" data-i18n="docs.devManual.link">Consultar la guía de instalación</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="requisitos" class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo" data-i18n="requirements.title">Requisitos de instalación</h2>
+        <p class="seccion-subtitulo" data-i18n="requirements.subtitle">Estos requisitos son para quien instala la aplicación. Si ya tienes acceso a una instalación, puedes usarla desde el navegador.</p>
+        <ul class="lista-requisitos">
+          <li data-i18n="requirements.items.0">Git para obtener el código del repositorio.</li>
+          <li data-i18n="requirements.items.1">Node.js 20 o superior según el proyecto. El manual utiliza npm como gestor de paquetes.</li>
+          <li data-i18n="requirements.items.2">Una base de datos PostgreSQL. La guía utiliza Neon.</li>
+          <li data-i18n="requirements.items.3">OpenSSL para generar el secreto de autenticación siguiendo el manual.</li>
+          <li data-i18n="requirements.items.4">Para el despliegue en Vercel, una cuenta con acceso al proyecto. Para el despliegue manual descrito en la guía, también la CLI de Vercel.</li>
+        </ul>
+        <div class="requisitos-acciones">
+          <a class="boton boton-primario" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-del-desarrollador.md" target="_blank" rel="noopener" data-link="devManual" data-i18n="requirements.cta">Ver instrucciones de instalación</a>
+        </div>
+        <div class="insignias-tecnicas badges" role="group" aria-label="Tecnologías utilizadas" data-i18n-aria-label="badges.techLabel">
+          <img src="https://img.shields.io/badge/Next.js-14-black" alt="Next.js 14" data-i18n-alt="badges.nextjs" height="20">
+          <img src="https://img.shields.io/badge/React-18-61dafb" alt="React 18" data-i18n-alt="badges.react" height="20">
+          <img src="https://img.shields.io/badge/TypeScript-5-3178c6" alt="TypeScript 5" data-i18n-alt="badges.typescript" height="20">
+          <img src="https://img.shields.io/badge/Prisma-5%20%7C%20PostgreSQL-2d3748" alt="Prisma 5 con PostgreSQL" data-i18n-alt="badges.prisma" height="20">
+          <img src="https://img.shields.io/badge/Node.js-20%2B-339933" alt="Node.js 20 o superior" data-i18n-alt="badges.node" height="20">
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas" class="seccion seccion-alternativa">
+      <div class="contenedor">
+        <h2 class="seccion-titulo" data-i18n="faq.title">Preguntas frecuentes</h2>
+        <div class="lista-preguntas">
+          <article class="pregunta">
+            <h3 data-i18n="faq.items.0.question">¿Dónde se utiliza el prompt?</h3>
+            <p data-i18n="faq.items.0.answer">En la biblioteca guardas y copias el texto. Después lo pegas en la herramienta de IA que quieras utilizar.</p>
+          </article>
+          <article class="pregunta">
+            <h3 data-i18n="faq.items.1.question">¿Necesito instalar algo en mi ordenador?</h3>
+            <p><span data-i18n="faq.items.1.answerBefore">Si tienes acceso a una instalación de la aplicación, puedes entrar desde el navegador. Para instalar tu propia copia, consulta la </span><a class="enlace-en-linea" href="https://github.com/paginaviva/prompt-library/blob/main/manuales/manual-del-desarrollador.md" target="_blank" rel="noopener" data-link="devManual" data-i18n="faq.items.1.answerLink">guía de instalación</a><span data-i18n="faq.items.1.answerAfter">.</span></p>
+          </article>
+          <article class="pregunta">
+            <h3 data-i18n="faq.items.2.question">¿Pueden otras personas modificar mis prompts compartidos?</h3>
+            <p data-i18n="faq.items.2.answer">Otros usuarios pueden leer y copiar los prompts que compartes. La vista compartida es de solo lectura.</p>
+          </article>
+          <article class="pregunta">
+            <h3 data-i18n="faq.items.3.question">¿Puedo importar cualquier archivo JSON?</h3>
+            <p data-i18n="faq.items.3.answer">Solo se admiten archivos JSON exportados desde esta aplicación. La exportación incluye prompts, categorías y etiquetas.</p>
+          </article>
+          <article class="pregunta">
+            <h3 data-i18n="faq.items.4.question">¿Qué cuenta como uso?</h3>
+            <p data-i18n="faq.items.4.answer">Al copiar un prompt se actualizan el contador y la fecha del último uso. Esa cifra no indica cuántas respuestas ha generado una IA.</p>
           </article>
         </div>
       </div>
@@ -179,13 +307,17 @@
 
     <section id="creditos" class="seccion">
       <div class="contenedor">
-        <h2 class="seccion-titulo" data-i18n="github.title">GitHub</h2>
-        <p class="seccion-subtitulo" data-i18n="github.subtitle">Repositorio del proyecto y código fuente</p>
+        <h2 class="seccion-titulo" data-i18n="credits.title">Código fuente en GitHub</h2>
         <div class="github-card">
-          <a class="boton boton-primario" href="https://github.com/paginaviva/prompt-library" target="_blank" rel="noopener" data-i18n="github.cta">Ver repositorio en GitHub</a>
+          <p class="credito-firma">
+            <span data-i18n="credits.signaturePrefix">Esta versión de Biblioteca de Prompts es un desarrollo de </span><a class="firma-enlace" href="https://paginaviva.net/" target="_blank" rel="noopener" data-link="site"><img class="firma-simbolo" src="assets/marcas/paginaviva.webp" alt="" width="128" height="128"><strong data-i18n="credits.brand">PáginaVIVA</strong></a><span data-i18n="credits.signatureSuffix">.</span>
+          </p>
+          <p>
+            <span data-i18n="credits.availabilityPrefix">El código fuente está disponible en GitHub bajo la </span><a class="enlace-en-linea" href="https://github.com/paginaviva/prompt-library/blob/main/LICENSE" target="_blank" rel="noopener" data-link="license" data-i18n="credits.licenseLink">licencia MIT</a><span data-i18n="credits.availabilitySuffix">.</span>
+          </p>
+          <a class="boton boton-primario" href="https://github.com/paginaviva/prompt-library" target="_blank" rel="noopener" data-link="repo" data-i18n="credits.cta">Ver repositorio en GitHub</a>
           <p class="github-credit">
-            <span data-i18n="github.originPrefix">Clon del proyecto original:</span>
-            <a href="https://github.com/YellowBerry007/prompt-database" target="_blank" rel="noopener">YellowBerry007/prompt-database</a>
+            <span data-i18n="credits.originPrefix">Proyecto basado en </span><a href="https://github.com/YellowBerry007/prompt-database" target="_blank" rel="noopener" data-link="origin" data-i18n="credits.originProject">YellowBerry007/prompt-database</a><span data-i18n="credits.originSuffix">, creado por Berry @ Yellowgrape.</span>
           </p>
         </div>
       </div>
@@ -194,9 +326,9 @@
 
   <footer class="pie">
     <div class="contenedor pie-interior">
-      <span class="pie-texto">© 2026 PáginaVIVA</span>
-      <span class="pie-texto" data-i18n="footer.license">Licencia MIT</span>
-      <span class="pie-texto" data-i18n="footer.rights">Código original: derechos reservados a su autor.</span>
+      <span class="pie-texto"><span data-i18n="footer.copyright">© 2026</span> <a class="pie-enlace" href="https://paginaviva.net/" target="_blank" rel="noopener" data-link="site" data-i18n="footer.brand">PáginaVIVA</a></span>
+      <span class="pie-texto"><a class="pie-enlace" href="https://github.com/paginaviva/prompt-library/blob/main/LICENSE" target="_blank" rel="noopener" data-link="license" data-i18n="footer.license">Licencia MIT</a> · <a class="pie-enlace" href="https://paginaviva.net/paginaviva-contacto-direccion-telefono-horario-redes-sociales/index.html" target="_blank" rel="noopener" data-link="contact" data-i18n="footer.contact">Contacto</a> · <a class="pie-enlace" href="https://github.com/paginaviva/prompt-library/releases" target="_blank" rel="noopener" data-link="releases" data-i18n="footer.releases">Historial de versiones</a></span>
+      <span class="pie-texto"><span data-i18n="footer.authorityPrefix">El código original conserva los derechos de su autor, </span><a class="pie-enlace" href="https://github.com/YellowBerry007/prompt-database" target="_blank" rel="noopener" data-link="origin" data-i18n="footer.authorLink">Berry @ Yellowgrape</a><span data-i18n="footer.authoritySuffix">.</span></span>
     </div>
   </footer>
 
