@@ -236,7 +236,7 @@ El repositorio contiene, como mínimo, las siguientes ramas:
 
 | Rama | Propósito |
 |---|---|
-| `main` | Rama de producción. Tras el cambio de versión (cutover) documentado en `docs/planning/main-version-2-cutover.md`, toda la funcionalidad se integra aquí y desde aquí se despliega. |
+| `main` | Rama de producción. Tras el cambio de versión (cutover) documentado en `docs/archive/planning/main-version-2-cutover.md`, toda la funcionalidad se integra aquí y desde aquí se despliega. |
 | `version-2` | Rama histórica de la versión anterior. No se utiliza para el desarrollo actual. |
 
 Puede ver las ramas locales y remotas con:
@@ -624,11 +624,11 @@ npm run test:watch
 
 ### 8.2 Estado verificado del conjunto de pruebas
 
-Última medición verificada el 26 de diciembre de 2026:
+Última medición verificada el 27 de diciembre de 2026:
 
-- **441 pruebas en 49 suites**, todas superadas; incluye las pruebas de versión (`tests/unit/version.test.ts` y `tests/api/version.test.ts`), de favoritos (`tests/api/prompts-[id]-favorite.test.ts`) y de modos, orden y paginación (`tests/unit/view-mode.test.ts`, `tests/unit/prompt-pagination.test.ts`).
-- Cobertura: líneas **80,45 %**, funciones **67,65 %**, sentencias **78,82 %** y ramas **68,86 %**.
-- El umbral de cobertura está fijado en `jest.config.js`: líneas 75, funciones 60, sentencias 72 y ramas 60. **Si una medición queda por debajo de estos umbrales, el conjunto de pruebas falla**, de modo que la cobertura no puede degradarse sin que se note. La medición del 26 de diciembre de 2026 supera todos los umbrales.
+- **501 pruebas en 60 suites**, todas superadas; incluye las pruebas de versión, favoritos, modos, orden, paginación, MCP y la regresión de conservación de relaciones N:M en actualizaciones parciales (`tests/unit/prompt-domain.test.ts`, `tests/api/prompts.test.ts`).
+- Cobertura: líneas **81,89 %**, funciones **71,19 %**, sentencias **79,99 %** y ramas **69,76 %**.
+- El umbral de cobertura está fijado en `jest.config.js`: líneas 75, funciones 60, sentencias 72 y ramas 60. **Si una medición queda por debajo de estos umbrales, el conjunto de pruebas falla**, de modo que la cobertura no puede degradarse sin que se note. La medición del 27 de diciembre de 2026 (tras la corrección `2.1.1`) supera todos los umbrales.
 
 ### 8.3 Medición de la cobertura
 
@@ -895,7 +895,7 @@ La versión de la aplicación se define en `package.json` (`version`) como fuent
 - Al incrementar un componente, los componentes inferiores se reinician a `0`.
 - Las versiones preliminares con sufijo `-rc.N` solo se admiten como candidatas a publicación cuando el líder lo pida; las versiones publicadas usan tres componentes numéricos.
 
-**Etiquetas**: se crea una etiqueta anotada `vX.Y.Z` solo para versiones publicadas, es decir, validadas y desplegadas en producción; los commits intermedios de Patch no se etiquetan. La etiqueta se conserva en local y se publica en el remoto. `v2.0.0` etiqueta el estado actual tras validar los cambios de su sprint sobre el commit de referencia.
+**Etiquetas**: se crea una etiqueta anotada `vX.Y.Z` solo para versiones publicadas, es decir, validadas y desplegadas en producción; los commits intermedios de Patch no se etiquetan. La etiqueta se conserva en local y se publica en el remoto. La etiqueta publicada vigente es `v2.1.1` (commit `7ae35f1`); `v2.0.0` se conserva como etiqueta histórica en `7ea5a10`.
 
 **Procedimiento de publicación**:
 
@@ -913,6 +913,7 @@ En el sitio web la versión se deriva de las etiquetas publicadas de GitHub medi
 ### 9.12 Integración MCP, permisos por usuario y compatibilidad con Vercel Hobby
 
 - **Ruta MCP**: `/api/mcp` con Streamable HTTP, `mcp-handler` 2.6.0, runtime Node.js y estado stateless (sin Redis ni HTTP+SSE antiguo). Herramientas: `create_prompt`, `search_prompts`, `get_prompt`, `update_prompt`, `delete_prompt` y `list_taxonomies`. El detalle de la API está en `docs/reference/api-endpoints.md` y la guía de despliegue en `docs/guide/deployment.md` (sección 12).
+- **Actualización parcial**: en `PUT /api/prompts/[id]` y `update_prompt`, cada grupo de relaciones N:M se reemplaza solo si su campo está presente; los campos omitidos conservan las relaciones existentes y una lista vacía o `categoryId: null` las limpia (versión `2.1.1`).
 - **Autenticación**: `Authorization: Bearer <token>` y cabecera `X-MCP-Email` con el correo de la cuenta administradora. Sin sesión ni cookies. El token se genera, cambia, habilita, deshabilita y revoca en la pestaña MCP del perfil del administrador; se guarda como hash SHA-256 y su valor se muestra una sola vez. No tiene caducidad automática. El correo queda vinculado al token y debe pertenecer a una cuenta administradora activa.
 - **Permisos por usuario**: en la pestaña Usuarios el administrador activa o desactiva el uso de MCP y de API REST para cada cuenta. La interfaz web consume rutas REST, por lo que desactivar el API REST a un usuario limita las operaciones de la interfaz que dependen de ellas hasta volver a activarlo. Un administrador no puede quitarse a sí mismo el permiso de API REST.
 - **Limitación de peticiones**: en PostgreSQL, por token y por dirección IP, con dos ventanas simultáneas: 80 peticiones por minuto y 300 por 5 minutos. Valores configurables en `MCP_RATE_LIMIT_WINDOW_1_SECONDS`, `MCP_RATE_LIMIT_MAX_1`, `MCP_RATE_LIMIT_WINDOW_2_SECONDS` y `MCP_RATE_LIMIT_MAX_2`.

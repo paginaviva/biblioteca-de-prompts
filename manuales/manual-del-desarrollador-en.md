@@ -236,7 +236,7 @@ The repository contains, at least, the following branches:
 
 | Branch | Purpose |
 |---|---|
-| `main` | Production branch. After the cutover documented in `docs/planning/main-version-2-cutover.md`, all functionality is integrated here and deployed from here. |
+| `main` | Production branch. After the cutover documented in `docs/archive/planning/main-version-2-cutover.md`, all functionality is integrated here and deployed from here. |
 | `version-2` | Historical branch of the previous version. It is not used for current development. |
 
 You can view the local and remote branches with:
@@ -626,11 +626,11 @@ npm run test:watch
 
 ### 8.2 Verified state of the test suite
 
-Last measurement verified on 26 December 2026:
+Last measurement verified on 27 December 2026:
 
-- **441 tests in 49 suites**, all passing; includes the version tests (`tests/unit/version.test.ts` and `tests/api/version.test.ts`), the favourites tests (`tests/api/prompts-[id]-favorite.test.ts`) and the view mode, order and pagination tests (`tests/unit/view-mode.test.ts`, `tests/unit/prompt-pagination.test.ts`).
-- Coverage: lines **80.45%**, functions **67.65%**, statements **78.82%** and branches **68.86%**.
-- The coverage threshold is set in `jest.config.js`: 75 lines, 60 functions, 72 statements and 60 branches. **If a measurement falls below these thresholds, the test suite fails**, so coverage cannot degrade unnoticed. The 26 December 2026 measurement exceeds all thresholds.
+- **501 tests in 60 suites**, all passing; includes the version, favourites, view mode, order, pagination, MCP and the regression tests for preserving N:M relations in partial updates (`tests/unit/prompt-domain.test.ts`, `tests/api/prompts.test.ts`).
+- Coverage: lines **81.89%**, functions **71.19%**, statements **79.99%** and branches **69.76%**.
+- The coverage threshold is set in `jest.config.js`: 75 lines, 60 functions, 72 statements and 60 branches. **If a measurement falls below these thresholds, the test suite fails**, so coverage cannot degrade unnoticed. The 27 December 2026 measurement (after the `2.1.1` fix) exceeds all thresholds.
 
 ### 8.3 Measuring coverage
 
@@ -897,7 +897,7 @@ The application version is defined in `package.json` (`version`) as the single s
 - When a component is incremented, the lower components reset to `0`.
 - Preliminary versions with the `-rc.N` suffix are only allowed as release candidates when the leader requests them; published versions use three numeric components.
 
-**Tags**: an annotated tag `vX.Y.Z` is created only for published versions, that is, versions validated and deployed to production; intermediate Patch commits are not tagged. The tag is kept locally and published to the remote. `v2.0.0` tags the current state after validating its sprint changes on the reference commit.
+**Tags**: an annotated tag `vX.Y.Z` is created only for published versions, that is, versions validated and deployed to production; intermediate Patch commits are not tagged. The tag is kept locally and published to the remote. The current published tag is `v2.1.1` (commit `7ae35f1`); `v2.0.0` is kept as a historical tag at `7ea5a10`.
 
 **Publishing procedure**:
 
@@ -915,6 +915,7 @@ On the website the version is derived from the published GitHub tags through the
 ### 9.12 MCP integration, per-user permissions and Vercel Hobby compatibility
 
 - **MCP route**: `/api/mcp` over Streamable HTTP, `mcp-handler` 2.6.0, Node.js runtime and stateless operation (no Redis or legacy HTTP+SSE). Tools: `create_prompt`, `search_prompts`, `get_prompt`, `update_prompt`, `delete_prompt` and `list_taxonomies`. The API details are in `docs/reference/api-endpoints.md` and the deployment guide in `docs/guide/deployment.md` (section 12).
+- **Partial updates**: in `PUT /api/prompts/[id]` and `update_prompt`, each N:M relation group is replaced only when its field is present; omitted fields preserve existing relations and an empty array or `categoryId: null` clears them (`2.1.1`).
 - **Authentication**: `Authorization: Bearer <token>` and the `X-MCP-Email` header with the administrator account email. No session or cookies. The token is generated, rotated, enabled, disabled and revoked in the administrator's MCP profile tab; it is stored as a SHA-256 hash and its value is shown only once. It has no automatic expiry. The email is bound to the token and must belong to an active administrator account.
 - **Per-user permissions**: in the Users tab the administrator enables or disables MCP and REST API usage for each account. The web interface consumes REST routes, so disabling REST API access for a user limits the interface operations that depend on them until it is enabled again. An administrator cannot remove their own REST API access.
 - **Rate limiting**: in PostgreSQL, per token and per IP address, with two simultaneous windows: 80 requests per minute and 300 per 5 minutes. Values are configurable in `MCP_RATE_LIMIT_WINDOW_1_SECONDS`, `MCP_RATE_LIMIT_MAX_1`, `MCP_RATE_LIMIT_WINDOW_2_SECONDS` and `MCP_RATE_LIMIT_MAX_2`.

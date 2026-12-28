@@ -49,13 +49,17 @@ La aplicación permite crear, editar y eliminar instrucciones, organizarlas con 
 - Seguimiento de uso (contador de usos y fecha del último uso)
 - Copiado al portapapeles con un clic
 - Duplicar instrucciones
-- Marcar como favoritas
+- Marcar como favoritas con una estrella al inicio del título en las vistas Lista y Más usados
 - Exportar e importar en formato JSON
 - Autenticación de usuarios con NextAuth
 - Aislamiento de instrucciones por usuario
-- Perfil de usuario con pestañas (cuenta, escritorio, usuarios)
+- Perfil de usuario con pestañas (cuenta, escritorio, usuarios y MCP para administradores)
 - Gestión de usuarios para el rol administrador
 - Instrucciones compartidas entre usuarios (vista de solo lectura)
+- Modo Más usados y paginación configurable (de 10 a 50 mensajes por página)
+- Servidor MCP remoto con herramientas para crear, buscar, consultar, editar y eliminar prompts y listar taxonomías
+- Token general de acceso MCP gestionado desde la administración; se muestra una vez y se guarda como hash
+- Permisos por usuario para activar o desactivar el uso de MCP y de API REST
 - Interfaz multilingüe con selector de idioma (español e inglés)
 - Interfaz moderna con TailwindCSS y shadcn/ui
 
@@ -104,7 +108,8 @@ Las capturas muestran la interfaz de la aplicación en inglés y se reutilizan e
 - **Base de datos**: PostgreSQL
 - **Mapeo objeto-relacional**: Prisma
 - **Autenticación**: NextAuth
-- **Validación**: Zod
+- **Validación**: Zod 4
+- **MCP**: mcp-handler y @modelcontextprotocol/server (Streamable HTTP)
 - **Pruebas**: Jest
 - **Traducciones**: next-intl
 

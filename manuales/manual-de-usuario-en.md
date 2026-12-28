@@ -325,6 +325,7 @@ graph TD
 | Account | Personal data, language, change name and change password |
 | Dashboard | Interface preferences |
 | Users | User management; visible only to the administrator role (see Part 8) |
+| MCP | MCP token management and usage statistics; visible only to the administrator role (see Part 8) |
 
 ### 7.3 «Account» tab
 
@@ -373,7 +374,22 @@ graph TD
 | Activate | Restores access; all sessions are restored |
 | Delete user | Permanently deletes the account and all its prompts; the action cannot be undone |
 
-### 8.3 Protection rules
+### 8.3 MCP and REST API permissions
+
+- In user management, each account shows whether MCP and REST API access are enabled or disabled.
+- The administrator can enable or disable both permissions when creating or editing a user.
+- Disabling REST API access prevents the interface operations that depend on REST routes until it is enabled again.
+- The administrator cannot disable their own REST API access.
+
+### 8.4 MCP tab
+
+- The administrator has an «MCP» tab in their profile to manage the general access token for the MCP server.
+- The indicated email must belong to an active administrator account.
+- The token is generated, rotated, enabled, disabled and revoked from this tab; the full value is shown only once and cannot be recovered afterwards.
+- The tab shows MCP usage statistics by tool and user.
+- Each MCP request is authenticated with `Authorization: Bearer <token>` and the `X-MCP-Email` header carrying the email bound to the token.
+
+### 8.5 Protection rules
 
 - Your own account cannot be deleted.
 - Your own account cannot be deactivated.

@@ -51,13 +51,17 @@ The application lets you create, edit, and delete prompts, organize them with hi
 - Usage tracking (usage counter and last used date)
 - One-click copy to clipboard
 - Duplicate prompts
-- Mark as favorite
+- Mark as favorite with a star at the start of the title in List and Most Used views
 - Export and import in JSON format
 - User authentication with NextAuth
 - Per-user prompt isolation
-- User profile with tabs (account, dashboard, users)
+- User profile with tabs (account, dashboard, users, MCP for administrators)
 - User management for the admin role
 - Prompts shared between users (read-only view)
+- Most Used mode and configurable pagination (10 to 50 prompts per page)
+- Remote MCP server with tools to create, search, read, update and delete prompts and list taxonomies
+- General MCP access token managed from the administration area; token shown once and stored as a hash
+- Per-user permissions to enable or disable MCP and REST API usage
 - Multilingual interface with language selector (Spanish and English)
 - Modern interface with TailwindCSS and shadcn/ui
 
@@ -106,7 +110,8 @@ The screenshots show the application interface in English and are reused in the 
 - **Database**: PostgreSQL
 - **Object-relational mapping**: Prisma
 - **Authentication**: NextAuth
-- **Validation**: Zod
+- **Validation**: Zod 4
+- **MCP**: mcp-handler and @modelcontextprotocol/server (Streamable HTTP)
 - **Testing**: Jest
 - **Translations**: next-intl
 

@@ -325,6 +325,7 @@ graph TD
 | Cuenta | Datos personales, idioma, cambio de nombre y cambio de contraseña |
 | Escritorio | Preferencias de la interfaz |
 | Usuarios | Gestión de usuarios; visible únicamente para el rol administrador (véase la Parte 8) |
+| MCP | Gestión del token MCP y estadísticas de uso; visible únicamente para el rol administrador (véase la Parte 8) |
 
 ### 7.3 Pestaña «Cuenta»
 
@@ -373,7 +374,22 @@ graph TD
 | Activar | Restaura el acceso; se restauran todas las sesiones |
 | Eliminar usuario | Elimina permanentemente la cuenta y todos sus mensajes; la acción no se puede deshacer |
 
-### 8.3 Reglas de protección
+### 8.3 Permisos MCP y API REST
+
+- En la gestión de usuarios, cada cuenta muestra si tiene activados o desactivados el acceso a MCP y a la API REST.
+- El administrador puede activar o desactivar ambos permisos al crear o editar un usuario.
+- Desactivar la API REST impide las operaciones de la interfaz que dependen de las rutas REST hasta volver a activarla.
+- El administrador no puede desactivar su propio acceso a la API REST.
+
+### 8.4 Pestaña MCP
+
+- El administrador dispone de la pestaña «MCP» en su perfil para gestionar el token general de acceso al servidor MCP.
+- El correo indicado debe pertenecer a una cuenta administradora activa.
+- El token se genera, cambia, habilita, deshabilita y revoca desde esta pestaña; el valor completo se muestra una sola vez y no se puede recuperar después.
+- La pestaña muestra las estadísticas de uso del MCP por herramienta y usuario.
+- Cada petición MCP se autentica con `Authorization: Bearer <token>` y la cabecera `X-MCP-Email` con el correo vinculado al token.
+
+### 8.5 Reglas de protección
 
 - No se puede eliminar la propia cuenta.
 - No se puede desactivar la propia cuenta.
