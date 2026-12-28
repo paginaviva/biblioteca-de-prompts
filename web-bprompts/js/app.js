@@ -12,6 +12,10 @@
 
   var currentLanguage = DEFAULT_LANGUAGE
   var translations = {}
+  var galleryEntries = []
+  var galleryIndex = 0
+  var galleryTrigger = null
+  var galleryZoomed = false
 
   function readStoredLanguage() {
     try {
@@ -111,6 +115,197 @@
     }
   }
 
+  function collectGalleryEntries() {
+    var buttons = document.querySelectorAll(".galeria-disparador")
+    var entries = []
+    for (var i = 0; i < buttons.length; i += 1) {
+      var button = buttons[i]
+      var img = button.querySelector("img")
+      var figure = button.closest("figure")
+      var caption = figure ? figure.querySelector(".galeria-pie") : null
+      entries.push({
+        button: button,
+        img: img,
+        caption: caption,
+        src: img ? img.getAttribute("src") : null,
+      })
+    }
+    return entries
+  }
+
+  function refreshGalleryLabels() {
+    var template = getValue("gallery.enlarge")
+    for (var i = 0; i < galleryEntries.length; i += 1) {
+      var entry = galleryEntries[i]
+      var caption = entry.caption ? entry.caption.textContent : ""
+      if (typeof template === "string" && template) {
+        entry.button.setAttribute("aria-label", formatTemplate(template, { caption: caption }))
+      }
+    }
+  }
+
+  function updateViewer() {
+    var visorTitulo = document.getElementById("visor-titulo")
+    var visorImagen = document.getElementById("visor-imagen")
+    var visorPosicion = document.getElementById("visor-posicion")
+    var visorZoom = document.getElementById("visor-zoom")
+    var entry = galleryEntries[galleryIndex]
+    if (!entry || !visorTitulo || !visorImagen || !visorPosicion || !visorZoom) {
+      return
+    }
+
+    var caption = entry.caption ? entry.caption.textContent : ""
+    var headingTemplate = getValue("gallery.viewerHeading") || "{caption}"
+    visorTitulo.textContent = formatTemplate(headingTemplate, { caption: caption })
+    visorImagen.src = entry.src
+    visorImagen.alt = entry.img && entry.img.alt ? entry.img.alt : ""
+    visorImagen.classList.toggle("ampliada", galleryZoomed)
+
+    var positionTemplate = getValue("gallery.position") || "{current} / {total}"
+    visorPosicion.textContent = formatTemplate(positionTemplate, {
+      current: galleryIndex + 1,
+      total: galleryEntries.length,
+    })
+
+    var zoomLabel = getValue(galleryZoomed ? "gallery.zoomOut" : "gallery.zoomIn")
+    if (typeof zoomLabel === "string" && zoomLabel) {
+      visorZoom.textContent = zoomLabel
+      visorZoom.setAttribute("aria-label", zoomLabel)
+    }
+    visorZoom.setAttribute("aria-pressed", String(galleryZoomed))
+  }
+
+  function openViewer(index, trigger) {
+    var visor = document.getElementById("visor-capturas")
+    if (!visor || !galleryEntries.length) {
+      return
+    }
+    galleryIndex = index
+    galleryTrigger = trigger || null
+    galleryZoomed = false
+    updateViewer()
+    if (typeof visor.showModal === "function") {
+      if (!visor.open) {
+        visor.showModal()
+      }
+    } else {
+      visor.setAttribute("open", "")
+    }
+    document.body.style.overflow = "hidden"
+    var closeButton = document.getElementById("visor-cerrar")
+    if (closeButton) {
+      closeButton.focus()
+    }
+  }
+
+  function handleViewerClosed() {
+    galleryZoomed = false
+    document.body.style.overflow = ""
+    if (galleryTrigger && typeof galleryTrigger.focus === "function") {
+      galleryTrigger.focus()
+    }
+    galleryTrigger = null
+  }
+
+  function closeViewer() {
+    var visor = document.getElementById("visor-capturas")
+    if (!visor) {
+      return
+    }
+    if (typeof visor.close === "function" && visor.open) {
+      visor.close()
+    } else {
+      visor.removeAttribute("open")
+      handleViewerClosed()
+    }
+  }
+
+  function moveGallery(delta) {
+    if (!galleryEntries.length) {
+      return
+    }
+    galleryIndex = (galleryIndex + delta + galleryEntries.length) % galleryEntries.length
+    galleryZoomed = false
+    updateViewer()
+    var marco = document.getElementById("visor-marco")
+    if (marco) {
+      marco.scrollTop = 0
+      marco.scrollLeft = 0
+    }
+  }
+
+  function toggleGalleryZoom() {
+    galleryZoomed = !galleryZoomed
+    updateViewer()
+    var marco = document.getElementById("visor-marco")
+    if (marco) {
+      marco.scrollTop = 0
+      marco.scrollLeft = 0
+    }
+  }
+
+  function setupGallery() {
+    galleryEntries = collectGalleryEntries()
+    var visor = document.getElementById("visor-capturas")
+    if (!galleryEntries.length || !visor) {
+      return
+    }
+
+    for (var i = 0; i < galleryEntries.length; i += 1) {
+      (function (index, button) {
+        button.addEventListener("click", function () {
+          openViewer(index, button)
+        })
+      })(i, galleryEntries[i].button)
+    }
+
+    var closeButton = document.getElementById("visor-cerrar")
+    if (closeButton) {
+      closeButton.addEventListener("click", closeViewer)
+    }
+    var previousButton = document.getElementById("visor-anterior")
+    if (previousButton) {
+      previousButton.addEventListener("click", function () {
+        moveGallery(-1)
+      })
+    }
+    var nextButton = document.getElementById("visor-siguiente")
+    if (nextButton) {
+      nextButton.addEventListener("click", function () {
+        moveGallery(1)
+      })
+    }
+    var zoomButton = document.getElementById("visor-zoom")
+    if (zoomButton) {
+      zoomButton.addEventListener("click", toggleGalleryZoom)
+    }
+    var visorImagen = document.getElementById("visor-imagen")
+    if (visorImagen) {
+      visorImagen.addEventListener("click", toggleGalleryZoom)
+    }
+
+    visor.addEventListener("close", handleViewerClosed)
+    visor.addEventListener("click", function (event) {
+      if (event.target === visor) {
+        closeViewer()
+      }
+    })
+    visor.addEventListener("keydown", function (event) {
+      if (!visor.open) {
+        return
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault()
+        moveGallery(-1)
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault()
+        moveGallery(1)
+      }
+    })
+
+    refreshGalleryLabels()
+  }
+
   function applyTranslations() {
     var elements = document.querySelectorAll("[data-i18n]")
     for (var i = 0; i < elements.length; i += 1) {
@@ -139,6 +334,12 @@
     applyLinks()
     updateLanguageSwitcher()
     updateMenuLabel()
+    refreshGalleryLabels()
+
+    var visor = document.getElementById("visor-capturas")
+    if (visor && visor.open) {
+      updateViewer()
+    }
   }
 
   function setupLanguageSwitcher() {
@@ -270,5 +471,6 @@
   setupLanguageSwitcher()
   setupMenu()
   setupActiveSection()
+  setupGallery()
   applyLanguage(initialLanguage)
 })()
