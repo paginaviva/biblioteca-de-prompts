@@ -69,12 +69,18 @@ docs/
 **/*copias-seguridad/
 
 # ── HERRAMIENTAS / CACHÉ ────────────────────────────────────────────────────
-# OpenCode / OAC: sesiones temporales de trabajo
-# Solo el conocimiento e inteligencia del proyecto (sistema de contextos) se versiona
-.opencode/*
-!.opencode/context/
+# OpenCode / OAC: material interno de trabajo (no se versiona)
+.opencode/
 .tmp/
 session-*
+.swc/
+
+# ── MATERIAL INTERNO DEL PROYECTO ───────────────────────────────────────────
+AGENTS.md
+bitacora-desarrollo/
+2026-*-estado/
+veracidad-idioma-abreviaciones.txt
+.vercelignore
 
 # ── DIRECTORIOS TEMPORALES ──────────────────────────────────────────────────
 temp/

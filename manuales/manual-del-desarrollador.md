@@ -88,7 +88,7 @@ La aplicación sigue el modelo de renderizado del servidor de Next.js con App Ro
 Notas verificadas:
 
 - `package.json` no declara el campo `engines`. El requisito de Node.js proviene del archivo `README.md`, que indica «Node.js 20 or higher» (Node.js 20 o superior).
-- El entorno de desarrollo verificado en el que se redactó este manual ejecuta Node.js `v24.14.0` y npm `11.9.0`. La guía de despliegue del repositorio (`docs/guide/deployment.md`) recomienda seleccionar Node.js 24.x (o la versión estable más reciente) en la configuración del proyecto de Vercel.
+- El entorno de desarrollo verificado en el que se redactó este manual ejecuta Node.js `v24.14.0` y npm `11.9.0`. Este manual recomienda seleccionar Node.js 24.x (o la versión estable más reciente) en la configuración del proyecto de Vercel.
 - `next.config.js` declara `output: "standalone"`, `reactStrictMode: true` y un límite de tamaño de cuerpo para Server Actions de 2 MB (`experimental.serverActions.bodySizeLimit: "2mb"`).
 
 ### 1.5 Estructura de directorios (verificada en el repositorio)
@@ -143,14 +143,7 @@ prompt-library/
 
 ### 1.7 Sobre el archivo README.md del repositorio
 
-El archivo `README.md` conserva contenido del proyecto original y **no debe tomarse como referencia fiable** para este proyecto. Entre los desajustes verificados se encuentran:
-
-- Menciona un archivo `docs/index.md` que no existe en el repositorio (existe `docs/README.md` en su lugar).
-- Menciona `DOCKER.md` y `DEPLOYMENT.md`, archivos que no existen.
-- Describe una base de datos SQLite local (`file:./dev.db`), un flujo que contradice el aviso de `.env.example` sobre la inexistencia de entorno local.
-- Contiene un fragmento de documentación en neerlandés en la sección de Docker.
-
-Este manual, en cambio, se redactó verificando el código real del repositorio.
+El archivo `README.md` es la documentación pública principal del proyecto y se mantiene actualizado con la versión, las características, las capturas y los requisitos. Este manual amplía la información técnica y operativa verificada contra el código del repositorio.
 
 ---
 
@@ -185,7 +178,7 @@ git --version
 ### 2.4 Cuenta de Vercel con acceso al proyecto
 
 - Una cuenta en <https://vercel.com>.
-- Acceso al proyecto `prompt-database` (este es el nombre que conserva el proyecto en Vercel), bajo el equipo del usuario `omagallanes`.
+- Acceso al proyecto `prompt-database` (este es el nombre que conserva el proyecto en Vercel), bajo la cuenta propietaria del proyecto en Vercel.
 - Rol mínimo necesario: **Developer** (desarrollador) o superior dentro del equipo.
 
 ### 2.5 Base de datos PostgreSQL (Neon.tech)
@@ -207,7 +200,7 @@ Compruebe la instalación:
 vercel --version
 ```
 
-> **Nota verificada**: la guía interna del proyecto (`docs/guide/deployment.md`) documenta el uso de la **Vercel CLI 56.x**. Versiones muy distintas pueden cambiar comandos o parámetros. Si el comportamiento difiere del descrito en este manual, consulte la documentación oficial de Vercel.
+> **Nota verificada**: este proyecto se verificó con la **Vercel CLI 56.x**. Versiones muy distintas pueden cambiar comandos o parámetros. Si el comportamiento difiere del descrito en este manual, consulte la documentación oficial de Vercel.
 
 ### 2.7 Utilidad openssl
 
@@ -238,7 +231,7 @@ El repositorio contiene, como mínimo, las siguientes ramas:
 
 | Rama | Propósito |
 |---|---|
-| `main` | Rama de producción. Tras el cambio de versión (cutover) documentado en `docs/archive/planning/main-version-2-cutover.md`, toda la funcionalidad se integra aquí y desde aquí se despliega. |
+| `main` | Rama de producción. Tras el cambio de versión histórica del proyecto, toda la funcionalidad se integra aquí y desde aquí se despliega. |
 | `version-2` | Rama histórica de la versión anterior. No se utiliza para el desarrollo actual. |
 
 Puede ver las ramas locales y remotas con:
@@ -265,7 +258,7 @@ npm --version
 - El archivo `.env` que pueda existir en un clon de trabajo **no se versiona** (está en `.gitignore`) y contiene tokens reales. No lo comparta ni lo suba a Git.
 - El directorio `.vercel/` tampoco se versiona; contiene la vinculación local con el proyecto de Vercel (Parte 9).
 - El directorio `prisma/migrations/` **no existe en el repositorio** y está excluido por `.gitignore` (línea 41). Las migraciones se regeneran localmente (Parte 6).
-- El directorio `docs/` está excluido del control de versiones según `.gitignore` (línea 45), aunque en la práctica algunos archivos de `docs/` sí están presentes en el repositorio; trate su contenido como documentación interna no oficial.
+- El directorio `docs/` no se versiona en el repositorio público; la documentación pública son el `README.md`, el `README-ES.md` y los manuales del directorio `manuales/`.
 - Rutas con paréntesis como `app/(app)/prompts/page.tsx` deben pasarse **siempre entre comillas** a los comandos de Git; sin comillas, la terminal interpreta los paréntesis como sintaxis de la propia terminal (véase el error conocido número 13 de la Parte 10).
 
 ---
@@ -337,7 +330,7 @@ A continuación se explica cada variable que aparece en `.env.example`, más las
 | `DATABASE_URL` | Cadena de conexión de PostgreSQL con *pooling* (agrupación de conexiones). La usa Prisma en tiempo de ejecución. Formato: `postgresql://usuario:contrasena@host-pooler.región.neon.tech/nombre_bd?sslmode=require` | Panel de Neon.tech → Connection Details → pooled connection |
 | `DATABASE_URL_UNPOOLED` | Cadena de conexión de PostgreSQL **sin** *pooling*. Se recomienda para ejecutar migraciones de Prisma. Formato: `postgresql://usuario:contrasena@host.región.neon.tech/nombre_bd?sslmode=require` | Panel de Neon.tech → Connection Details → direct connection |
 
-> **Advertencia verificada**: la base de datos del esquema Prisma es `postgresql` (datasource `db` en `prisma/schema.prisma`, con `provider = "postgresql"` y `url = env("DATABASE_URL")`). El proyecto **no** usa SQLite en producción; las menciones a `file:./dev.db` pertenecen al `README.md` heredado del proyecto original y no son aplicables.
+> **Advertencia verificada**: la base de datos del esquema Prisma es `postgresql` (datasource `db` en `prisma/schema.prisma`, con `provider = "postgresql"` y `url = env("DATABASE_URL")`). El proyecto **no** usa SQLite; la base de datos es PostgreSQL tanto en desarrollo como en producción.
 
 #### 5.2.2 Variables de autenticación
 
@@ -346,9 +339,9 @@ A continuación se explica cada variable que aparece en `.env.example`, más las
 | `AUTH_SECRET` | Secreto de NextAuth.js que firma las sesiones JWT. **Debe generarse** con el comando `openssl rand -base64 32`; el valor de ejemplo no funciona en producción | Generación propia |
 | `AUTH_URL` | Dirección base de la aplicación en producción. En el ejemplo figura `https://prompt-database-liard.vercel.app` | Vercel (alias de producción) |
 
-> **Advertencia verificada**: el valor `https://prompt-database-liard.vercel.app` es el que aparece en `.env.example` y en la guía interna de despliegue. Compruebe siempre el alias de producción actual en el panel de Vercel antes de confiarlo; los alias pueden cambiar.
+> **Advertencia verificada**: el valor `https://prompt-database-liard.vercel.app` es el que aparece en `.env.example` y en la configuración de despliegue del proyecto. Compruebe siempre el alias de producción actual en el panel de Vercel antes de confiarlo; los alias pueden cambiar.
 
-> **Nota verificada**: la guía interna `docs/guide/deployment.md` menciona también los alias `NEXTAUTH_SECRET` y `NEXTAUTH_URL` como equivalentes de `AUTH_SECRET` y `AUTH_URL`. En el código del repositorio (lib/auth.ts) solo se lee `AUTH_SECRET`; si define ambos, manténgalos con el mismo valor para evitar confusiones.
+> **Nota verificada**: en el código del repositorio (`lib/auth.ts`) solo se lee `AUTH_SECRET`; si define también los alias `NEXTAUTH_SECRET` y `NEXTAUTH_URL`, manténgalos con el mismo valor para evitar confusiones.
 
 #### 5.2.3 Variables del proceso de semilla (seed)
 
@@ -674,7 +667,7 @@ Equipo de trabajo (rama main)
   Producción: alias de Vercel (actualmente prompt-database-liard.vercel.app)
 ```
 
-Puntos clave, verificados en `vercel.json` y en la guía interna `docs/guide/deployment.md`:
+Puntos clave, verificados en `vercel.json`, `.env.example` y la configuración del repositorio:
 
 - **El despliegue automático desde la rama `main` está deshabilitado a propósito**. La propiedad `git.deploymentEnabled.main: false` de `vercel.json` lo impide; los despliegues se hacen manualmente desde `main`.
 - La plataforma es Vercel (plan Hobby) y la base de datos, Neon.tech PostgreSQL.
@@ -714,7 +707,7 @@ Si el proyecto se vincula por primera vez (o se recrea desde cero), los pasos so
 
 1. Entrar en <https://vercel.com/new>.
 2. Importar el repositorio `paginaviva/prompt-library`.
-3. Configuración recomendada (verificada en la guía interna):
+3. Configuración recomendada (verificada en el proyecto):
    - Framework: Next.js (se detecta automáticamente).
    - Directorio raíz: `./` (la raíz del proyecto).
    - Comando de compilación: `npm run build` (el valor por defecto).
@@ -752,7 +745,7 @@ Vercel inyecta automáticamente `VERCEL`, `VERCEL_ENV` y `VERCEL_URL`; no las de
 
 ### 9.6 Autenticación de la interfaz de línea de comandos
 
-**Regla crítica verificada**: el token de Vercel debe crearse **desde la cuenta personal** y no desde un equipo. La guía interna documenta que la Vercel CLI 56.x **no acepta el parámetro `--token`** con tokens de ámbito personal; debe usarse la variable de entorno `VERCEL_TOKEN`:
+**Regla crítica verificada**: el token de Vercel debe crearse **desde la cuenta personal** y no desde un equipo. La experiencia verificada con Vercel CLI 56.x indica que **no acepta el parámetro `--token`** con tokens de ámbito personal; debe usarse la variable de entorno `VERCEL_TOKEN`:
 
 ```bash
 # Correcto: variable de entorno
@@ -809,7 +802,7 @@ git push origin main
 VERCEL_TOKEN="vcp_tu_token" vercel deploy --prod
 ```
 
-Qué hace este comando (verificado en la guía interna):
+Qué hace este comando (verificado en el proyecto):
 
 - Lee `.vercel/project.json` para conocer el proyecto y el equipo.
 - Sube los archivos del directorio actual a Vercel.
@@ -817,10 +810,10 @@ Qué hace este comando (verificado en la guía interna):
 - Si la compilación es correcta, publica el despliegue en producción.
 - Asigna el alias de producción (por ejemplo, `prompt-database-liard.vercel.app`).
 
-Salida esperada (ejemplo real de la guía interna):
+Salida esperada (ejemplo):
 
 ```
-Production      https://prompt-database-47rqojbv6-omagallanes.vercel.app
+Production      https://prompt-database-xxxxxxxx.vercel.app
 Aliased         https://prompt-database-liard.vercel.app
 ✓ Ready in 1m
 ```
@@ -915,7 +908,7 @@ En el sitio web la versión se deriva de las etiquetas publicadas de GitHub medi
 
 ### 9.12 Integración MCP, permisos por usuario y compatibilidad con Vercel Hobby
 
-- **Ruta MCP**: `/api/mcp` con Streamable HTTP, `mcp-handler` 2.6.0, runtime Node.js y estado stateless (sin Redis ni HTTP+SSE antiguo). Herramientas: `create_prompt`, `search_prompts`, `get_prompt`, `update_prompt`, `delete_prompt` y `list_taxonomies`. El detalle de la API está en `docs/reference/api-endpoints.md` y la guía de despliegue en `docs/guide/deployment.md` (sección 12).
+- **Ruta MCP**: `/api/mcp` con Streamable HTTP, `mcp-handler` 2.6.0, runtime Node.js y estado stateless (sin Redis ni HTTP+SSE antiguo). Herramientas: `create_prompt`, `search_prompts`, `get_prompt`, `update_prompt`, `delete_prompt` y `list_taxonomies`. El detalle de la API se documenta en este manual y en las rutas de `app/api/`; los límites de Vercel Hobby figuran en el apartado 9.12.
 - **Actualización parcial**: en `PUT /api/prompts/[id]` y `update_prompt`, cada grupo de relaciones N:M se reemplaza solo si su campo está presente; los campos omitidos conservan las relaciones existentes y una lista vacía o `categoryId: null` las limpia (versión `2.1.1`).
 - **Autenticación**: `Authorization: Bearer <token>` y cabecera `X-MCP-Email` con el correo de la cuenta administradora. Sin sesión ni cookies. El token se genera, cambia, habilita, deshabilita y revoca en la pestaña MCP del perfil del administrador; se guarda como hash SHA-256 y su valor se muestra una sola vez. No tiene caducidad automática. El correo queda vinculado al token y debe pertenecer a una cuenta administradora activa.
 - **Permisos por usuario**: en la pestaña Usuarios el administrador activa o desactiva el uso de MCP y de API REST para cada cuenta. La interfaz web consume rutas REST, por lo que desactivar el API REST a un usuario limita las operaciones de la interfaz que dependen de ellas hasta volver a activarlo. Un administrador no puede quitarse a sí mismo el permiso de API REST.
@@ -955,7 +948,7 @@ Notas:
 
 ## 10. Errores conocidos y soluciones
 
-Esta sección recoge los errores y las trampas **verificados** en el código, en la documentación interna del repositorio y en la guía de despliegue. Los que no han podido confirmarse del todo se marcan explícitamente.
+Esta sección recoge los errores y las trampas **verificados** en el código y en la configuración del repositorio. Los que no han podido confirmarse del todo se marcan explícitamente.
 
 ### 10.1 El parámetro `--token` de la CLI de Vercel no funciona
 
@@ -980,7 +973,7 @@ Si el problema persiste, genere un token nuevo desde Vercel Dashboard → Accoun
 **Solución**: no usar `--scope` ni `--team` salvo necesidad. Si hace falta, usar el slug:
 
 ```bash
-vercel --scope omagallanes
+vercel --scope <cuenta-del-proyecto>
 ```
 
 ### 10.3 La página `/auth/error` no existe
@@ -1104,14 +1097,6 @@ git add "app/(app)/prompts/page.tsx"
 **Causa (verificada)**: las seis tablas puente usan `onDelete: Cascade` en ambas claves externas.
 
 **Solución**: antes de borrar, exportar los mensajes en JSON o hacer una copia de seguridad. La operación es irreversible sin copia.
-
-### 10.17 Referencias a archivos inexistentes en el README
-
-**Síntoma**: los enlaces del `README.md` a `docs/index.md`, `DOCKER.md` y `DEPLOYMENT.md` no llevan a ninguna parte.
-
-**Causa (verificada)**: el `README.md` conserva contenido del proyecto original y no se ha actualizado por completo.
-
-**Solución**: tratar el `README.md` como documentación heredada. Este manual y `docs/reference/` son las fuentes fiables. La actualización del `README.md` queda pendiente.
 
 ### 10.18 Variables de la semilla no documentadas en `.env.example`
 
@@ -1275,4 +1260,4 @@ Resumen de los 25 modelos de `prisma/schema.prisma` con sus campos principales:
 
 ## Nota final de verificación
 
-Este manual se redactó el 7 de agosto de 2026 leyendo los archivos reales del repositorio: `package.json`, `prisma/schema.prisma`, `next.config.js`, `vercel.json`, `.env.example`, `README.md`, `middleware.ts`, `lib/auth.ts`, `lib/prisma.ts`, `prisma/seed.ts`, `jest.config.js`, `jest.setup.js`, `i18n/locales.ts`, `i18n/request.ts`, `docs/informe-cobertura.md`, `docs/reference/api-endpoints.md`, `docs/guide/deployment.md` y la inteligencia de proyecto de `.opencode/context/`. Los datos pendientes de verificación se indican explícitamente en su contexto (principalmente: el flujo de migraciones en producción, la documentación de `SEED_ADMIN_PASSWORD` y `SEED_USER_PASSWORD` en `.env.example`, y la dirección de producción vigente).
+Este manual se redactó el 7 de agosto de 2026 y se actualizó el 28 de diciembre de 2026 leyendo los archivos reales del repositorio: `package.json`, `prisma/schema.prisma`, `next.config.js`, `vercel.json`, `.env.example`, `README.md`, `middleware.ts`, `lib/auth.ts`, `lib/prisma.ts`, `prisma/seed.ts`, `jest.config.js`, `jest.setup.js`, `i18n/locales.ts` e `i18n/request.ts`. Los datos pendientes de verificación se indican explícitamente en su contexto (principalmente: el flujo de migraciones en producción, la documentación de `SEED_ADMIN_PASSWORD` y `SEED_USER_PASSWORD` en `.env.example`, y la dirección de producción vigente).

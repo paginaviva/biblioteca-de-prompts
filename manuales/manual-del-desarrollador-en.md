@@ -88,7 +88,7 @@ The application follows the Next.js App Router server-rendering model:
 Verified notes:
 
 - `package.json` does not declare the `engines` field. The Node.js requirement comes from the `README.md` file, which states "Node.js 20 or higher".
-- The verified development environment in which this manual was written runs Node.js `v24.14.0` and npm `11.9.0`. The repository's deployment guide (`docs/guide/deployment.md`) recommends selecting Node.js 24.x (or the latest stable version) in the Vercel project configuration.
+- The verified development environment in which this manual was written runs Node.js `v24.14.0` and npm `11.9.0`. This manual recommends selecting Node.js 24.x (or the latest stable version) in the Vercel project configuration.
 - `next.config.js` declares `output: "standalone"`, `reactStrictMode: true` and a 2 MB body size limit for Server Actions (`experimental.serverActions.bodySizeLimit: "2mb"`).
 
 ### 1.5 Directory structure (verified in the repository)
@@ -143,14 +143,7 @@ prompt-library/
 
 ### 1.7 About the repository's README.md file
 
-The `README.md` file retains content from the original project and **must not be taken as a reliable reference** for this project. Among the verified discrepancies:
-
-- It mentions a `docs/index.md` file that does not exist in the repository (there is a `docs/README.md` instead).
-- It mentions `DOCKER.md` and `DEPLOYMENT.md`, files that do not exist.
-- It describes a local SQLite database (`file:./dev.db`), a flow that contradicts the warning in `.env.example` about the absence of a local environment.
-- It contains a fragment of documentation in Dutch in the Docker section.
-
-This manual, in contrast, was written by verifying the real code of the repository.
+The `README.md` file is the project's main public documentation and is kept up to date with the version, features, screenshots and requirements. This manual expands on the technical and operational information verified against the repository code.
 
 ---
 
@@ -185,7 +178,7 @@ git --version
 ### 2.4 Vercel account with access to the project
 
 - An account at <https://vercel.com>.
-- Access to the `prompt-database` project (this is the name the project keeps in Vercel), under the team of user `omagallanes`.
+- Access to the `prompt-database` project (this is the name the project keeps in Vercel), under the project owner Vercel account.
 - Minimum role needed: **Developer** (or higher) within the team.
 
 ### 2.5 PostgreSQL database (Neon.tech)
@@ -207,7 +200,7 @@ Check the installation:
 vercel --version
 ```
 
-> **Verified note**: the project's internal guide (`docs/guide/deployment.md`) documents the use of **Vercel CLI 56.x**. Very different versions may change commands or flags. If the behaviour differs from what is described in this manual, consult the official Vercel documentation.
+> **Verified note**: this project was verified with **Vercel CLI 56.x**. Very different versions may change commands or flags. If the behaviour differs from what is described in this manual, consult the official Vercel documentation.
 
 ### 2.7 openssl utility
 
@@ -238,7 +231,7 @@ The repository contains, at least, the following branches:
 
 | Branch | Purpose |
 |---|---|
-| `main` | Production branch. After the cutover documented in `docs/archive/planning/main-version-2-cutover.md`, all functionality is integrated here and deployed from here. |
+| `main` | Production branch. After the project's historical version cutover, all functionality is integrated here and deployed from here. |
 | `version-2` | Historical branch of the previous version. It is not used for current development. |
 
 You can view the local and remote branches with:
@@ -265,7 +258,7 @@ npm --version
 - Any `.env` file that may exist in a working clone is **not versioned** (it is in `.gitignore`) and contains real tokens. Do not share it or commit it to Git.
 - The `.vercel/` directory is also not versioned; it contains the local link to the Vercel project (Part 9).
 - The `prisma/migrations/` directory **does not exist in the repository** and is excluded by `.gitignore` (line 41). Migrations are regenerated locally (Part 6).
-- The `docs/` directory is excluded from version control according to `.gitignore` (line 45), although in practice some files from `docs/` are present in the repository; treat its content as unofficial internal documentation.
+- The `docs/` directory is not versioned in the public repository; public documentation is `README.md`, `README-ES.md` and the manuals under `manuales/`.
 - Paths with parentheses such as `app/(app)/prompts/page.tsx` must **always** be quoted when passed to Git commands; without quotes, the terminal interprets the parentheses as shell syntax (see known error 13 in Part 10).
 
 ---
@@ -339,7 +332,7 @@ Below is an explanation of each variable that appears in `.env.example`, plus th
 | `DATABASE_URL` | PostgreSQL connection string **with pooling**. Prisma uses it at runtime. Format: `postgresql://user:password@host-pooler.region.neon.tech/dbname?sslmode=require` | Neon.tech Dashboard → Connection Details → pooled connection |
 | `DATABASE_URL_UNPOOLED` | PostgreSQL connection string **without** pooling. It is recommended for running Prisma migrations. Format: `postgresql://user:password@host.region.neon.tech/dbname?sslmode=require` | Neon.tech Dashboard → Connection Details → direct connection |
 
-> **Verified warning**: the Prisma schema database is `postgresql` (datasource `db` in `prisma/schema.prisma`, with `provider = "postgresql"` and `url = env("DATABASE_URL")`). The project **does not** use SQLite in production; the mentions of `file:./dev.db` belong to the `README.md` inherited from the original project and are not applicable.
+> **Verified warning**: the Prisma schema database is `postgresql` (datasource `db` in `prisma/schema.prisma`, with `provider = "postgresql"` and `url = env("DATABASE_URL")`). The project **does not** use SQLite; the database is PostgreSQL in both development and production.
 
 #### 5.2.2 Authentication variables
 
@@ -350,7 +343,7 @@ Below is an explanation of each variable that appears in `.env.example`, plus th
 
 > **Verified warning**: the value `https://prompt-database-liard.vercel.app` is the one that appears in `.env.example` and in the internal deployment guide. Always check the current production alias in the Vercel Dashboard before relying on it; aliases can change.
 
-> **Verified note**: the internal guide `docs/guide/deployment.md` also mentions the aliases `NEXTAUTH_SECRET` and `NEXTAUTH_URL` as equivalents of `AUTH_SECRET` and `AUTH_URL`. The repository code (`lib/auth.ts`) only reads `AUTH_SECRET`; if you define both, keep them with the same value to avoid confusion.
+> **Verified note**: the repository code (`lib/auth.ts`) only reads `AUTH_SECRET`; if you also define the aliases `NEXTAUTH_SECRET` and `NEXTAUTH_URL`, keep them with the same value to avoid confusion.
 
 #### 5.2.3 Seed process variables
 
@@ -676,7 +669,7 @@ Workstation (main branch)
   Production: Vercel alias (currently prompt-database-liard.vercel.app)
 ```
 
-Key points, verified in `vercel.json` and in the internal guide `docs/guide/deployment.md`:
+Key points, verified in `vercel.json`, `.env.example` and the repository configuration:
 
 - **Automatic deployment from the `main` branch is deliberately disabled**. The property `git.deploymentEnabled.main: false` in `vercel.json` prevents it; deployments are made manually from `main`.
 - The platform is Vercel (Hobby plan) and the database is Neon.tech PostgreSQL.
@@ -716,7 +709,7 @@ If the project is linked for the first time (or recreated from scratch), the ste
 
 1. Go to <https://vercel.com/new>.
 2. Import the repository `paginaviva/prompt-library`.
-3. Recommended configuration (verified in the internal guide):
+3. Recommended configuration (verified in the project):
    - Framework: Next.js (auto-detected).
    - Root directory: `./` (the project root).
    - Build command: `npm run build` (the default).
@@ -754,7 +747,7 @@ Vercel injects `VERCEL`, `VERCEL_ENV` and `VERCEL_URL` automatically; do not def
 
 ### 9.6 Command-line interface authentication
 
-**Critical verified rule**: the Vercel token must be created **from the personal account** and not from a team. The internal guide documents that Vercel CLI 56.x **does not accept the `--token` flag** with personal-scope tokens; the `VERCEL_TOKEN` environment variable must be used:
+**Critical verified rule**: the Vercel token must be created **from the personal account** and not from a team. Verified experience with Vercel CLI 56.x shows that it **does not accept the `--token` flag** with personal-scope tokens; the `VERCEL_TOKEN` environment variable must be used:
 
 ```bash
 # Correct: environment variable
@@ -811,7 +804,7 @@ git push origin main
 VERCEL_TOKEN="vcp_your_token" vercel deploy --prod
 ```
 
-What this command does (verified in the internal guide):
+What this command does (verified in the project):
 
 - Reads `.vercel/project.json` to know the project and the team.
 - Uploads the files of the current directory to Vercel.
@@ -819,10 +812,10 @@ What this command does (verified in the internal guide):
 - If the build succeeds, publishes the deployment to production.
 - Assigns the production alias (for example, `prompt-database-liard.vercel.app`).
 
-Expected output (real example from the internal guide):
+Expected output (example):
 
 ```
-Production      https://prompt-database-47rqojbv6-omagallanes.vercel.app
+Production      https://prompt-database-xxxxxxxx.vercel.app
 Aliased         https://prompt-database-liard.vercel.app
 ✓ Ready in 1m
 ```
@@ -917,7 +910,7 @@ On the website the version is derived from the published GitHub tags through the
 
 ### 9.12 MCP integration, per-user permissions and Vercel Hobby compatibility
 
-- **MCP route**: `/api/mcp` over Streamable HTTP, `mcp-handler` 2.6.0, Node.js runtime and stateless operation (no Redis or legacy HTTP+SSE). Tools: `create_prompt`, `search_prompts`, `get_prompt`, `update_prompt`, `delete_prompt` and `list_taxonomies`. The API details are in `docs/reference/api-endpoints.md` and the deployment guide in `docs/guide/deployment.md` (section 12).
+- **MCP route**: `/api/mcp` over Streamable HTTP, `mcp-handler` 2.6.0, Node.js runtime and stateless operation (no Redis or legacy HTTP+SSE). Tools: `create_prompt`, `search_prompts`, `get_prompt`, `update_prompt`, `delete_prompt` and `list_taxonomies`. The API details are documented in this manual and in the routes under `app/api/`; the Vercel Hobby limits are in section 9.12.
 - **Partial updates**: in `PUT /api/prompts/[id]` and `update_prompt`, each N:M relation group is replaced only when its field is present; omitted fields preserve existing relations and an empty array or `categoryId: null` clears them (`2.1.1`).
 - **Authentication**: `Authorization: Bearer <token>` and the `X-MCP-Email` header with the administrator account email. No session or cookies. The token is generated, rotated, enabled, disabled and revoked in the administrator's MCP profile tab; it is stored as a SHA-256 hash and its value is shown only once. It has no automatic expiry. The email is bound to the token and must belong to an active administrator account.
 - **Per-user permissions**: in the Users tab the administrator enables or disables MCP and REST API usage for each account. The web interface consumes REST routes, so disabling REST API access for a user limits the interface operations that depend on them until it is enabled again. An administrator cannot remove their own REST API access.
@@ -957,7 +950,7 @@ Notes:
 
 ## 10. Known errors and solutions
 
-This section collects the errors and gotchas **verified** in the code, in the repository's internal documentation and in the deployment guide. Those that could not be fully confirmed are explicitly marked.
+This section collects the errors and gotchas **verified** in the code and in the repository configuration. Those that could not be fully confirmed are explicitly marked.
 
 ### 10.1 The `--token` flag of the Vercel CLI does not work
 
@@ -982,7 +975,7 @@ If the problem persists, generate a new token from Vercel Dashboard → Account 
 **Solution**: do not use `--scope` or `--team` unless necessary. If needed, use the slug:
 
 ```bash
-vercel --scope omagallanes
+vercel --scope <project-account>
 ```
 
 ### 10.3 The `/auth/error` page does not exist
@@ -1106,14 +1099,6 @@ git add "app/(app)/prompts/page.tsx"
 **Cause (verified)**: the six junction tables use `onDelete: Cascade` on both foreign keys.
 
 **Solution**: before deleting, export the prompts as JSON or make a backup. The operation is irreversible without a backup.
-
-### 10.17 References to non-existent files in the README
-
-**Symptom**: the `README.md` links to `docs/index.md`, `DOCKER.md` and `DEPLOYMENT.md` lead nowhere.
-
-**Cause (verified)**: the `README.md` retains content from the original project and has not been fully updated.
-
-**Solution**: treat the `README.md` as legacy documentation. This manual and `docs/reference/` are the reliable sources. Updating the `README.md` is pending.
 
 ### 10.18 Seed variables not documented in `.env.example`
 
@@ -1277,4 +1262,4 @@ Summary of the 25 models of `prisma/schema.prisma` with their main fields:
 
 ## Final verification note
 
-This manual was written on 7 August 2026 by reading the real files of the repository: `package.json`, `prisma/schema.prisma`, `next.config.js`, `vercel.json`, `.env.example`, `README.md`, `middleware.ts`, `lib/auth.ts`, `lib/prisma.ts`, `prisma/seed.ts`, `jest.config.js`, `jest.setup.js`, `i18n/locales.ts`, `i18n/request.ts`, `docs/informe-cobertura.md`, `docs/reference/api-endpoints.md`, `docs/guide/deployment.md` and the project intelligence in `.opencode/context/`. The data pending verification are explicitly indicated in their context (mainly: the migration flow in production, the documentation of `SEED_ADMIN_PASSWORD` and `SEED_USER_PASSWORD` in `.env.example`, and the current production URL).
+This manual was written on 7 August 2026 and updated on 28 December 2026 by reading the real files of the repository: `package.json`, `prisma/schema.prisma`, `next.config.js`, `vercel.json`, `.env.example`, `README.md`, `middleware.ts`, `lib/auth.ts`, `lib/prisma.ts`, `prisma/seed.ts`, `jest.config.js`, `jest.setup.js`, `i18n/locales.ts` and `i18n/request.ts`. The data pending verification are explicitly indicated in their context (mainly: the migration flow in production, the documentation of `SEED_ADMIN_PASSWORD` and `SEED_USER_PASSWORD` in `.env.example`, and the current production URL).
