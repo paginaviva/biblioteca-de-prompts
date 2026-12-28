@@ -300,6 +300,29 @@
       } else if (event.key === "ArrowRight") {
         event.preventDefault()
         moveGallery(1)
+      } else if (event.key === "Tab") {
+        var candidates = visor.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")
+        var focusables = []
+        for (var f = 0; f < candidates.length; f += 1) {
+          if (!candidates[f].disabled && candidates[f].offsetParent !== null) {
+            focusables.push(candidates[f])
+          }
+        }
+        if (!focusables.length) {
+          return
+        }
+        var firstFocusable = focusables[0]
+        var lastFocusable = focusables[focusables.length - 1]
+        var activeElement = document.activeElement
+        if (event.shiftKey) {
+          if (activeElement === firstFocusable || !visor.contains(activeElement)) {
+            event.preventDefault()
+            lastFocusable.focus()
+          }
+        } else if (activeElement === lastFocusable || !visor.contains(activeElement)) {
+          event.preventDefault()
+          firstFocusable.focus()
+        }
       }
     })
 
