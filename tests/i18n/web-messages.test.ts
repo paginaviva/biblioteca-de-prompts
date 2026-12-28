@@ -78,15 +78,26 @@ describe("website i18n catalog parity", () => {
     expect(emptySpanish).toEqual([])
   })
 
-  it("defines the required language labels and local flag assets", () => {
+  it("defines the language labels, catalog sections and local flag assets", () => {
     // Arrange
     const webRoot = path.resolve(process.cwd(), "web-bprompts")
 
     // Assert
-    expect(messagesEs.language.switchLabel).toBe("Cambiar a inglés")
-    expect(messagesEn.language.switchLabel).toBe("Switch to Spanish")
-    expect(messagesEs.github.originPrefix).toBe("Clon del proyecto original:")
-    expect(messagesEn.github.originPrefix).toBe("Clone of the original project:")
+    expect(messagesEs.language.switchTarget).toBe("Cambiar a inglés")
+    expect(messagesEn.language.switchTarget).toBe("Switch to Spanish")
+    expect(messagesEs.language.spanish).toBe("Español")
+    expect(messagesEs.language.english).toBe("English")
+    expect(messagesEn.language.spanish).toBe("Spanish")
+    expect(messagesEn.language.english).toBe("English")
+    expect(messagesEs.credits.originPrefix).toBe("Proyecto basado en ")
+    expect(messagesEn.credits.originPrefix).toBe("Based on ")
+    expect(messagesEs.footer.authorityPrefix).toBe(
+      "El código original conserva los derechos de su autor, "
+    )
+    expect(messagesEn.footer.authorityPrefix).toBe(
+      "Berry @ Yellowgrape retains the rights to the "
+    )
+    expect(messagesEn.footer.authorityLink).toBe("original code")
     expect(fs.existsSync(path.join(webRoot, "img/flag-en.svg"))).toBe(true)
     expect(fs.existsSync(path.join(webRoot, "img/flag-es.svg"))).toBe(true)
   })

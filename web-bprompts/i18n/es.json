@@ -280,7 +280,7 @@
     "contact": "Contacto",
     "releases": "Historial de versiones",
     "authorityPrefix": "El código original conserva los derechos de su autor, ",
-    "authorLink": "Berry @ Yellowgrape",
-    "authoritySuffix": "."
+    "authoritySuffix": ".",
+    "authorityLink": "Berry @ Yellowgrape"
   }
 }

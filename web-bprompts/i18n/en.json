@@ -279,8 +279,8 @@
     "license": "MIT licence",
     "contact": "Contact us",
     "releases": "Release history",
-    "authorityPrefix": "",
-    "authorLink": "Berry @ Yellowgrape",
-    "authoritySuffix": " retains the rights to the original code."
+    "authorityPrefix": "Berry @ Yellowgrape retains the rights to the ",
+    "authoritySuffix": ".",
+    "authorityLink": "original code"
   }
 }

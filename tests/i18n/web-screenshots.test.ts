@@ -10,68 +10,103 @@ import messagesEn from "../../web-bprompts/i18n/en.json"
 const repoRoot = process.cwd()
 const webRoot = path.join(repoRoot, "web-bprompts")
 const html = fs.readFileSync(path.join(webRoot, "index.html"), "utf8")
+const inventory = fs.readFileSync(
+  path.join(repoRoot, "screenshots", "lista-de-capturas.md"),
+  "utf8"
+)
 
 interface ScreenshotDefinition {
   file: string
   key: string
-  es: string
-  en: string
+  esCaption: string
+  enCaption: string
+  esAlt: string
+  enAlt: string
 }
 
 const screenshots: ScreenshotDefinition[] = [
   {
     file: "pantalla-principal.webp",
     key: "principal",
-    es: "Listado de prompts con búsqueda y filtros",
-    en: "Prompt list with search and filters",
+    esCaption: "Encuentra un prompt",
+    enCaption: "Find a prompt",
+    esAlt: "Lista de prompts con barra de búsqueda y panel de filtros.",
+    enAlt: "A list of prompts with a search bar and a panel of filters",
   },
   {
     file: "pantalla-formulario.webp",
     key: "formulario",
-    es: "Formulario de creación y edición de un prompt",
-    en: "Prompt creation and editing form",
+    esCaption: "Edita el contenido",
+    enCaption: "Edit a prompt",
+    esAlt: "Formulario de edición con campos de título, descripción y texto del prompt.",
+    enAlt: "The editing form with fields for the title, description and prompt text",
   },
   {
     file: "pantalla-detalle.webp",
     key: "detalle",
-    es: "Detalle de un prompt con botón de copiar",
-    en: "Prompt detail with copy button",
+    esCaption: "Consulta y copia",
+    enCaption: "View and copy a prompt",
+    esAlt: "Vista de detalle de un prompt con la acción de copiar.",
+    enAlt: "The full prompt with a button to copy its text",
   },
   {
     file: "pantalla-categorias.webp",
     key: "categorias",
-    es: "Gestión de categorías jerárquicas",
-    en: "Hierarchical category management",
+    esCaption: "Organiza por categorías",
+    enCaption: "Organise prompts by category",
+    esAlt: "Vista de categorías principales y subcategorías.",
+    enAlt: "Main categories and their subcategories",
   },
   {
     file: "pantalla-etiquetas.webp",
     key: "etiquetas",
-    es: "Gestión de etiquetas",
-    en: "Tag management",
+    esCaption: "Gestiona las etiquetas",
+    enCaption: "Manage tags",
+    esAlt: "Pantalla de gestión de etiquetas de la biblioteca.",
+    enAlt: "The library’s tag management screen",
   },
   {
     file: "pantalla-perfil.webp",
     key: "perfil",
-    es: "Perfil de usuario con pestañas",
-    en: "User profile with tabs",
+    esCaption: "Personaliza tu perfil",
+    enCaption: "Personalise your profile",
+    esAlt: "Perfil de usuario con pestañas de configuración.",
+    enAlt: "A user profile with separate tabs for account settings and preferences",
   },
   {
     file: "pantalla-administracion.webp",
     key: "administracion",
-    es: "Gestión de usuarios para administradores",
-    en: "User management for administrators",
+    esCaption: "Administra usuarios",
+    enCaption: "Manage users",
+    esAlt: "Panel de gestión de usuarios reservado a administradores.",
+    enAlt: "The user management panel available to administrators",
   },
   {
     file: "pantalla-idiomas.webp",
     key: "idiomas",
-    es: "Selector de idioma de la interfaz",
-    en: "Interface language selector",
+    esCaption: "Cambia el idioma",
+    enCaption: "Change the language",
+    esAlt: "Selector del idioma de la interfaz.",
+    enAlt: "The language selector for the app’s interface",
   },
 ]
+
+type ScreenshotKey = keyof typeof messagesEs.screenshots.items
 
 function getGalleryImages(): HTMLImageElement[] {
   const document = new DOMParser().parseFromString(html, "text/html")
   return Array.from(document.querySelectorAll("#galeria-capturas img.galeria-captura"))
+}
+
+function readInventoryDescriptions(): Record<string, string> {
+  const descriptions: Record<string, string> = {}
+  for (const line of inventory.split("\n")) {
+    const match = line.match(/^\|\s*\d+\s*\|\s*`([^`]+)`\s*\|\s*(.+?)\s*\|/)
+    if (match) {
+      descriptions[match[1]] = match[2].trim()
+    }
+  }
+  return descriptions
 }
 
 function readWebpSize(buffer: Buffer): { width: number; height: number } | null {
@@ -98,10 +133,16 @@ function readWebpSize(buffer: Buffer): { width: number; height: number } | null 
 }
 
 describe("website screenshots gallery", () => {
-  it("renders the eight screenshots with local WebP sources and Spanish default alt text", () => {
+  it("renders the eight screenshots with local WebP sources, captions and Spanish alt text", () => {
+    const document = new DOMParser().parseFromString(html, "text/html")
     const images = getGalleryImages()
+    const triggers = Array.from(document.querySelectorAll(".galeria-disparador"))
+    const captions = Array.from(document.querySelectorAll(".galeria-pie")).map(
+      (caption) => caption.textContent
+    )
 
     expect(images).toHaveLength(8)
+    expect(triggers).toHaveLength(8)
     expect(
       images.map((image) => ({
         src: image.getAttribute("src"),
@@ -111,19 +152,30 @@ describe("website screenshots gallery", () => {
     ).toEqual(
       screenshots.map((screenshot) => ({
         src: `screenshots/${screenshot.file}`,
-        alt: screenshot.es,
-        key: `screenshots.items.${screenshot.key}`,
+        alt: screenshot.esAlt,
+        key: `screenshots.items.${screenshot.key}.alt`,
       }))
+    )
+    expect(captions).toEqual(screenshots.map((screenshot) => screenshot.esCaption))
+    expect(triggers.map((trigger) => trigger.getAttribute("aria-label"))).toEqual(
+      screenshots.map((screenshot) => `Ampliar captura: ${screenshot.esCaption}`)
     )
   })
 
-  it("keeps the approved Spanish and English alternative texts in both catalogs", () => {
+  it("keeps the approved captions, alt texts and descriptions in both catalogs", () => {
+    const inventoryDescriptions = readInventoryDescriptions()
     for (const screenshot of screenshots) {
-      expect(messagesEs.screenshots.items[screenshot.key as keyof typeof messagesEs.screenshots.items]).toBe(
-        screenshot.es
+      const key = screenshot.key as ScreenshotKey
+      expect(messagesEs.screenshots.items[key].caption).toBe(screenshot.esCaption)
+      expect(messagesEs.screenshots.items[key].alt).toBe(screenshot.esAlt)
+      expect(messagesEn.screenshots.items[key].caption).toBe(screenshot.enCaption)
+      expect(messagesEn.screenshots.items[key].alt).toBe(screenshot.enAlt)
+      expect(messagesEs.screenshots.items[key].description).toBe(
+        inventoryDescriptions[screenshot.file]
       )
-      expect(messagesEn.screenshots.items[screenshot.key as keyof typeof messagesEn.screenshots.items]).toBe(
-        screenshot.en
+      expect(messagesEn.screenshots.items[key].description.length).toBeGreaterThan(50)
+      expect(messagesEn.screenshots.items[key].description).not.toBe(
+        messagesEs.screenshots.items[key].description
       )
     }
   })
