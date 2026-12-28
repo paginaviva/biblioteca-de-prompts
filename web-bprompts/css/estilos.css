@@ -165,15 +165,22 @@ body {
 }
 
 .idioma-opcion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 44px;
   min-height: 44px;
   padding: 0.4rem 0.55rem;
   border: 0;
   background-color: transparent;
-  color: #dbeafe;
-  font-size: 0.82rem;
-  font-weight: 700;
   cursor: pointer;
+}
+
+.idioma-opcion img {
+  display: block;
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
 }
 
 .idioma-opcion:hover {
@@ -654,11 +661,22 @@ body {
 
 .visor-marco {
   flex: 1 1 auto;
+  min-height: 0;
   overflow: auto;
   padding: 0.75rem;
   background-color: var(--color-fondo-alternativo);
   text-align: center;
-  max-height: 68vh;
+  max-height: 62vh;
+}
+
+.visor-descripcion {
+  flex: 0 0 auto;
+  max-height: 26vh;
+  overflow-y: auto;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--color-texto-suave);
 }
 
 .visor-imagen {
@@ -667,7 +685,7 @@ body {
   max-width: 100%;
   width: auto;
   height: auto;
-  max-height: 65vh;
+  max-height: 56vh;
   background-color: #ffffff;
   border-radius: 4px;
   box-shadow: var(--sombra);

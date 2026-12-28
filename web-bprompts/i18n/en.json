@@ -25,7 +25,9 @@
   },
   "language": {
     "groupLabel": "Language",
-    "switchTarget": "Switch to Spanish"
+    "switchTarget": "Switch to Spanish",
+    "spanish": "Spanish",
+    "english": "English"
   },
   "links": {
     "site": "https://paginaviva.net/",
@@ -117,35 +119,43 @@
     "items": {
       "principal": {
         "caption": "Find a prompt",
-        "alt": "A list of prompts with a search bar and a panel of filters"
+        "alt": "A list of prompts with a search bar and a panel of filters",
+        "description": "Prompt list in List view, with the search bar, the visible filter panel, the «Demostración» category and «capturas» tag filters selected, the «Edit» column, the favourite star in the title, the status, platforms, categories and tags columns, the results counter and the bottom pagination."
       },
       "formulario": {
         "caption": "Edit a prompt",
-        "alt": "The editing form with fields for the title, description and prompt text"
+        "alt": "The editing form with fields for the title, description and prompt text",
+        "description": "Edit form for a sample prompt: basic information, pre-prompt, usage guide, metadata, categories, tags, use cases, client/project, platforms and model suggestions, with buttons to copy, duplicate, delete and save."
       },
       "detalle": {
         "caption": "View and copy a prompt",
-        "alt": "The full prompt with a button to copy its text"
+        "alt": "The full prompt with a button to copy its text",
+        "description": "Read-only detail view of a shared sample prompt: title, description, metadata tags, content, pre-prompt, usage guide, metadata, taxonomy and the «Copy» button to copy the content."
       },
       "categorias": {
         "caption": "Organise prompts by category",
-        "alt": "Main categories and their subcategories"
+        "alt": "Main categories and their subcategories",
+        "description": "Category management with a two-level hierarchy visible («Demostración» and «Ejemplos de capturas»; «Productividad» and its subcategories), prompt count per category and edit and delete actions; the creation form opens with «New Category»."
       },
       "etiquetas": {
         "caption": "Manage tags",
-        "alt": "The library’s tag management screen"
+        "alt": "The library’s tag management screen",
+        "description": "Tag management with the «capturas» tag and other sample tags, prompt count per tag and edit and delete actions; the creation form opens with «New Tag»."
       },
       "perfil": {
         "caption": "Personalise your profile",
-        "alt": "A user profile with separate tabs for account settings and preferences"
+        "alt": "A user profile with separate tabs for account settings and preferences",
+        "description": "User profile with the «Account», «Dashboard» and «Users» tabs visible; the «Dashboard» tab shows the interface preferences, including the number of prompts per page (10, 20, 30, 40 and 50) and the column settings."
       },
       "administracion": {
         "caption": "Manage users",
-        "alt": "The user management panel available to administrators"
+        "alt": "The user management panel available to administrators",
+        "description": "«Users» tab of the profile for administrators, with the table of fictional users (name, email address, role, status and sign-up date) and actions to create, edit, deactivate and delete users, with no real personal data."
       },
       "idiomas": {
         "caption": "Change the language",
-        "alt": "The language selector for the app’s interface"
+        "alt": "The language selector for the app’s interface",
+        "description": "«Account» tab of the profile with the language selector expanded and the options «Auto (browser)», English and Español; the active language is English."
       }
     }
   },

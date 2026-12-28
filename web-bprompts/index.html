@@ -32,8 +32,12 @@
         </svg>
       </button>
       <div class="selector-idioma" role="group" aria-label="Idioma" data-i18n-aria-label="language.groupLabel">
-        <button type="button" class="idioma-opcion" data-lang="es" aria-current="true">ES</button>
-        <button type="button" class="idioma-opcion" data-lang="en" aria-label="Cambiar a inglés">EN</button>
+        <button type="button" class="idioma-opcion" data-lang="es" aria-current="true" aria-label="Español">
+          <img src="img/flag-es.svg" alt="" width="24" height="16" aria-hidden="true">
+        </button>
+        <button type="button" class="idioma-opcion" data-lang="en" aria-label="Cambiar a inglés">
+          <img src="img/flag-en.svg" alt="" width="24" height="16" aria-hidden="true">
+        </button>
       </div>
       <nav class="navegacion" id="menu-principal" aria-label="Navegación principal" data-i18n-aria-label="header.navLabel">
         <a href="#inicio" data-i18n="nav.brand">Marca</a>
@@ -365,7 +369,7 @@
   </footer>
 
 
-  <dialog class="visor" id="visor-capturas" aria-labelledby="visor-titulo">
+  <dialog class="visor" id="visor-capturas" aria-labelledby="visor-titulo" aria-describedby="visor-descripcion">
     <div class="visor-contenido">
       <div class="visor-cabecera">
         <p class="visor-titulo" id="visor-titulo"></p>
@@ -374,6 +378,7 @@
       <div class="visor-marco" id="visor-marco">
         <img class="visor-imagen" id="visor-imagen" src="screenshots/pantalla-principal.webp" alt="Lista de prompts con barra de búsqueda y panel de filtros." width="1440" height="1982">
       </div>
+      <p class="visor-descripcion" id="visor-descripcion" aria-live="polite"></p>
       <div class="visor-controles">
         <button type="button" class="visor-boton" id="visor-anterior" data-i18n="gallery.previous">Anterior</button>
         <span class="visor-posicion" id="visor-posicion" aria-live="polite"></span>

@@ -92,7 +92,10 @@
       var language = buttons[i].getAttribute("data-lang")
       if (language === currentLanguage) {
         buttons[i].setAttribute("aria-current", "true")
-        buttons[i].removeAttribute("aria-label")
+        var activeLabel = getValue(language === "es" ? "language.spanish" : "language.english")
+        if (typeof activeLabel === "string" && activeLabel) {
+          buttons[i].setAttribute("aria-label", activeLabel)
+        }
       } else {
         buttons[i].removeAttribute("aria-current")
         var label = getValue("language.switchTarget")
@@ -123,11 +126,13 @@
       var img = button.querySelector("img")
       var figure = button.closest("figure")
       var caption = figure ? figure.querySelector(".galeria-pie") : null
+      var altKey = img ? img.getAttribute("data-i18n-alt") : null
       entries.push({
         button: button,
         img: img,
         caption: caption,
         src: img ? img.getAttribute("src") : null,
+        descriptionKey: altKey ? altKey.replace(/\.alt$/, ".description") : null,
       })
     }
     return entries
@@ -146,11 +151,12 @@
 
   function updateViewer() {
     var visorTitulo = document.getElementById("visor-titulo")
+    var visorDescripcion = document.getElementById("visor-descripcion")
     var visorImagen = document.getElementById("visor-imagen")
     var visorPosicion = document.getElementById("visor-posicion")
     var visorZoom = document.getElementById("visor-zoom")
     var entry = galleryEntries[galleryIndex]
-    if (!entry || !visorTitulo || !visorImagen || !visorPosicion || !visorZoom) {
+    if (!entry || !visorTitulo || !visorDescripcion || !visorImagen || !visorPosicion || !visorZoom) {
       return
     }
 
@@ -159,6 +165,8 @@
     visorTitulo.textContent = formatTemplate(headingTemplate, { caption: caption })
     visorImagen.src = entry.src
     visorImagen.alt = entry.img && entry.img.alt ? entry.img.alt : ""
+    var description = entry.descriptionKey ? getValue(entry.descriptionKey) : null
+    visorDescripcion.textContent = typeof description === "string" ? description : ""
     visorImagen.classList.toggle("ampliada", galleryZoomed)
 
     var positionTemplate = getValue("gallery.position") || "{current} / {total}"

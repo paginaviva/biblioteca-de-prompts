@@ -25,7 +25,9 @@
   },
   "language": {
     "groupLabel": "Idioma",
-    "switchTarget": "Cambiar a inglés"
+    "switchTarget": "Cambiar a inglés",
+    "spanish": "Español",
+    "english": "English"
   },
   "links": {
     "site": "https://paginaviva.net/",
@@ -117,35 +119,43 @@
     "items": {
       "principal": {
         "caption": "Encuentra un prompt",
-        "alt": "Lista de prompts con barra de búsqueda y panel de filtros."
+        "alt": "Lista de prompts con barra de búsqueda y panel de filtros.",
+        "description": "Listado de prompts en la vista Lista, con la barra de búsqueda, el panel de filtros visible, los filtros de categoría «Demostración» y etiqueta «capturas» seleccionados, la columna «Edit», la estrella de favoritos en el título, las columnas de estado, plataformas, categorías y etiquetas, el contador de resultados y la paginación inferior."
       },
       "formulario": {
         "caption": "Edita el contenido",
-        "alt": "Formulario de edición con campos de título, descripción y texto del prompt."
+        "alt": "Formulario de edición con campos de título, descripción y texto del prompt.",
+        "description": "Formulario de edición de un prompt de ejemplo: información básica, pre-prompt, manual de uso, metadatos, categorías, etiquetas, casos de uso, cliente/proyecto, plataformas y sugerencias de modelo, con botones para copiar, duplicar, eliminar y guardar."
       },
       "detalle": {
         "caption": "Consulta y copia",
-        "alt": "Vista de detalle de un prompt con la acción de copiar."
+        "alt": "Vista de detalle de un prompt con la acción de copiar.",
+        "description": "Vista de detalle de solo lectura de un prompt compartido de ejemplo: título, descripción, etiquetas de metadatos, contenido, pre-prompt, manual de uso, metadatos, taxonomía y botón «Copy» para copiar el contenido."
       },
       "categorias": {
         "caption": "Organiza por categorías",
-        "alt": "Vista de categorías principales y subcategorías."
+        "alt": "Vista de categorías principales y subcategorías.",
+        "description": "Gestión de categorías con jerarquía de dos niveles visible («Demostración» y «Ejemplos de capturas»; «Productividad» y sus subcategorías), contador de prompts por categoría y acciones de editar y eliminar; el formulario de creación se abre con «New Category»."
       },
       "etiquetas": {
         "caption": "Gestiona las etiquetas",
-        "alt": "Pantalla de gestión de etiquetas de la biblioteca."
+        "alt": "Pantalla de gestión de etiquetas de la biblioteca.",
+        "description": "Gestión de etiquetas con la etiqueta «capturas» y otras etiquetas de ejemplo, contador de prompts por etiqueta y acciones de editar y eliminar; el formulario de creación se abre con «New Tag»."
       },
       "perfil": {
         "caption": "Personaliza tu perfil",
-        "alt": "Perfil de usuario con pestañas de configuración."
+        "alt": "Perfil de usuario con pestañas de configuración.",
+        "description": "Perfil de usuario con las pestañas «Account», «Dashboard» y «Users» visibles; en la pestaña «Dashboard» se muestran las preferencias de interfaz, incluida la cantidad de prompts por página (10, 20, 30, 40 y 50) y la configuración de columnas."
       },
       "administracion": {
         "caption": "Administra usuarios",
-        "alt": "Panel de gestión de usuarios reservado a administradores."
+        "alt": "Panel de gestión de usuarios reservado a administradores.",
+        "description": "Pestaña «Users» del perfil para administradores, con la tabla de usuarios ficticios (nombre, correo electrónico, rol, estado y fecha de alta) y acciones para crear, editar, desactivar y eliminar usuarios, sin datos personales reales."
       },
       "idiomas": {
         "caption": "Cambia el idioma",
-        "alt": "Selector del idioma de la interfaz."
+        "alt": "Selector del idioma de la interfaz.",
+        "description": "Pestaña «Account» del perfil con el selector de idioma desplegado y las opciones «Auto (browser)», English y Español; el idioma activo es English."
       }
     }
   },
